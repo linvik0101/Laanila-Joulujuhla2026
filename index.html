@@ -235,7 +235,7 @@
                     </div>
                 </div>
 
-                <div id="liveVotesContainer" class="flex-1 w-full min-h-0 flex items-center justify-center overflow-hidden rounded-xl bg-slate-950/60 border border-purple-500/20">
+                <div id="liveVotesContainer" class="flex-1 w-full min-h-0 overflow-y-auto rounded-xl bg-slate-950/60 border border-purple-500/20 p-1 flex items-center justify-center">
                     <span class="text-xs text-slate-400">Syötä linkki ja paina "Avaa äänien livetulokset"</span>
                 </div>
             </div>
@@ -390,11 +390,12 @@
             pollId = pollId.replace(/\/$/i, '');
 
             const container = document.getElementById('liveVotesContainer');
+            container.classList.remove('items-center', 'justify-center');
             container.innerHTML = `
                 <iframe 
-                    src="https://strawpoll.com/r/${pollId}/results?embed=1&transparent=1" 
+                    src="https://strawpoll.com/r/${pollId}?embed=1&transparent=1" 
                     title="Epäilyttävin tiimi?" 
-                    class="w-full h-full border-0 rounded-lg" 
+                    class="w-full h-[460px] border-0 rounded-lg" 
                     style="max-width:100%" 
                     loading="lazy" 
                     allow="clipboard-write"
