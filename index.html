@@ -193,7 +193,7 @@
                 </ol>
             </div>
 
-            <!-- 3. ÄÄNESTYSKOODI PANEELI (YLÄOSASSA LINKKISYÖTE, ALLA ISO QR-KOODI) -->
+            <!-- 3. ÄÄNESTYSKOODI PANEELI -->
             <div id="qrPanel" class="panel-slide flex-col justify-between bg-slate-900/95 border-2 border-yellow-500 rounded-xl p-3 shadow-2xl backdrop-blur-lg">
                 <div class="flex justify-between items-center border-b border-yellow-500/40 pb-1.5">
                     <h2 class="text-sm font-bold text-yellow-400 title-font flex items-center gap-2">
@@ -202,14 +202,12 @@
                     <button onclick="togglePanel('qrPanel', 'btnQR')" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 
-                <!-- YLÄOSA: ÄÄNESTYSLINKKI -->
                 <div class="w-full bg-slate-950/80 p-2.5 rounded-xl border border-yellow-500/30 mt-1">
                     <label class="text-xs font-bold text-yellow-300 block mb-1">Äänestyslinkki:</label>
                     <input type="text" id="customUrlInput" placeholder="Liitä StrawPoll-linkki tähän..." oninput="updateLinkAndQR(this.value)" 
                         class="w-full bg-slate-900 text-yellow-400 font-mono text-xs border border-yellow-500/60 p-2 rounded-lg focus:outline-none" />
                 </div>
 
-                <!-- ALAOASA: ISO QR-KOODI JOKA TÄYTTÄÄ LOPUN LAATIKON -->
                 <div class="flex-grow flex items-center justify-center p-2 overflow-hidden min-h-[160px]">
                     <div id="qrcode" class="max-h-full max-w-full flex items-center justify-center"></div>
                     <span id="qrPlaceholder" class="text-slate-400 text-xs font-bold text-center">Syötä osoite ylle luodaksesi QR-koodin</span>
@@ -225,19 +223,21 @@
                     <button onclick="togglePanel('pollResultsPanel', 'btnPollResults')" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
                 </div>
 
-                <div class="my-auto bg-slate-950/80 p-3 rounded-xl border border-purple-500/30 w-full">
+                <div class="my-1 bg-slate-950/80 p-2.5 rounded-xl border border-purple-500/30 w-full flex-shrink-0">
                     <label class="text-[11px] font-bold text-purple-300 block mb-1">StrawPoll-linkki tai ID:</label>
-                    <input type="text" id="livePollUrlInput" placeholder="Liitä StrawPoll-linkki tähän..." oninput="updateLinkAndQR(this.value)" 
-                        class="w-full bg-slate-900 text-purple-300 font-mono text-xs border border-purple-500/50 p-1.5 rounded-lg focus:outline-none mb-2" />
-                    
-                    <button onclick="openStrawPollResults()" class="w-full py-2 bg-gradient-to-r from-purple-700 via-purple-600 to-pink-600 hover:from-purple-600 hover:to-pink-500 text-white font-black text-xs rounded-xl shadow-xl border border-purple-300 transition flex items-center justify-center gap-2 uppercase tracking-wide">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Avaa äänien livetulokset
-                    </button>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="livePollUrlInput" placeholder="Liitä StrawPoll-linkki tähän..." oninput="updateLinkAndQR(this.value)" 
+                            class="flex-grow bg-slate-900 text-purple-300 font-mono text-xs border border-purple-500/50 p-2 rounded-lg focus:outline-none" />
+                        
+                        <button onclick="openStrawPollResults()" class="px-4 py-2 bg-gradient-to-r from-purple-700 via-purple-600 to-pink-600 hover:from-purple-600 hover:to-pink-500 text-white font-black text-xs rounded-lg shadow-xl border border-purple-300 transition flex items-center justify-center gap-2 uppercase tracking-wide flex-shrink-0">
+                            <i class="fa-solid fa-chart-simple"></i> Avaa äänien livetulokset
+                        </button>
+                    </div>
                 </div>
 
-                <p class="text-[10px] text-slate-300 text-center">
-                    Avaa tulokset uudella välilehdellä ilman rajoituksia.
-                </p>
+                <div id="liveVotesContainer" class="flex-grow w-full min-h-[140px] flex items-center justify-center overflow-hidden rounded-xl bg-slate-950/60 border border-purple-500/20">
+                    <span class="text-xs text-slate-400">Syötä linkki ja paina "Avaa äänien livetulokset"</span>
+                </div>
             </div>
 
             <!-- 5. AJASTIN PANEELI -->
@@ -381,14 +381,21 @@
                 alert("Syötä StrawPoll-linkki tai ID ensin!");
                 return;
             }
-            let targetUrl = currentPollUrl;
-            if (!targetUrl.startsWith('http')) {
-                targetUrl = 'https://strawpoll.com/' + targetUrl;
-            }
-            if (!targetUrl.endsWith('/results')) {
-                targetUrl = targetUrl + '/results';
-            }
-            window.open(targetUrl, '_blank');
+
+            let pollId = currentPollUrl.trim();
+            pollId = pollId.replace(/^https?:\/\/(www\.)?strawpoll\.com\//i, '');
+            pollId = pollId.replace(/^(r|forms|embed\/r|embed)\//i, '');
+            pollId = pollId.replace(/\/results\/?$/i, '');
+            pollId = pollId.replace(/\/$/i, '');
+
+            const container = document.getElementById('liveVotesContainer');
+            container.innerHTML = `
+                <iframe 
+                    src="https://strawpoll.com/embed/r/${pollId}" 
+                    class="w-full h-full border-0 rounded-xl" 
+                    allowfullscreen>
+                </iframe>
+            `;
         }
 
         function startTimer(seconds) {
