@@ -21,29 +21,29 @@
         .snowflake {
             position: fixed;
             top: -20px;
-            color: rgba(255, 255, 255, 0.35);
+            color: rgba(255, 255, 255, 0.55);
             font-size: 1.1em;
             pointer-events: none;
             z-index: 1;
             animation: fall linear infinite;
         }
         @keyframes fall {
-            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: var(--item-opacity, 0.5); }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: calc(var(--item-opacity, 0.5) * 0.35); }
         }
         .floating-item {
             position: fixed;
             top: -50px;
             object-fit: cover;
-            opacity: 0.45;
+            opacity: var(--item-opacity, 0.45);
             pointer-events: none;
             z-index: 1;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
             animation: fallItem linear infinite;
         }
         @keyframes fallItem {
-            0% { transform: translateY(-12vh) rotate(0deg); opacity: 0.5; }
-            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+            0% { transform: translateY(-12vh) rotate(0deg); opacity: var(--item-opacity, 0.5); }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: calc(var(--item-opacity, 0.5) * 0.35); }
         }
         .xmas-font { font-family: 'Mountains of Christmas', cursive; }
         .title-font { font-family: 'Montserrat', sans-serif; letter-spacing: 1px; }
@@ -62,7 +62,7 @@
     <div id="snowContainer" aria-hidden="true"></div>
 
     <!-- HEADER -->
-    <header class="bg-gradient-to-r from-emerald-950 via-green-950 to-emerald-950 border-b-2 border-yellow-500/80 py-2 px-4 shadow-2xl relative z-20 flex justify-between items-center flex-shrink-0">
+    <header class="bg-gradient-to-r from-emerald-950 via-green-950 to-emerald-950 border-b-2 border-yellow-500/80 py-2 px-4 shadow-2xl relative z-20 flex flex-wrap justify-between items-center gap-2 flex-shrink-0">
         <div class="flex items-center space-x-3">
             <div class="bg-yellow-500/20 p-2 rounded-xl border border-yellow-400/50 flex items-center justify-center">
                 <i class="fa-solid fa-gifts text-yellow-400 text-xl md:text-2xl"></i>
@@ -75,6 +75,20 @@
                     <i class="fa-solid fa-holly-berry text-red-500 text-[10px]"></i>
                     <span>Laanilan Lukio &bull; Pikkujoulut 2026</span>
                 </div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <button id="bgModeBtn" onclick="toggleBackgroundMode()" class="px-3 py-1 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-shuffle text-yellow-400"></i>
+                <span id="bgModeLabel">Sekaisin</span>
+            </button>
+
+            <div class="px-3 py-1 bg-slate-900/90 border border-yellow-500/60 rounded-xl flex items-center gap-2 shadow text-xs">
+                <i class="fa-solid fa-sliders text-yellow-400"></i>
+                <span class="font-bold text-yellow-300">Voimakkuus</span>
+                <input id="intensitySlider" type="range" min="0" max="100" value="55" oninput="updateIntensity(this.value)" class="w-20 md:w-24 accent-yellow-400 cursor-pointer">
+                <span id="intensityValue" class="font-mono font-bold text-emerald-200 w-9 text-right">55%</span>
             </div>
         </div>
     </header>
@@ -141,17 +155,26 @@
     </footer>
 
     <script>
+        let isMixedMode = true;
+        let intensityPercent = 55;
+
         function createMixedDecorations() {
             const container = document.getElementById('snowContainer');
-            const totalItems = 24;
+            container.innerHTML = '';
+
+            if (intensityPercent <= 0) return;
+
+            const ratio = intensityPercent / 100;
+            const totalItems = Math.max(4, Math.round(ratio * 36));
+            const itemOpacity = Math.min(0.95, Math.max(0.12, ratio * 0.85)).toFixed(2);
 
             for (let i = 0; i < totalItems; i++) {
-                const mode = i % 3;
+                const slot = isMixedMode ? (i % 3) : 0;
                 const leftPos = (Math.random() * 94) + 'vw';
                 const duration = (Math.random() * 7 + 7) + 's';
                 const delay = (Math.random() * 6) + 's';
 
-                if (mode === 0) {
+                if (slot === 0) {
                     const flake = document.createElement('div');
                     flake.className = 'snowflake';
                     flake.innerHTML = '<i class="fa-solid fa-snowflake"></i>';
@@ -159,8 +182,9 @@
                     flake.style.animationDuration = duration;
                     flake.style.animationDelay = delay;
                     flake.style.fontSize = (Math.random() * 10 + 12) + 'px';
+                    flake.style.setProperty('--item-opacity', itemOpacity);
                     container.appendChild(flake);
-                } else if (mode === 1) {
+                } else if (slot === 1) {
                     const badge = document.createElement('img');
                     badge.src = 'merkki.png';
                     badge.alt = '';
@@ -171,6 +195,7 @@
                     badge.style.left = leftPos;
                     badge.style.animationDuration = duration;
                     badge.style.animationDelay = delay;
+                    badge.style.setProperty('--item-opacity', itemOpacity);
                     badge.onerror = function () { this.remove(); };
                     container.appendChild(badge);
                 } else {
@@ -185,11 +210,25 @@
                     cardImg.style.left = leftPos;
                     cardImg.style.animationDuration = duration;
                     cardImg.style.animationDelay = delay;
+                    cardImg.style.setProperty('--item-opacity', itemOpacity);
                     cardImg.onerror = function () { this.remove(); };
                     container.appendChild(cardImg);
                 }
             }
         }
+
+        function toggleBackgroundMode() {
+            isMixedMode = !isMixedMode;
+            document.getElementById('bgModeLabel').textContent = isMixedMode ? 'Sekaisin' : 'Lumihiutaleet';
+            createMixedDecorations();
+        }
+
+        function updateIntensity(val) {
+            intensityPercent = Number(val);
+            document.getElementById('intensityValue').textContent = `${intensityPercent}%`;
+            createMixedDecorations();
+        }
+
         window.onload = createMixedDecorations;
     </script>
 </body>
