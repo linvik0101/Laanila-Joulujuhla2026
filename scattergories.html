@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scattergories - Laanila Pikkujoulut 2026</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Custom Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Impact&family=Montserrat:ital,wght@0,700;0,900;1,900&family=Mountains+of+Christmas:wght@700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
@@ -58,7 +55,6 @@
             text-shadow: 0 0 14px rgba(251, 191, 36, 0.8), 2px 2px 6px #000;
         }
 
-        /* Wheel Styling */
         #wheelCanvas {
             transition: transform 4s cubic-bezier(0.15, 0.99, 0.15, 0.99);
             box-shadow: 0 0 30px rgba(245, 158, 11, 0.4), 0 0 15px rgba(16, 185, 129, 0.3);
@@ -80,11 +76,43 @@
 </head>
 <body class="h-screen flex flex-col justify-between overflow-hidden">
 
+    <!-- TERVETULONÄKYMÄ -->
+    <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-between p-6 text-center">
+        <div class="w-full flex justify-start">
+            <a href="index.html" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-amber-400/60 rounded-xl font-bold text-xs text-amber-300 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Takaisin valikkoon</span>
+            </a>
+        </div>
+
+        <div class="max-w-2xl mx-auto my-auto flex flex-col items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-400/20 border-2 border-amber-400/70 flex items-center justify-center shadow-xl">
+                <i class="fa-solid fa-arrows-spin text-amber-300 text-3xl"></i>
+            </div>
+            <h2 class="text-2xl md:text-4xl jeopardy-font jeopardy-gold uppercase">
+                Tervetuloa pelaamaan Scattergoriesia!
+            </h2>
+            <p class="text-sm md:text-base text-emerald-200/90">
+                Laanilan Lukio &bull; Pikkujoulut 2026
+            </p>
+        </div>
+
+        <div class="pb-2">
+            <button onclick="enterGame()" class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs md:text-sm rounded-xl shadow-lg transition active:scale-95">
+                Siirry pelaamaan
+            </button>
+        </div>
+    </div>
+
     <div id="snowContainer" aria-hidden="true"></div>
 
     <!-- HEADER -->
     <header class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 border-b-2 border-amber-400 py-1.5 px-4 shadow-2xl flex flex-wrap justify-between items-center relative z-10 flex-shrink-0">
         <div class="flex items-center space-x-2">
+            <a href="index.html" class="px-2.5 py-1 bg-slate-800/90 hover:bg-slate-700 text-amber-300 text-xs font-bold rounded-lg shadow transition flex items-center gap-1.5 border border-amber-400/60 mr-1">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Takaisin valikkoon</span>
+            </a>
             <i class="fa-solid fa-snowflake text-amber-300 text-xl md:text-2xl drop-shadow"></i>
             <div class="flex flex-col">
                 <div class="flex items-baseline gap-1.5">
@@ -122,18 +150,15 @@
                 <i class="fa-solid fa-arrows-spin text-emerald-400"></i> Kirjainhyrrä
             </h2>
 
-            <!-- Wheel Container -->
             <div class="relative flex flex-col items-center justify-center my-2">
                 <div class="wheel-pointer absolute -top-3 z-20"></div>
                 <canvas id="wheelCanvas" width="220" height="220" class="rounded-full border-4 border-amber-400"></canvas>
             </div>
 
-            <!-- Spin Button -->
             <button id="spinBtn" onclick="spinWheel()" class="mt-1 px-5 py-2 bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black text-base rounded-xl shadow-lg transform active:scale-95 transition border border-amber-200 flex items-center gap-2">
                 <i class="fa-solid fa-play"></i> PYÖRITÄ HYRRÄÄ
             </button>
 
-            <!-- Selected Letter Display -->
             <div class="mt-2 text-center">
                 <span class="text-emerald-300/90 text-[10px] font-bold uppercase tracking-widest block">KIERROKSEN KIRJAIN:</span>
                 <span id="selectedLetter" class="text-4xl md:text-5xl font-black text-white jeopardy-font gold-glow inline-block min-h-[50px] leading-tight">
@@ -145,7 +170,6 @@
         <!-- RIGHT: CATEGORIES & TIMER -->
         <div class="flex flex-col items-center justify-between bg-gradient-to-b from-slate-900/90 to-emerald-950/90 border-2 border-amber-400/80 p-3 rounded-2xl shadow-2xl backdrop-blur-md w-full md:w-2/3 h-full min-h-0">
             
-            <!-- Category Title, Category Count & Timer Header -->
             <div class="w-full flex flex-wrap justify-between items-center gap-2 border-b border-amber-400/30 pb-2 flex-shrink-0">
                 <div class="flex flex-wrap items-center gap-2">
                     <h2 class="text-amber-300 font-bold text-base md:text-lg uppercase tracking-wider flex items-center gap-1.5">
@@ -162,7 +186,6 @@
                     </div>
                 </div>
 
-                <!-- Timer Control -->
                 <div class="flex items-center gap-2">
                     <div class="text-right">
                         <span id="timerText" class="text-amber-300 font-mono font-extrabold text-xl md:text-2xl drop-shadow">60 s</span>
@@ -173,12 +196,8 @@
                 </div>
             </div>
 
-            <!-- Categories List Grid -->
-            <div class="w-full my-1.5 flex flex-col gap-1 flex-grow justify-center min-h-0" id="categoryList">
-                <!-- Categories populated by JS -->
-            </div>
+            <div class="w-full my-1.5 flex flex-col gap-1 flex-grow justify-center min-h-0" id="categoryList"></div>
 
-            <!-- Rule Reminder Box -->
             <div class="w-full bg-slate-950/80 border border-emerald-500/40 py-1 px-2 rounded-xl text-center text-[11px] text-emerald-100/90 shadow-inner flex-shrink-0">
                 <i class="fa-solid fa-circle-info text-amber-400 mr-1"></i> 
                 <strong>Sääntö:</strong> Pisteen saa vain sanoista, joita <u>kukaan muu tiimi ei ole kirjoittanut</u>!
@@ -189,7 +208,6 @@
     <!-- SCOREBOARD FOOTER WITH 3-6 TEAM SELECTOR -->
     <footer class="bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-950 border-t-2 border-amber-400 py-1.5 px-3 shadow-2xl relative z-10 flex-shrink-0">
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-2">
-            <!-- Team Count Selector (3-6) -->
             <div class="flex items-center gap-1 flex-shrink-0">
                 <span class="text-[10px] uppercase font-bold text-amber-300 tracking-wider mr-1">TIIMIT:</span>
                 <button onclick="setTeamCount(3)" id="btnTeam3" class="px-2 py-0.5 text-xs font-bold rounded border bg-slate-800 border-amber-400/40 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">3</button>
@@ -198,14 +216,11 @@
                 <button onclick="setTeamCount(6)" id="btnTeam6" class="px-2 py-0.5 text-xs font-bold rounded border bg-slate-800 border-amber-400/40 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">6</button>
             </div>
 
-            <!-- Dynamic Teams inserted via JS -->
             <div class="flex-grow w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2" id="scoreboardContainer"></div>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT GAME LOGIC -->
     <script>
-        // --- GAME CONFIGURATION ---
         const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'V', 'Y'];
         
         let categories = [
@@ -231,9 +246,13 @@
         let timerTimeLeft = 60;
         let isTimerRunning = false;
 
-        // --- AUDIO ENGINE ---
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         let audioCtx = null;
+
+        function enterGame() {
+            const overlay = document.getElementById('welcomeOverlay');
+            if (overlay) overlay.classList.add('hidden');
+        }
 
         function initAudio() {
             if (!audioCtx) audioCtx = new AudioContext();
@@ -316,7 +335,6 @@
             document.getElementById('soundText').textContent = audioEnabled ? "Äänet Päällä" : "Äänet Pois";
         }
 
-        // --- RESET GAME LOGIC ---
         function resetGame() {
             stopTimer();
             timerTimeLeft = 60;
@@ -341,7 +359,6 @@
             playSound('reset');
         }
 
-        // --- DRAW SPINNER WHEEL ---
         const canvas = document.getElementById('wheelCanvas');
         const ctx = canvas.getContext('2d');
         const numSlices = LETTERS.length;
@@ -377,7 +394,6 @@
             });
         }
 
-        // --- SPIN WHEEL LOGIC ---
         function spinWheel() {
             if (isSpinning) return;
             
@@ -424,7 +440,6 @@
             }, 4000);
         }
 
-        // --- CATEGORY COUNT & RENDERING (3-8) ---
         function setCategoryCount(count) {
             while (categories.length < count) {
                 categories.push(`Kategoria ${categories.length + 1}`);
@@ -476,7 +491,6 @@
             }
         }
 
-        // --- TIMER LOGIC ---
         function startTimer() {
             stopTimer();
             timerTimeLeft = 60;
@@ -556,7 +570,6 @@
             }
         }
 
-        // --- TEAM COUNT & SCOREBOARD (3-6) ---
         function setTeamCount(count) {
             while (teams.length < count) {
                 teams.push({ name: `Joukkue ${teams.length + 1}`, score: 0 });
@@ -617,7 +630,6 @@
             renderScoreboard();
         }
 
-        // --- SNOW ANIMATION ---
         function createSnow() {
             const container = document.getElementById('snowContainer');
             for (let i = 0; i < 20; i++) {
@@ -631,7 +643,6 @@
             }
         }
 
-        // INITIALIZE
         window.onload = function() {
             drawWheel();
             setCategoryCount(6);
