@@ -59,13 +59,45 @@
 </head>
 <body class="h-screen flex flex-col justify-between relative overflow-hidden">
 
+    <!-- TERVETULONÄKYMÄ -->
+    <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-between p-6 text-center">
+        <div class="w-full flex justify-start">
+            <a href="index.html" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Takaisin valikkoon</span>
+            </a>
+        </div>
+
+        <div class="max-w-2xl mx-auto my-auto flex flex-col items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-yellow-500/20 border-2 border-yellow-400/70 flex items-center justify-center shadow-xl">
+                <i class="fa-solid fa-user-ninja text-yellow-400 text-3xl"></i>
+            </div>
+            <h2 class="text-2xl md:text-4xl title-font font-black text-yellow-300 uppercase gold-glow">
+                Tervetuloa pelaamaan Impostor-sanapeliä!
+            </h2>
+            <p class="text-sm md:text-base text-emerald-200/90">
+                Laanilan Lukio &bull; Pikkujoulut 2026
+            </p>
+        </div>
+
+        <div class="pb-2">
+            <button onclick="enterGame()" class="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-xs md:text-sm rounded-xl shadow-lg transition active:scale-95">
+                Siirry pelaamaan
+            </button>
+        </div>
+    </div>
+
     <div id="snowContainer" aria-hidden="true"></div>
 
     <!-- HEADER & TOOLBAR -->
     <header class="bg-gradient-to-r from-emerald-950 via-green-950 to-emerald-950 border-b-2 border-yellow-500/80 py-1.5 px-4 shadow-2xl relative z-30 flex flex-wrap justify-between items-center gap-2 flex-shrink-0">
         
-        <!-- LAANILA-LOGO -->
+        <!-- LAANILA-LOGO + VALIKKOLINKKI -->
         <div class="flex items-center space-x-3">
+            <a href="index.html" class="px-2.5 py-1 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Takaisin valikkoon</span>
+            </a>
             <div class="bg-yellow-500/20 p-1.5 rounded-xl border border-yellow-400/50 flex items-center justify-center">
                 <i class="fa-solid fa-user-ninja text-yellow-400 text-xl md:text-2xl"></i>
             </div>
@@ -145,7 +177,6 @@
                 </div>
 
                 <div class="flex-1 flex flex-col justify-around my-1 gap-2 max-w-4xl mx-auto w-full">
-                    <!-- KATEGORIA LAATIKKO -->
                     <div class="w-full bg-slate-950/90 border-2 border-yellow-500/70 py-2 md:py-3 px-3 rounded-xl shadow-inner flex flex-col justify-center">
                         <span class="text-yellow-400 font-bold text-[10px] uppercase tracking-widest block leading-none mb-1">KATEGORIA:</span>
                         <span id="displayCategory" class="text-xl md:text-3xl font-extrabold text-yellow-300 title-font gold-glow leading-tight block uppercase">
@@ -153,7 +184,6 @@
                         </span>
                     </div>
 
-                    <!-- SALAINEN SANA LAATIKKO -->
                     <div class="w-full bg-slate-950/90 border-2 border-emerald-400 py-3 md:py-5 px-3 rounded-xl shadow-inner flex flex-col justify-center">
                         <span class="text-emerald-400 font-bold text-[10px] uppercase tracking-widest block leading-none mb-1">SALAINEN SANA:</span>
                         <span id="displayWord" class="text-3xl md:text-5xl font-black text-white title-font tracking-widest gold-glow block uppercase leading-tight">
@@ -161,7 +191,6 @@
                         </span>
                     </div>
 
-                    <!-- VIHJE LAATIKKO -->
                     <div class="w-full bg-gradient-to-r from-red-950 via-red-900 to-red-950 border-2 border-red-500 py-3 md:py-4 px-3 rounded-xl shadow-lg flex flex-col justify-center">
                         <span class="text-yellow-400 font-black text-[10px] uppercase tracking-widest block leading-none mb-1">
                             <i class="fa-solid fa-user-ninja text-red-400 mr-1"></i> IMPOSTORIN SAAMA VIHJE:
@@ -268,7 +297,6 @@
     <footer class="bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-950 border-t-2 border-yellow-500/80 py-1.5 px-3 shadow-2xl relative z-30 flex-shrink-0">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
             
-            <!-- TIIMIMÄÄRÄN VALITSIN (3-6) -->
             <div class="flex items-center gap-1 flex-shrink-0">
                 <span class="text-[9px] uppercase font-bold text-yellow-400/80 tracking-widest mr-1">TIIMIT:</span>
                 <button onclick="setTeamCount(3)" id="btnTeam3" class="px-2 py-0.5 text-[11px] font-bold rounded border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950 transition">3</button>
@@ -277,7 +305,6 @@
                 <button onclick="setTeamCount(6)" id="btnTeam6" class="px-2 py-0.5 text-[11px] font-bold rounded border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950 transition">6</button>
             </div>
 
-            <!-- TIIMIEN PISTEKORTIT -->
             <div class="flex-grow w-full grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5" id="scoreboard"></div>
         </div>
     </footer>
@@ -302,6 +329,11 @@
         let timerTimeLeft = 60;
         let defaultTimerValue = 60;
         let currentPollUrl = "";
+
+        function enterGame() {
+            const overlay = document.getElementById('welcomeOverlay');
+            if (overlay) overlay.classList.add('hidden');
+        }
 
         function togglePanel(panelId, btnId) {
             const wordPanel = document.getElementById('wordPanel');
