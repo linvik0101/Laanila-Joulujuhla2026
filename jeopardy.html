@@ -4,17 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jeopardy! Laanila - Pikkujoulut 2026</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Custom Google Fonts for TV Show & Festive feel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Impact&family=Montserrat:ital,wght@0,700;0,900;1,900&family=Mountains+of+Christmas:wght@700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
 
     <style>
-        /* Festive Xmas Jeopardy Custom Styling */
         body {
             background: radial-gradient(circle, #1a0206 0%, #0d0003 60%, #050001 100%);
             font-family: 'Roboto', sans-serif;
@@ -23,7 +19,6 @@
             position: relative;
         }
 
-        /* Festive snowfall background effect */
         .snowflake {
             position: fixed;
             top: -10px;
@@ -81,35 +76,56 @@
             background: radial-gradient(circle at center, #991b1b 0%, #450a0a 70%, #180303 100%);
         }
 
-        /* Custom Scrollbars */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0d0003;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #f59e0b;
-            border-radius: 4px;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d0003; }
+        ::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 4px; }
     </style>
 </head>
 <body class="h-screen flex flex-col justify-between overflow-hidden">
 
-    <!-- Snowflakes Background Containers -->
+    <!-- TERVETULONÄKYMÄ -->
+    <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-between p-6 text-center">
+        <div class="w-full flex justify-start">
+            <a href="index.html" class="px-3 py-1.5 bg-red-950 hover:bg-red-900 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Takaisin valikkoon</span>
+            </a>
+        </div>
+
+        <div class="max-w-2xl mx-auto my-auto flex flex-col items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-amber-400/20 border-2 border-yellow-400/70 flex items-center justify-center shadow-xl">
+                <i class="fa-solid fa-trophy text-yellow-400 text-3xl"></i>
+            </div>
+            <h2 class="text-2xl md:text-4xl jeopardy-font jeopardy-gold uppercase">
+                Tervetuloa pelaamaan Jeopardya!
+            </h2>
+            <p class="text-sm md:text-base text-yellow-200/90">
+                Laanilan Lukio &bull; Pikkujoulut 2026
+            </p>
+        </div>
+
+        <div class="pb-2">
+            <button onclick="enterGame()" class="px-4 py-2 bg-yellow-400 hover:bg-yellow-300 text-red-950 font-black text-xs md:text-sm rounded-xl shadow-lg transition active:scale-95">
+                Siirry pelaamaan
+            </button>
+        </div>
+    </div>
+
     <div id="snowContainer" aria-hidden="true"></div>
 
     <!-- TOP BAR / HEADER -->
     <header class="bg-gradient-to-r from-red-950 via-green-950 to-red-950 border-b-2 border-yellow-500 py-1.5 px-4 shadow-xl flex flex-wrap justify-between items-center relative z-10 flex-shrink-0">
-        <!-- Logo and Title Area with LAANILA badge -->
         <div class="flex items-center space-x-2">
+            <a href="index.html" class="px-2.5 py-1 bg-red-900/90 hover:bg-red-800 text-yellow-300 text-xs font-bold rounded-lg shadow transition flex items-center gap-1.5 border border-yellow-500/60 mr-1">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Takaisin valikkoon</span>
+            </a>
             <i class="fa-solid fa-snowflake text-yellow-400 text-2xl md:text-3xl animate-spin-slow"></i>
             <div class="flex flex-col">
                 <div class="flex items-baseline gap-1.5">
                     <h1 class="text-2xl md:text-3xl jeopardy-font jeopardy-gold tracking-widest uppercase inline-block leading-none">
                         JEOPARDY!
                     </h1>
-                    <!-- TV Show Subscript Style Laanila Badge -->
                     <span class="text-[10px] md:text-xs font-black bg-gradient-to-r from-yellow-400 to-amber-500 text-red-950 px-1.5 py-0.2 rounded shadow border border-yellow-200 uppercase tracking-widest italic transform -rotate-3">
                         LAANILA
                     </span>
@@ -121,13 +137,11 @@
         </div>
 
         <div class="flex items-center space-x-2 mt-1 sm:mt-0">
-            <!-- Audio Toggle Button -->
             <button id="audioBtn" onclick="toggleAudio()" class="px-3 py-1 bg-yellow-500 hover:bg-yellow-400 text-red-950 text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center space-x-1.5 border border-yellow-200">
                 <i id="soundIcon" class="fa-solid fa-volume-high"></i>
                 <span id="soundText">Äänet Päällä</span>
             </button>
             
-            <!-- Reset Button -->
             <button onclick="confirmReset()" class="px-3 py-1 bg-red-700 hover:bg-red-600 text-yellow-200 text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center space-x-1.5 border border-red-500">
                 <i class="fa-solid fa-rotate-right"></i>
                 <span class="hidden md:inline">Nollaa Peli</span>
@@ -137,15 +151,12 @@
 
     <!-- MAIN GAME BOARD -->
     <main class="flex-grow flex items-center justify-center p-2 md:p-3 relative z-10 overflow-hidden">
-        <div id="gameBoard" class="w-full max-w-6xl h-full grid grid-cols-5 gap-1.5 md:gap-2">
-            <!-- Grid generated by JS -->
-        </div>
+        <div id="gameBoard" class="w-full max-w-6xl h-full grid grid-cols-5 gap-1.5 md:gap-2"></div>
     </main>
 
     <!-- SCOREBOARD FOOTER WITH 3-6 TEAM SELECTOR -->
     <footer class="bg-gradient-to-r from-green-950 via-red-950 to-green-950 border-t-2 border-yellow-500 py-1.5 px-3 shadow-xl relative z-10 flex-shrink-0">
         <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-2">
-            <!-- Team Count Selector (3-6) -->
             <div class="flex items-center gap-1 flex-shrink-0">
                 <span class="text-[10px] uppercase font-bold text-yellow-300 tracking-wider mr-1">TIIMIT:</span>
                 <button onclick="setTeamCount(3)" id="btnTeam3" class="px-2.5 py-0.5 text-xs font-bold rounded border bg-red-900/90 border-yellow-500/50 text-yellow-300 hover:bg-yellow-400 hover:text-red-950 transition">3</button>
@@ -154,14 +165,12 @@
                 <button onclick="setTeamCount(6)" id="btnTeam6" class="px-2.5 py-0.5 text-xs font-bold rounded border bg-red-900/90 border-yellow-500/50 text-yellow-300 hover:bg-yellow-400 hover:text-red-950 transition">6</button>
             </div>
 
-            <!-- Dynamic Team Cards -->
             <div id="scoreboardContainer" class="flex-grow w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
         </div>
     </footer>
 
     <!-- FULLSCREEN QUESTION MODAL -->
     <div id="questionModal" class="fixed inset-0 xmas-screen-gradient z-50 flex flex-col justify-between p-4 md:p-8 hidden opacity-0 transition-opacity duration-300">
-        <!-- Modal Top Bar -->
         <div class="flex justify-between items-center border-b border-yellow-500 pb-2">
             <div class="flex flex-col">
                 <span id="modalCategory" class="text-yellow-400 font-bold text-base md:text-xl uppercase tracking-wider flex items-center gap-2">
@@ -176,34 +185,27 @@
             </button>
         </div>
 
-        <!-- Question & Answer Display Area -->
         <div class="flex-grow flex flex-col items-center justify-center text-center my-4 max-w-4xl mx-auto w-full px-4">
-            <!-- Question Box -->
             <div id="modalQuestion" class="text-xl md:text-3xl font-bold text-white mb-6 leading-snug drop-shadow-md">
                 Tähän tulee kysymysteksti...
             </div>
 
-            <!-- 15s Timer Display Container -->
             <div id="timerContainer" class="w-full max-w-xl my-2 flex flex-col items-center">
                 <div class="flex items-center justify-between w-full mb-1 px-1">
                     <span class="text-yellow-300 font-bold text-xs uppercase tracking-wider">Vastausaika</span>
                     <span id="timerText" class="text-yellow-400 font-mono font-extrabold text-lg">15 s</span>
                 </div>
-                <!-- Progress Bar -->
                 <div class="w-full bg-red-950 border border-yellow-500 rounded-full h-3.5 overflow-hidden p-0.5">
                     <div id="timerBar" class="bg-gradient-to-r from-green-500 via-yellow-400 to-red-500 h-full rounded-full transition-all duration-1000 w-full"></div>
                 </div>
             </div>
 
-            <!-- Answer Box (Hidden initially) -->
             <div id="modalAnswer" class="hidden text-lg md:text-2xl font-extrabold text-yellow-300 bg-red-950 bg-opacity-80 p-4 rounded-xl border-2 border-yellow-400 shadow-xl max-w-2xl w-full animate-bounce-short">
                 Oikea vastaus näkyy tässä!
             </div>
         </div>
 
-        <!-- Modal Controls & Team Score Allocation -->
         <div class="flex flex-col items-center gap-3 border-t border-yellow-500 pt-3">
-            <!-- Action Buttons -->
             <div class="flex flex-wrap justify-center gap-3">
                 <button id="startTimerBtn" onclick="startTimer()" class="px-5 py-2 bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-extrabold text-base rounded-xl shadow-lg transform active:scale-95 transition flex items-center gap-2 border border-yellow-400">
                     <i class="fa-solid fa-stopwatch"></i> Käynnistä Aika (15s)
@@ -216,12 +218,9 @@
                 </button>
             </div>
 
-            <!-- Quick Points assign inside Modal -->
             <div class="w-full max-w-4xl flex flex-wrap justify-center items-center gap-2 mt-1">
                 <span class="text-yellow-400 text-xs font-bold uppercase tracking-wider mr-1">Pisteet joukkueelle:</span>
-                <div id="modalTeamButtons" class="flex flex-wrap gap-1.5 justify-center">
-                    <!-- Dynamic team buttons injected via JS -->
-                </div>
+                <div id="modalTeamButtons" class="flex flex-wrap gap-1.5 justify-center"></div>
             </div>
         </div>
     </div>
@@ -243,9 +242,7 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT GAME LOGIC -->
     <script>
-        // --- GAME DATA SETUP ---
         const CATEGORIES = [
             "KATEGORIA 1",
             "KATEGORIA 2",
@@ -256,9 +253,7 @@
 
         const POINT_LEVELS = [100, 200, 300, 400, 500];
 
-        // Sample Festive Questions Grid (5x5)
         const QUESTIONS_DATA = [
-            // Category 1
             [
                 { q: "Kysymys", a: "Vastaus" },
                 { q: "Kysymys", a: "Vastaus" },
@@ -266,7 +261,6 @@
                 { q: "Kysymys", a: "Vastaus" },
                 { q: "Kysymys", a: "Vastaus" }
             ],
-            // Category 2
             [
                 { q: "Kysymys", a: "Vastaus" },
                 { q: "Kysymys", a: "Vastaus" },
@@ -274,7 +268,6 @@
                 { q: "Kysymys", a: "Vastaus" },
                 { q: "Kysymys", a: "Vastaus" }
             ],
-            // Category 3
             [
                 { q: "Kysymys", a: "Vastaus" },
                 { q: "Kysymys", a: "Vastaus" },
@@ -282,7 +275,6 @@
                 { q: "Kysymys", a: "Vastaus" },
                 { q: "Kysymys", a: "Vastaus" }
             ],
-            // Category 4
             [
                 { q: "Kysymys", a: "Vastaus" },
                 { q: "Kysymys", a: "Vastaus" },
@@ -290,7 +282,6 @@
                 { q: "Kysymys", a: "Vastaus" },
                 { q: "Kysymys", a: "Vastaus" }
             ],
-            // Category 5
             [
                 { q: "Kysymys", a: "Vastaus" },
                 { q: "Kysymys", a: "Vastaus" },
@@ -300,7 +291,6 @@
             ]
         ];
 
-        // --- GAME STATE (3-6 TEAMS SUPPORTED) ---
         let teams = [
             { name: "Joukkue 1", score: 0 },
             { name: "Joukkue 2", score: 0 },
@@ -308,25 +298,23 @@
             { name: "Joukkue 4", score: 0 }
         ];
 
-        let playedCards = new Set(); // Tracks clicked questions e.g. "0-2"
+        let playedCards = new Set();
         let activeQuestion = null;
         let audioEnabled = true;
-
-        // Timer variables
         let timerInterval = null;
         let timeLeft = 15;
 
-        // --- WEB AUDIO API (Retro Sound Effects) ---
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         let audioCtx = null;
 
+        function enterGame() {
+            const overlay = document.getElementById('welcomeOverlay');
+            if (overlay) overlay.classList.add('hidden');
+        }
+
         function initAudio() {
-            if (!audioCtx) {
-                audioCtx = new AudioContext();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            if (!audioCtx) audioCtx = new AudioContext();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
         }
 
         function playSound(type) {
@@ -409,7 +397,6 @@
             }
         }
 
-        // --- RENDER GAME BOARD ---
         function renderBoard() {
             const board = document.getElementById('gameBoard');
             board.innerHTML = '';
@@ -444,7 +431,6 @@
             });
         }
 
-        // --- TEAM COUNT SWITCHER (3-6) ---
         function setTeamCount(count) {
             while (teams.length < count) {
                 teams.push({ name: `Joukkue ${teams.length + 1}`, score: 0 });
@@ -466,7 +452,6 @@
             renderScoreboard();
         }
 
-        // --- RENDER SCOREBOARD ---
         function renderScoreboard() {
             const container = document.getElementById('scoreboardContainer');
             container.innerHTML = '';
@@ -528,7 +513,6 @@
             });
         }
 
-        // --- SCORE CONTROLS ---
         function changeScore(teamIdx, delta) {
             teams[teamIdx].score += delta;
             playSound(delta > 0 ? 'scoreUp' : 'scoreDown');
@@ -540,7 +524,6 @@
             renderScoreboard();
         }
 
-        // --- MODAL & QUESTION HANDLING ---
         function openQuestion(catIdx, levelIdx) {
             const cardId = `${catIdx}-${levelIdx}`;
             if (playedCards.has(cardId)) return;
@@ -570,7 +553,6 @@
             playSound('open');
         }
 
-        // --- TIMER LOGIC ---
         function resetTimer() {
             if (timerInterval) clearInterval(timerInterval);
             timerInterval = null;
@@ -661,7 +643,6 @@
             }, 300);
         }
 
-        // --- RESET GAME LOGIC ---
         function confirmReset() {
             const modal = document.getElementById('resetModal');
             modal.classList.remove('hidden');
@@ -687,7 +668,6 @@
             playSound('scoreUp');
         }
 
-        // --- SNOWFLAKE EFFECT GENERATOR ---
         function createSnowflakes() {
             const container = document.getElementById('snowContainer');
             const flakeCount = 20;
@@ -703,7 +683,6 @@
             }
         }
 
-        // --- INITIALIZATION ON LOAD ---
         window.onload = function () {
             renderBoard();
             setTeamCount(4);
