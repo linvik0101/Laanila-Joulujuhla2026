@@ -19,18 +19,22 @@
             user-select: none;
             overflow-x: hidden;
         }
-        .snowflake {
+        .floating-badge {
             position: fixed;
-            top: -10px;
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 1.2em;
+            top: -50px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            object-fit: cover;
+            opacity: 0.4;
             pointer-events: none;
             z-index: 1;
-            animation: fall linear infinite;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+            animation: fallBadge linear infinite;
         }
-        @keyframes fall {
-            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+        @keyframes fallBadge {
+            0% { transform: translateY(-12vh) rotate(0deg); opacity: 0.45; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.15; }
         }
         .xmas-font { font-family: 'Mountains of Christmas', cursive; }
         .title-font { font-family: 'Montserrat', sans-serif; letter-spacing: 1px; }
@@ -87,12 +91,11 @@
         </div>
     </div>
 
-    <div id="snowContainer" aria-hidden="true"></div>
+    <div id="badgeContainer" aria-hidden="true"></div>
 
     <!-- HEADER & TOOLBAR -->
     <header class="bg-gradient-to-r from-emerald-950 via-green-950 to-emerald-950 border-b-2 border-yellow-500/80 py-1.5 px-4 shadow-2xl relative z-30 flex flex-wrap justify-between items-center gap-2 flex-shrink-0">
         
-        <!-- LAANILA-LOGO + VALIKKOLINKKI -->
         <div class="flex items-center space-x-3">
             <a href="index.html" class="px-2.5 py-1 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow transition flex items-center gap-1.5">
                 <i class="fa-solid fa-arrow-left"></i>
@@ -149,10 +152,7 @@
                 <button onclick="prevRound()" class="w-7 h-7 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black text-xs flex items-center justify-center shadow transition active:scale-95">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
-                <div>
-                    <span class="text-[8px] uppercase font-bold text-yellow-400/80 tracking-widest block leading-none">KIERROS</span>
-                    <span id="currentRoundTitle" class="text-sm font-bold text-white title-font leading-tight">Kierros 1 / 4</span>
-                </div>
+                <span id="currentRoundTitle" class="text-sm font-bold text-white title-font leading-tight">Kierros 1 / 4</span>
                 <button onclick="nextRound()" class="w-7 h-7 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black text-xs flex items-center justify-center shadow transition active:scale-95">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
@@ -278,13 +278,16 @@
                     <button onclick="togglePanel('timerPanel', 'btnTimer')" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="my-auto">
-                    <span id="timerDisplay" class="text-4xl md:text-6xl font-mono font-black text-yellow-400 gold-glow">60 s</span>
+                    <span id="timerDisplay" class="text-4xl md:text-6xl font-mono font-black text-yellow-400 gold-glow">20 s</span>
                 </div>
                 <div class="flex flex-wrap justify-center gap-1.5 mt-auto">
-                    <button onclick="startTimer(60)" class="px-3 py-1 bg-emerald-700 hover:bg-emerald-600 font-bold text-xs text-white rounded-lg shadow border border-emerald-400 transition">60 s</button>
-                    <button onclick="startTimer(30)" class="px-3 py-1 bg-yellow-600 hover:bg-yellow-500 font-bold text-xs text-white rounded-lg shadow border border-yellow-300 transition">30 s</button>
-                    <button onclick="stopTimer()" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 font-bold text-xs text-white rounded-lg shadow border border-slate-400 transition">Pysäytä</button>
-                    <button onclick="resetTimer()" class="px-3 py-1 bg-red-800 hover:bg-red-700 font-bold text-xs text-white rounded-lg shadow border border-red-400 transition flex items-center gap-1">
+                    <button onclick="startTimer(20)" class="px-2.5 py-1 bg-emerald-700 hover:bg-emerald-600 font-bold text-xs text-white rounded-lg shadow border border-emerald-400 transition">20 s</button>
+                    <button onclick="startTimer(30)" class="px-2.5 py-1 bg-yellow-600 hover:bg-yellow-500 font-bold text-xs text-white rounded-lg shadow border border-yellow-300 transition">30 s</button>
+                    <button onclick="startTimer(40)" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-500 font-bold text-xs text-white rounded-lg shadow border border-amber-300 transition">40 s</button>
+                    <button onclick="startTimer(50)" class="px-2.5 py-1 bg-orange-700 hover:bg-orange-600 font-bold text-xs text-white rounded-lg shadow border border-orange-400 transition">50 s</button>
+                    <button onclick="startTimer(60)" class="px-2.5 py-1 bg-teal-700 hover:bg-teal-600 font-bold text-xs text-white rounded-lg shadow border border-teal-400 transition">60 s</button>
+                    <button onclick="stopTimer()" class="px-2.5 py-1 bg-slate-700 hover:bg-slate-600 font-bold text-xs text-white rounded-lg shadow border border-slate-400 transition">Pysäytä</button>
+                    <button onclick="resetTimer()" class="px-2.5 py-1 bg-red-800 hover:bg-red-700 font-bold text-xs text-white rounded-lg shadow border border-red-400 transition flex items-center gap-1">
                         <i class="fa-solid fa-rotate-left"></i> Nollaa
                     </button>
                 </div>
@@ -326,8 +329,8 @@
         ];
 
         let timerInterval = null;
-        let timerTimeLeft = 60;
-        let defaultTimerValue = 60;
+        let timerTimeLeft = 20;
+        let defaultTimerValue = 20;
         let currentPollUrl = "";
 
         function enterGame() {
@@ -532,23 +535,30 @@
             renderScoreboard();
         }
 
-        function createSnow() {
-            const container = document.getElementById('snowContainer');
-            for (let i = 0; i < 15; i++) {
-                const flake = document.createElement('div');
-                flake.className = 'snowflake';
-                flake.innerHTML = '<i class="fa-solid fa-snowflake"></i>';
-                flake.style.left = Math.random() * 100 + 'vw';
-                flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
-                flake.style.animationDelay = (Math.random() * 5) + 's';
-                container.appendChild(flake);
+        function createBadges() {
+            const container = document.getElementById('badgeContainer');
+            for (let i = 0; i < 10; i++) {
+                const badge = document.createElement('img');
+                badge.src = 'merkki.png';
+                badge.alt = '';
+                badge.className = 'floating-badge';
+                badge.style.left = Math.random() * 95 + 'vw';
+                const size = Math.random() * 12 + 26;
+                badge.style.width = size + 'px';
+                badge.style.height = size + 'px';
+                badge.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                badge.style.animationDelay = (Math.random() * 5) + 's';
+                badge.onerror = function () {
+                    this.remove();
+                };
+                container.appendChild(badge);
             }
         }
 
         window.onload = function() {
             updateRoundDisplay();
             renderScoreboard();
-            createSnow();
+            createBadges();
         };
     </script>
 </body>
