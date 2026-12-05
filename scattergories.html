@@ -21,9 +21,9 @@
 
         .snowflake {
             position: fixed;
-            top: -10px;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 1em;
+            top: -20px;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 1.1em;
             pointer-events: none;
             z-index: 1;
             animation: fall linear infinite;
@@ -32,6 +32,20 @@
         @keyframes fall {
             0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
             100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+        }
+        .floating-item {
+            position: fixed;
+            top: -50px;
+            object-fit: cover;
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+            animation: fallItem linear infinite;
+        }
+        @keyframes fallItem {
+            0% { transform: translateY(-12vh) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.15; }
         }
 
         .jeopardy-font {
@@ -630,16 +644,53 @@
             renderScoreboard();
         }
 
-        function createSnow() {
+        function createMixedDecorations() {
             const container = document.getElementById('snowContainer');
-            for (let i = 0; i < 20; i++) {
-                const flake = document.createElement('div');
-                flake.className = 'snowflake';
-                flake.innerHTML = '<i class="fa-solid fa-snowflake"></i>';
-                flake.style.left = Math.random() * 100 + 'vw';
-                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
-                flake.style.animationDelay = (Math.random() * 5) + 's';
-                container.appendChild(flake);
+            const totalItems = 21;
+
+            for (let i = 0; i < totalItems; i++) {
+                const mode = i % 3;
+                const leftPos = (Math.random() * 94) + 'vw';
+                const duration = (Math.random() * 7 + 7) + 's';
+                const delay = (Math.random() * 6) + 's';
+
+                if (mode === 0) {
+                    const flake = document.createElement('div');
+                    flake.className = 'snowflake';
+                    flake.innerHTML = '<i class="fa-solid fa-snowflake"></i>';
+                    flake.style.left = leftPos;
+                    flake.style.animationDuration = duration;
+                    flake.style.animationDelay = delay;
+                    flake.style.fontSize = (Math.random() * 10 + 11) + 'px';
+                    container.appendChild(flake);
+                } else if (mode === 1) {
+                    const badge = document.createElement('img');
+                    badge.src = 'merkki.png';
+                    badge.alt = '';
+                    badge.className = 'floating-item rounded-full';
+                    const size = Math.random() * 12 + 26;
+                    badge.style.width = size + 'px';
+                    badge.style.height = size + 'px';
+                    badge.style.left = leftPos;
+                    badge.style.animationDuration = duration;
+                    badge.style.animationDelay = delay;
+                    badge.onerror = function () { this.remove(); };
+                    container.appendChild(badge);
+                } else {
+                    const cardImg = document.createElement('img');
+                    cardImg.src = 'kortti.png';
+                    cardImg.alt = '';
+                    cardImg.className = 'floating-item rounded-lg';
+                    const height = Math.random() * 14 + 32;
+                    const width = Math.round(height * 0.75);
+                    cardImg.style.width = width + 'px';
+                    cardImg.style.height = height + 'px';
+                    cardImg.style.left = leftPos;
+                    cardImg.style.animationDuration = duration;
+                    cardImg.style.animationDelay = delay;
+                    cardImg.onerror = function () { this.remove(); };
+                    container.appendChild(cardImg);
+                }
             }
         }
 
@@ -647,7 +698,7 @@
             drawWheel();
             setCategoryCount(6);
             setTeamCount(4);
-            createSnow();
+            createMixedDecorations();
         };
     </script>
 </body>
