@@ -181,9 +181,29 @@
             </div>
         </div>
 
-        <!-- RIGHT: CATEGORIES & TIMER -->
+        <!-- RIGHT: ROUNDS, CATEGORIES & TIMER -->
         <div class="flex flex-col items-center justify-between bg-gradient-to-b from-slate-900/90 to-emerald-950/90 border-2 border-amber-400/80 p-3 rounded-2xl shadow-2xl backdrop-blur-md w-full md:w-2/3 h-full min-h-0">
             
+            <!-- KIERROSVALITSIN -->
+            <div class="w-full flex items-center justify-between bg-slate-950/70 border border-amber-400/35 rounded-xl px-2.5 py-1 mb-1.5 flex-shrink-0">
+                <div class="flex items-center gap-2">
+                    <button onclick="prevRound()" class="w-6 h-6 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-full font-black text-xs flex items-center justify-center shadow transition active:scale-95" title="Edellinen kierros">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <span id="currentRoundTitle" class="text-xs md:text-sm font-black text-amber-300 jeopardy-font tracking-wider">Kierros 1 / 4</span>
+                    <button onclick="nextRound()" class="w-6 h-6 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-full font-black text-xs flex items-center justify-center shadow transition active:scale-95" title="Seuraava kierros">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-1">
+                    <button onclick="setRound(0)" id="btnRound0" class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-400 text-slate-950 transition">1</button>
+                    <button onclick="setRound(1)" id="btnRound1" class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">2</button>
+                    <button onclick="setRound(2)" id="btnRound2" class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">3</button>
+                    <button onclick="setRound(3)" id="btnRound3" class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">4</button>
+                </div>
+            </div>
+
             <div class="w-full flex flex-wrap justify-between items-center gap-2 border-b border-amber-400/30 pb-2 flex-shrink-0">
                 <div class="flex flex-wrap items-center gap-2">
                     <h2 class="text-amber-300 font-bold text-base md:text-lg uppercase tracking-wider flex items-center gap-1.5">
@@ -236,15 +256,43 @@
 
     <script>
         const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'V', 'Y'];
-        
-        let categories = [
-            "Kategoria 1",
-            "Kategoria 2",
-            "Kategoria 3",
-            "Kategoria 4",
-            "Kategoria 5",
-            "Kategoria 6"
+
+        const ROUNDS_DATA = [
+            [
+                "Kierros 1 - Kategoria 1",
+                "Kierros 1 - Kategoria 2",
+                "Kierros 1 - Kategoria 3",
+                "Kierros 1 - Kategoria 4",
+                "Kierros 1 - Kategoria 5",
+                "Kierros 1 - Kategoria 6"
+            ],
+            [
+                "Kierros 2 - Kategoria 1",
+                "Kierros 2 - Kategoria 2",
+                "Kierros 2 - Kategoria 3",
+                "Kierros 2 - Kategoria 4",
+                "Kierros 2 - Kategoria 5",
+                "Kierros 2 - Kategoria 6"
+            ],
+            [
+                "Kierros 3 - Kategoria 1",
+                "Kierros 3 - Kategoria 2",
+                "Kierros 3 - Kategoria 3",
+                "Kierros 3 - Kategoria 4",
+                "Kierros 3 - Kategoria 5",
+                "Kierros 3 - Kategoria 6"
+            ],
+            [
+                "Kierros 4 - Kategoria 1",
+                "Kierros 4 - Kategoria 2",
+                "Kierros 4 - Kategoria 3",
+                "Kierros 4 - Kategoria 4",
+                "Kierros 4 - Kategoria 5",
+                "Kierros 4 - Kategoria 6"
+            ]
         ];
+
+        let currentRoundIndex = 0;
 
         let teams = [
             { name: "Joukkue 1", score: 0 },
@@ -349,11 +397,52 @@
             document.getElementById('soundText').textContent = audioEnabled ? "Äänet Päällä" : "Äänet Pois";
         }
 
+        function getCurrentCategories() {
+            return ROUNDS_DATA[currentRoundIndex];
+        }
+
+        function updateRoundUI() {
+            document.getElementById('currentRoundTitle').innerText = `Kierros ${currentRoundIndex + 1} / ${ROUNDS_DATA.length}`;
+            for (let i = 0; i < ROUNDS_DATA.length; i++) {
+                const btn = document.getElementById(`btnRound${i}`);
+                if (!btn) continue;
+                if (i === currentRoundIndex) {
+                    btn.className = "px-2 py-0.5 text-[11px] font-bold rounded bg-amber-400 text-slate-950 transition";
+                } else {
+                    btn.className = "px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition";
+                }
+            }
+            syncCategoryCountButtons();
+            renderCategories();
+        }
+
+        function setRound(roundIdx) {
+            if (roundIdx >= 0 && roundIdx < ROUNDS_DATA.length) {
+                currentRoundIndex = roundIdx;
+                updateRoundUI();
+            }
+        }
+
+        function prevRound() {
+            if (currentRoundIndex > 0) {
+                currentRoundIndex--;
+                updateRoundUI();
+            }
+        }
+
+        function nextRound() {
+            if (currentRoundIndex < ROUNDS_DATA.length - 1) {
+                currentRoundIndex++;
+                updateRoundUI();
+            }
+        }
+
         function resetGame() {
             stopTimer();
             timerTimeLeft = 60;
             isTimerRunning = false;
-            
+            currentRoundIndex = 0;
+
             const timerText = document.getElementById('timerText');
             const timerBtnText = document.getElementById('timerBtnText');
             const timerIcon = document.getElementById('timerIcon');
@@ -369,6 +458,7 @@
 
             teams.forEach(team => team.score = 0);
             renderScoreboard();
+            updateRoundUI();
 
             playSound('reset');
         }
@@ -454,14 +544,8 @@
             }, 4000);
         }
 
-        function setCategoryCount(count) {
-            while (categories.length < count) {
-                categories.push(`Kategoria ${categories.length + 1}`);
-            }
-            if (categories.length > count) {
-                categories = categories.slice(0, count);
-            }
-
+        function syncCategoryCountButtons() {
+            const count = getCurrentCategories().length;
             [3, 4, 5, 6, 7, 8].forEach((num) => {
                 const btn = document.getElementById(`btnCat${num}`);
                 if (!btn) return;
@@ -471,17 +555,29 @@
                     btn.className = "px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition";
                 }
             });
+        }
 
+        function setCategoryCount(count) {
+            const currentCats = getCurrentCategories();
+            while (currentCats.length < count) {
+                currentCats.push(`Kierros ${currentRoundIndex + 1} - Kategoria ${currentCats.length + 1}`);
+            }
+            if (currentCats.length > count) {
+                ROUNDS_DATA[currentRoundIndex] = currentCats.slice(0, count);
+            }
+
+            syncCategoryCountButtons();
             renderCategories();
         }
 
         function renderCategories() {
             const container = document.getElementById('categoryList');
             container.innerHTML = '';
+            const currentCats = getCurrentCategories();
 
-            const compactClass = categories.length >= 7 ? "py-1 px-2.5 text-xs md:text-sm" : "py-1.5 px-3 text-sm md:text-base";
+            const compactClass = currentCats.length >= 7 ? "py-1 px-2.5 text-xs md:text-sm" : "py-1.5 px-3 text-sm md:text-base";
 
-            categories.forEach((cat, idx) => {
+            currentCats.forEach((cat, idx) => {
                 const card = document.createElement('div');
                 card.className = `bg-slate-900/80 border border-emerald-500/40 hover:border-amber-400/60 transition rounded-lg ${compactClass} flex items-center justify-between shadow`;
                 card.innerHTML = `
@@ -498,9 +594,10 @@
         }
 
         function editCategory(index) {
-            const newName = prompt("Syötä uusi nimi kategorialle:", categories[index]);
+            const currentCats = getCurrentCategories();
+            const newName = prompt("Syötä uusi nimi kategorialle:", currentCats[index]);
             if (newName && newName.trim() !== "") {
-                categories[index] = newName.trim();
+                currentCats[index] = newName.trim();
                 renderCategories();
             }
         }
@@ -696,7 +793,7 @@
 
         window.onload = function() {
             drawWheel();
-            setCategoryCount(6);
+            updateRoundUI();
             setTeamCount(4);
             createMixedDecorations();
         };
