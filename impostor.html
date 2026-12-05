@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impostor-Sanapeli - Laanila Pikkujoulut 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,900;1,900&family=Mountains+of+Christmas:wght@700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: radial-gradient(circle at center, #0a2f1d 0%, #051a10 60%, #020d08 100%);
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            user-select: none;
+            overflow-x: hidden;
+        }
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 1.2em;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+        }
+        .xmas-font { font-family: 'Mountains of Christmas', cursive; }
+        .title-font { font-family: 'Montserrat', sans-serif; letter-spacing: 1px; }
+        .gold-glow { text-shadow: 0 0 15px rgba(245, 158, 11, 0.7), 2px 2px 6px #000; }
+        .spin-icon { transition: transform 0.4s ease-in-out; }
+        .btn-active .spin-icon { transform: rotate(180deg); }
+        .panel-slide {
+            transition: opacity 0.2s ease-in-out;
+            display: none;
+            opacity: 0;
+        }
+        .panel-slide.open {
+            display: flex;
+            opacity: 1;
+        }
+        #qrcode canvas, #qrcode img {
+            margin: 0 auto;
+            border-radius: 12px;
+            padding: 10px;
+            background: white;
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col justify-between relative overflow-hidden">
+
+    <div id="snowContainer" aria-hidden="true"></div>
+
+    <!-- HEADER & TOOLBAR -->
+    <header class="bg-gradient-to-r from-emerald-950 via-green-950 to-emerald-950 border-b-2 border-yellow-500/80 py-1.5 px-4 shadow-2xl relative z-30 flex flex-wrap justify-between items-center gap-2 flex-shrink-0">
+        
+        <!-- LAANILA-LOGO -->
+        <div class="flex items-center space-x-3">
+            <div class="bg-yellow-500/20 p-1.5 rounded-xl border border-yellow-400/50 flex items-center justify-center">
+                <i class="fa-solid fa-user-ninja text-yellow-400 text-xl md:text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="text-base md:text-lg title-font font-black text-yellow-400 tracking-wider uppercase leading-none gold-glow">
+                    IMPOSTOR-SANAPELI
+                </h1>
+                <div class="text-[10px] text-emerald-300 font-bold xmas-font flex items-center gap-1 leading-tight mt-0.5">
+                    <i class="fa-solid fa-holly-berry text-red-500 text-[9px]"></i>
+                    <span>Laanilan Lukio &bull; Pikkujoulut 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnRules" onclick="togglePanel('rulesPanel', 'btnRules')" class="px-3 py-1 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-gear spin-icon text-yellow-400"></i>
+                <span>📖 Ohjeet</span>
+            </button>
+
+            <button id="btnQR" onclick="togglePanel('qrPanel', 'btnQR')" class="px-3 py-1 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-gear spin-icon text-yellow-400"></i>
+                <span>📱 Äänestyskoodi</span>
+            </button>
+
+            <button id="btnPollResults" onclick="togglePanel('pollResultsPanel', 'btnPollResults')" class="px-3 py-1 bg-purple-950/90 hover:bg-purple-900 border border-purple-400/80 rounded-xl font-bold text-xs text-purple-200 shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-gear spin-icon text-purple-300"></i>
+                <span>📊 Live-Äänet</span>
+            </button>
+
+            <button id="btnWord" onclick="togglePanel('wordPanel', 'btnWord')" class="px-3 py-1 bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-400/80 rounded-xl font-bold text-xs text-white shadow transition flex items-center gap-1.5 btn-active">
+                <i class="fa-solid fa-gear spin-icon text-emerald-300"></i>
+                <span>🎯 Sana & Vihje</span>
+            </button>
+
+            <button id="btnTimer" onclick="togglePanel('timerPanel', 'btnTimer')" class="px-3 py-1 bg-red-950/90 hover:bg-red-900 border border-red-400/80 rounded-xl font-bold text-xs text-white shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-gear spin-icon text-red-300"></i>
+                <span>⏱ Ajastin</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-7xl mx-auto w-full p-2.5 relative z-20 flex flex-col gap-2 overflow-hidden justify-start">
+
+        <!-- KIERROS-PALKKI -->
+        <div class="bg-emerald-950/80 border border-yellow-500/50 rounded-xl py-1 px-3 shadow-xl backdrop-blur-md flex justify-between items-center flex-shrink-0">
+            <div class="flex items-center gap-3">
+                <button onclick="prevRound()" class="w-7 h-7 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black text-xs flex items-center justify-center shadow transition active:scale-95">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div>
+                    <span class="text-[8px] uppercase font-bold text-yellow-400/80 tracking-widest block leading-none">KIERROS</span>
+                    <span id="currentRoundTitle" class="text-sm font-bold text-white title-font leading-tight">Kierros 1 / 4</span>
+                </div>
+                <button onclick="nextRound()" class="w-7 h-7 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black text-xs flex items-center justify-center shadow transition active:scale-95">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="text-[11px] text-emerald-200 flex items-center gap-1.5 bg-emerald-900/60 px-2.5 py-0.5 rounded-lg border border-emerald-700">
+                <i class="fa-solid fa-eye-slash text-yellow-400"></i>
+                <span>Pelaajat katsovat yleisöön päin!</span>
+            </div>
+        </div>
+
+        <!-- KAKSI-SARAKKEINEN RUUDUKKO -->
+        <div class="flex-grow grid grid-cols-1 md:grid-cols-2 gap-2.5 overflow-hidden min-h-0">
+
+            <!-- 1. SANA & VIHJE PANEELI -->
+            <div id="wordPanel" class="panel-slide open col-span-1 md:col-span-2 flex-col justify-between bg-gradient-to-b from-emerald-950/95 to-slate-950/95 border-2 border-yellow-500/80 rounded-2xl p-3 md:p-4 shadow-2xl backdrop-blur-md text-center">
+                
+                <div class="flex justify-center">
+                    <div class="px-3 py-0.5 bg-red-950/80 border border-red-500/60 rounded-full text-red-300 font-bold text-[10px] uppercase tracking-widest shadow">
+                        VAIN YLEISÖ NÄKEE TÄMÄN!
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-around my-1 gap-2 max-w-4xl mx-auto w-full">
+                    <!-- KATEGORIA LAATIKKO -->
+                    <div class="w-full bg-slate-950/90 border-2 border-yellow-500/70 py-2 md:py-3 px-3 rounded-xl shadow-inner flex flex-col justify-center">
+                        <span class="text-yellow-400 font-bold text-[10px] uppercase tracking-widest block leading-none mb-1">KATEGORIA:</span>
+                        <span id="displayCategory" class="text-xl md:text-3xl font-extrabold text-yellow-300 title-font gold-glow leading-tight block uppercase">
+                            Kategoria
+                        </span>
+                    </div>
+
+                    <!-- SALAINEN SANA LAATIKKO -->
+                    <div class="w-full bg-slate-950/90 border-2 border-emerald-400 py-3 md:py-5 px-3 rounded-xl shadow-inner flex flex-col justify-center">
+                        <span class="text-emerald-400 font-bold text-[10px] uppercase tracking-widest block leading-none mb-1">SALAINEN SANA:</span>
+                        <span id="displayWord" class="text-3xl md:text-5xl font-black text-white title-font tracking-widest gold-glow block uppercase leading-tight">
+                            Salainen sana
+                        </span>
+                    </div>
+
+                    <!-- VIHJE LAATIKKO -->
+                    <div class="w-full bg-gradient-to-r from-red-950 via-red-900 to-red-950 border-2 border-red-500 py-3 md:py-4 px-3 rounded-xl shadow-lg flex flex-col justify-center">
+                        <span class="text-yellow-400 font-black text-[10px] uppercase tracking-widest block leading-none mb-1">
+                            <i class="fa-solid fa-user-ninja text-red-400 mr-1"></i> IMPOSTORIN SAAMA VIHJE:
+                        </span>
+                        <span id="displayHint" class="text-xl md:text-3xl font-black text-white tracking-wide leading-tight block">
+                            "Impostorin saama vihje"
+                        </span>
+                    </div>
+                </div>
+
+                <div class="text-[9px] text-emerald-400/60 uppercase tracking-widest">
+                    Laanilan Pikkujoulut 2026
+                </div>
+            </div>
+
+            <!-- 2. OHJEET PANEELI -->
+            <div id="rulesPanel" class="panel-slide flex-col justify-between bg-slate-900/95 border-2 border-yellow-500 rounded-xl p-3 shadow-2xl backdrop-blur-lg">
+                <div class="flex justify-between items-center border-b border-yellow-500/40 pb-1.5">
+                    <h2 class="text-sm font-bold text-yellow-400 title-font flex items-center gap-2">
+                        <i class="fa-solid fa-scroll text-yellow-500"></i> Pelin Säännöt Yleisölle
+                    </h2>
+                    <button onclick="togglePanel('rulesPanel', 'btnRules')" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <ol class="list-decimal list-inside space-y-3 text-xs md:text-sm font-medium text-slate-100 leading-snug my-auto">
+                    <li><strong class="text-yellow-300">Tavalliset tiimit:</strong> ohjeet</li>
+                    <li><strong class="text-red-400 font-bold">Impostor-tiimi:</strong> ohjeet</li>
+                    <li><strong class="text-emerald-400">Kulku:</strong> ohjeet</li>
+                    <li><strong class="text-yellow-300">Äänestys:</strong> ohjeet</li>
+                </ol>
+            </div>
+
+            <!-- 3. ÄÄNESTYSKOODI PANEELI -->
+            <div id="qrPanel" class="panel-slide flex-col justify-between bg-slate-900/95 border-2 border-yellow-500 rounded-xl p-3 shadow-2xl backdrop-blur-lg">
+                <div class="flex justify-between items-center border-b border-yellow-500/40 pb-1.5">
+                    <h2 class="text-sm font-bold text-yellow-400 title-font flex items-center gap-2">
+                        <i class="fa-solid fa-mobile-screen-button text-yellow-400"></i> Äänestyskoodi (Yleisölle)
+                    </h2>
+                    <button onclick="togglePanel('qrPanel', 'btnQR')" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="w-full bg-slate-950/80 p-2.5 rounded-xl border border-yellow-500/30 mt-1">
+                    <label class="text-xs font-bold text-yellow-300 block mb-1">Äänestyslinkki:</label>
+                    <input type="text" id="customUrlInput" placeholder="Liitä StrawPoll-linkki tähän..." oninput="updateLinkAndQR(this.value)" 
+                        class="w-full bg-slate-900 text-yellow-400 font-mono text-xs border border-yellow-500/60 p-2 rounded-lg focus:outline-none" />
+                </div>
+
+                <div class="flex-grow flex items-center justify-center p-2 overflow-hidden min-h-[160px]">
+                    <div id="qrcode" class="max-h-full max-w-full flex items-center justify-center"></div>
+                    <span id="qrPlaceholder" class="text-slate-400 text-xs font-bold text-center">Syötä osoite ylle luodaksesi QR-koodin</span>
+                </div>
+            </div>
+
+            <!-- 4. LIVE-ÄÄNET PANEELI -->
+            <div id="pollResultsPanel" class="panel-slide flex-col justify-between bg-slate-900/95 border-2 border-purple-500 rounded-xl p-3 shadow-2xl backdrop-blur-lg min-h-0">
+                <div class="flex justify-between items-center border-b border-purple-500/40 pb-1.5 flex-shrink-0">
+                    <h2 class="text-sm font-bold text-purple-300 title-font flex items-center gap-2">
+                        <i class="fa-solid fa-chart-column text-purple-400"></i> Yleisöäänestyksen Live-Tilanne
+                    </h2>
+                    <button onclick="togglePanel('pollResultsPanel', 'btnPollResults')" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="my-1.5 bg-slate-950/80 p-2 rounded-xl border border-purple-500/30 w-full flex-shrink-0">
+                    <label class="text-[11px] font-bold text-purple-300 block mb-1">StrawPoll-linkki tai ID:</label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="livePollUrlInput" placeholder="Liitä StrawPoll-linkki tähän..." oninput="updateLinkAndQR(this.value)" 
+                            class="flex-grow bg-slate-900 text-purple-300 font-mono text-xs border border-purple-500/50 p-2 rounded-lg focus:outline-none" />
+                        
+                        <button onclick="openStrawPollResults()" class="px-3.5 py-2 bg-gradient-to-r from-purple-700 via-purple-600 to-pink-600 hover:from-purple-600 hover:to-pink-500 text-white font-black text-xs rounded-lg shadow-xl border border-purple-300 transition flex items-center justify-center gap-2 uppercase tracking-wide flex-shrink-0">
+                            <i class="fa-solid fa-chart-simple"></i> Avaa äänien livetulokset
+                        </button>
+                    </div>
+                </div>
+
+                <div id="liveVotesContainer" class="flex-1 w-full min-h-0 overflow-y-auto rounded-xl bg-amber-50/95 border-2 border-yellow-500/70 shadow-inner p-1 flex items-center justify-center text-slate-800">
+                    <span class="text-xs font-semibold text-emerald-950">Syötä linkki ja paina "Avaa äänien livetulokset"</span>
+                </div>
+            </div>
+
+            <!-- 5. AJASTIN PANEELI -->
+            <div id="timerPanel" class="panel-slide flex-col justify-between bg-slate-900/95 border-2 border-red-500 rounded-xl p-3 shadow-2xl backdrop-blur-lg text-center">
+                <div class="flex justify-between items-center border-b border-red-500/40 pb-1.5">
+                    <h2 class="text-sm font-bold text-red-400 title-font flex items-center gap-2">
+                        <i class="fa-solid fa-stopwatch text-red-500"></i> Ajastin
+                    </h2>
+                    <button onclick="togglePanel('timerPanel', 'btnTimer')" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="my-auto">
+                    <span id="timerDisplay" class="text-4xl md:text-6xl font-mono font-black text-yellow-400 gold-glow">60 s</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-1.5 mt-auto">
+                    <button onclick="startTimer(60)" class="px-3 py-1 bg-emerald-700 hover:bg-emerald-600 font-bold text-xs text-white rounded-lg shadow border border-emerald-400 transition">60 s</button>
+                    <button onclick="startTimer(30)" class="px-3 py-1 bg-yellow-600 hover:bg-yellow-500 font-bold text-xs text-white rounded-lg shadow border border-yellow-300 transition">30 s</button>
+                    <button onclick="stopTimer()" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 font-bold text-xs text-white rounded-lg shadow border border-slate-400 transition">Pysäytä</button>
+                    <button onclick="resetTimer()" class="px-3 py-1 bg-red-800 hover:bg-red-700 font-bold text-xs text-white rounded-lg shadow border border-red-400 transition flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-left"></i> Nollaa
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- SCOREBOARD FOOTER -->
+    <footer class="bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-950 border-t-2 border-yellow-500/80 py-1.5 px-3 shadow-2xl relative z-30 flex-shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
+            
+            <!-- TIIMIMÄÄRÄN VALITSIN (3-6) -->
+            <div class="flex items-center gap-1 flex-shrink-0">
+                <span class="text-[9px] uppercase font-bold text-yellow-400/80 tracking-widest mr-1">TIIMIT:</span>
+                <button onclick="setTeamCount(3)" id="btnTeam3" class="px-2 py-0.5 text-[11px] font-bold rounded border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950 transition">3</button>
+                <button onclick="setTeamCount(4)" id="btnTeam4" class="px-2 py-0.5 text-[11px] font-bold rounded border bg-yellow-500 border-yellow-400 text-slate-950 transition">4</button>
+                <button onclick="setTeamCount(5)" id="btnTeam5" class="px-2 py-0.5 text-[11px] font-bold rounded border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950 transition">5</button>
+                <button onclick="setTeamCount(6)" id="btnTeam6" class="px-2 py-0.5 text-[11px] font-bold rounded border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950 transition">6</button>
+            </div>
+
+            <!-- TIIMIEN PISTEKORTIT -->
+            <div class="flex-grow w-full grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5" id="scoreboard"></div>
+        </div>
+    </footer>
+
+    <script>
+        const gameRounds = [
+            { category: "Kategoria", word: "Salainen sana", hint: "Impostorin saama vihje" },
+            { category: "Kategoria 2", word: "Salainen sana 2", hint: "Impostorin saama vihje 2" },
+            { category: "Kategoria 3", word: "Salainen sana 3", hint: "Impostorin saama vihje 3" },
+            { category: "Kategoria 4", word: "Salainen sana 4", hint: "Impostorin saama vihje 4" }
+        ];
+
+        let currentRoundIndex = 0;
+        let teams = [
+            { name: "Joukkue 1", score: 0 },
+            { name: "Joukkue 2", score: 0 },
+            { name: "Joukkue 3", score: 0 },
+            { name: "Joukkue 4", score: 0 }
+        ];
+
+        let timerInterval = null;
+        let timerTimeLeft = 60;
+        let defaultTimerValue = 60;
+        let currentPollUrl = "";
+
+        function togglePanel(panelId, btnId) {
+            const wordPanel = document.getElementById('wordPanel');
+            const wordBtn = document.getElementById('btnWord');
+            const targetPanel = document.getElementById(panelId);
+            const targetBtn = document.getElementById(btnId);
+
+            if (panelId === 'wordPanel') {
+                ['rulesPanel', 'qrPanel', 'pollResultsPanel', 'timerPanel'].forEach(id => {
+                    document.getElementById(id).classList.remove('open');
+                });
+                ['btnRules', 'btnQR', 'btnPollResults', 'btnTimer'].forEach(id => {
+                    document.getElementById(id).classList.remove('btn-active');
+                });
+
+                if (wordPanel.classList.contains('open')) {
+                    wordPanel.classList.remove('open');
+                    wordBtn.classList.remove('btn-active');
+                } else {
+                    wordPanel.classList.add('open');
+                    wordBtn.classList.add('btn-active');
+                }
+            } else {
+                if (wordPanel.classList.contains('open')) {
+                    wordPanel.classList.remove('open');
+                    wordBtn.classList.remove('btn-active');
+                }
+
+                if (targetPanel.classList.contains('open')) {
+                    targetPanel.classList.remove('open');
+                    targetBtn.classList.remove('btn-active');
+                } else {
+                    targetPanel.classList.add('open');
+                    targetBtn.classList.add('btn-active');
+                }
+            }
+        }
+
+        function updateRoundDisplay() {
+            const current = gameRounds[currentRoundIndex];
+            document.getElementById('currentRoundTitle').innerText = `Kierros ${currentRoundIndex + 1} / ${gameRounds.length}`;
+            document.getElementById('displayCategory').innerText = current.category;
+            document.getElementById('displayWord').innerText = current.word;
+            document.getElementById('displayHint').innerText = `"${current.hint}"`;
+        }
+
+        function nextRound() {
+            if (currentRoundIndex < gameRounds.length - 1) {
+                currentRoundIndex++;
+                updateRoundDisplay();
+            }
+        }
+
+        function prevRound() {
+            if (currentRoundIndex > 0) {
+                currentRoundIndex--;
+                updateRoundDisplay();
+            }
+        }
+
+        function updateLinkAndQR(val) {
+            currentPollUrl = val ? val.trim() : "";
+            document.getElementById('customUrlInput').value = currentPollUrl;
+            document.getElementById('livePollUrlInput').value = currentPollUrl;
+            
+            const qrContainer = document.getElementById("qrcode");
+            const placeholder = document.getElementById("qrPlaceholder");
+
+            qrContainer.innerHTML = "";
+
+            if (currentPollUrl) {
+                if (placeholder) placeholder.style.display = 'none';
+
+                new QRCode(qrContainer, {
+                    text: currentPollUrl,
+                    width: 220,
+                    height: 220,
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } else {
+                if (placeholder) placeholder.style.display = 'block';
+            }
+        }
+
+        function openStrawPollResults() {
+            if (!currentPollUrl) {
+                alert("Syötä StrawPoll-linkki tai ID ensin!");
+                return;
+            }
+
+            let pollId = currentPollUrl.trim();
+            pollId = pollId.replace(/^https?:\/\/(www\.)?strawpoll\.com\//i, '');
+            pollId = pollId.replace(/^(r|forms|embed\/r|embed)\//i, '');
+            pollId = pollId.replace(/\/results\/?$/i, '');
+            pollId = pollId.replace(/\?.*$/, '');
+            pollId = pollId.replace(/\/$/i, '');
+
+            const container = document.getElementById('liveVotesContainer');
+            container.classList.remove('items-center', 'justify-center');
+            container.innerHTML = `
+                <iframe 
+                    src="https://strawpoll.com/r/${pollId}?embed=1" 
+                    title="Epäilyttävin tiimi?" 
+                    class="w-full h-[460px] border-0 rounded-lg" 
+                    style="max-width:100%" 
+                    loading="lazy" 
+                    allow="clipboard-write"
+                    allowfullscreen>
+                </iframe>
+            `;
+
+            if (!document.querySelector('script[src="https://strawpoll.com/embed.js"]')) {
+                const embedScript = document.createElement('script');
+                embedScript.src = "https://strawpoll.com/embed.js";
+                embedScript.async = true;
+                document.body.appendChild(embedScript);
+            }
+        }
+
+        function startTimer(seconds) {
+            stopTimer();
+            defaultTimerValue = seconds;
+            timerTimeLeft = seconds;
+            document.getElementById('timerDisplay').innerText = `${timerTimeLeft} s`;
+            
+            timerInterval = setInterval(() => {
+                timerTimeLeft--;
+                document.getElementById('timerDisplay').innerText = `${timerTimeLeft} s`;
+                if (timerTimeLeft <= 0) {
+                    stopTimer();
+                    document.getElementById('timerDisplay').innerText = "AIKA LOPPUI!";
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timerTimeLeft = defaultTimerValue;
+            document.getElementById('timerDisplay').innerText = `${timerTimeLeft} s`;
+        }
+
+        function setTeamCount(count) {
+            while (teams.length < count) {
+                teams.push({ name: `Joukkue ${teams.length + 1}`, score: 0 });
+            }
+            if (teams.length > count) {
+                teams = teams.slice(0, count);
+            }
+
+            [3, 4, 5, 6].forEach(num => {
+                const btn = document.getElementById(`btnTeam${num}`);
+                if (num === count) {
+                    btn.className = "px-2 py-0.5 text-[11px] font-bold rounded border bg-yellow-500 border-yellow-400 text-slate-950 transition";
+                } else {
+                    btn.className = "px-2 py-0.5 text-[11px] font-bold rounded border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950 transition";
+                }
+            });
+
+            renderScoreboard();
+        }
+
+        function renderScoreboard() {
+            const container = document.getElementById('scoreboard');
+            container.innerHTML = '';
+            
+            teams.forEach((team, idx) => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-900/90 border border-yellow-500/60 rounded-xl px-2 py-1 flex items-center justify-between shadow";
+                card.innerHTML = `
+                    <div class="min-w-0 flex-1 mr-1">
+                        <input type="text" value="${team.name}" onchange="updateTeamName(${idx}, this.value)" 
+                            class="bg-transparent font-bold text-yellow-300 text-xs w-full focus:outline-none focus:bg-slate-800 rounded truncate" />
+                        <div class="text-xs md:text-sm font-black text-white title-font leading-none mt-0.5">${team.score} p</div>
+                    </div>
+                    <div class="flex items-center gap-0.5 flex-shrink-0">
+                        <button onclick="changeScore(${idx}, -1)" class="w-5 h-4 bg-red-800 hover:bg-red-700 text-yellow-300 font-bold text-[10px] rounded flex items-center justify-center shadow font-mono">-</button>
+                        <button onclick="changeScore(${idx}, 1)" class="w-5 h-4 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px] rounded flex items-center justify-center shadow font-mono">+</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function changeScore(idx, delta) {
+            teams[idx].score += delta;
+            renderScoreboard();
+        }
+
+        function updateTeamName(idx, name) {
+            teams[idx].name = name || `Joukkue ${idx + 1}`;
+            renderScoreboard();
+        }
+
+        function createSnow() {
+            const container = document.getElementById('snowContainer');
+            for (let i = 0; i < 15; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = '<i class="fa-solid fa-snowflake"></i>';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                flake.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(flake);
+            }
+        }
+
+        window.onload = function() {
+            updateRoundDisplay();
+            renderScoreboard();
+            createSnow();
+        };
+    </script>
+</body>
+</html>

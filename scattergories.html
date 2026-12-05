@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scattergories - Laanila Pikkujoulut 2026</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Impact&family=Montserrat:ital,wght@0,700;0,900;1,900&family=Mountains+of+Christmas:wght@700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: radial-gradient(circle at center, #0f2b46 0%, #071927 60%, #020b14 100%);
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            user-select: none;
+            position: relative;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1em;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+        }
+
+        .jeopardy-font {
+            font-family: 'Impact', 'Montserrat', sans-serif;
+            letter-spacing: 1.5px;
+        }
+
+        .xmas-font {
+            font-family: 'Mountains of Christmas', cursive;
+        }
+
+        .jeopardy-gold {
+            color: #fce7f3;
+            background: linear-gradient(to bottom, #ffe89a, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.8));
+        }
+
+        .gold-glow {
+            text-shadow: 0 0 14px rgba(251, 191, 36, 0.8), 2px 2px 6px #000;
+        }
+
+        /* Wheel Styling */
+        #wheelCanvas {
+            transition: transform 4s cubic-bezier(0.15, 0.99, 0.15, 0.99);
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.4), 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .wheel-pointer {
+            width: 0; 
+            height: 0; 
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid #ef4444;
+            filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.8));
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #071927; }
+        ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 4px; }
+    </style>
+</head>
+<body class="h-screen flex flex-col justify-between overflow-hidden">
+
+    <div id="snowContainer" aria-hidden="true"></div>
+
+    <!-- HEADER -->
+    <header class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 border-b-2 border-amber-400 py-1.5 px-4 shadow-2xl flex flex-wrap justify-between items-center relative z-10 flex-shrink-0">
+        <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-snowflake text-amber-300 text-xl md:text-2xl drop-shadow"></i>
+            <div class="flex flex-col">
+                <div class="flex items-baseline gap-1.5">
+                    <h1 class="text-xl md:text-2xl jeopardy-font jeopardy-gold tracking-widest uppercase inline-block leading-none">
+                        SCATTERGORIES
+                    </h1>
+                    <span class="text-[10px] font-black bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-emerald-950 px-1.5 py-0.5 rounded shadow border border-amber-100 uppercase tracking-widest italic transform -rotate-3">
+                        LAANILA
+                    </span>
+                </div>
+                <span class="text-sm md:text-base text-amber-200 font-bold tracking-wider xmas-font gold-glow flex items-center gap-1 leading-tight">
+                    <i class="fa-solid fa-holly-berry text-red-500 text-[10px]"></i> Pikkujoulut 2026 <i class="fa-solid fa-holly-berry text-red-500 text-[10px]"></i>
+                </span>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+            <button id="resetBtn" onclick="resetGame()" class="px-2.5 py-1 bg-rose-800 hover:bg-rose-700 text-white text-xs font-bold rounded-lg shadow transition flex items-center space-x-1.5 border border-rose-400 active:scale-95">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Nollaa Peli</span>
+            </button>
+            <button id="audioBtn" onclick="toggleAudio()" class="px-3 py-1 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-xs font-black rounded-lg shadow-md transition flex items-center space-x-1.5 border border-amber-200 active:scale-95">
+                <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                <span id="soundText">Äänet Päällä</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow flex flex-col md:flex-row items-center justify-around p-2 md:p-3 relative z-10 overflow-hidden gap-3 max-w-7xl mx-auto w-full min-h-0">
+        
+        <!-- LEFT: SPINNER WHEEL & CURRENT LETTER -->
+        <div class="flex flex-col items-center justify-center bg-slate-900/80 border-2 border-amber-400/80 p-3 md:p-4 rounded-2xl shadow-2xl backdrop-blur-md w-full md:w-1/3 h-full">
+            <h2 class="text-amber-300 font-bold text-base md:text-lg uppercase tracking-wider mb-1 flex items-center gap-2 drop-shadow">
+                <i class="fa-solid fa-arrows-spin text-emerald-400"></i> Kirjainhyrrä
+            </h2>
+
+            <!-- Wheel Container -->
+            <div class="relative flex flex-col items-center justify-center my-2">
+                <div class="wheel-pointer absolute -top-3 z-20"></div>
+                <canvas id="wheelCanvas" width="220" height="220" class="rounded-full border-4 border-amber-400"></canvas>
+            </div>
+
+            <!-- Spin Button -->
+            <button id="spinBtn" onclick="spinWheel()" class="mt-1 px-5 py-2 bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black text-base rounded-xl shadow-lg transform active:scale-95 transition border border-amber-200 flex items-center gap-2">
+                <i class="fa-solid fa-play"></i> PYÖRITÄ HYRRÄÄ
+            </button>
+
+            <!-- Selected Letter Display -->
+            <div class="mt-2 text-center">
+                <span class="text-emerald-300/90 text-[10px] font-bold uppercase tracking-widest block">KIERROKSEN KIRJAIN:</span>
+                <span id="selectedLetter" class="text-4xl md:text-5xl font-black text-white jeopardy-font gold-glow inline-block min-h-[50px] leading-tight">
+                    ?
+                </span>
+            </div>
+        </div>
+
+        <!-- RIGHT: CATEGORIES & TIMER -->
+        <div class="flex flex-col items-center justify-between bg-gradient-to-b from-slate-900/90 to-emerald-950/90 border-2 border-amber-400/80 p-3 rounded-2xl shadow-2xl backdrop-blur-md w-full md:w-2/3 h-full min-h-0">
+            
+            <!-- Category Title, Category Count & Timer Header -->
+            <div class="w-full flex flex-wrap justify-between items-center gap-2 border-b border-amber-400/30 pb-2 flex-shrink-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="text-amber-300 font-bold text-base md:text-lg uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check text-red-400"></i> Kategoriat
+                    </h2>
+                    <div class="flex items-center gap-1 bg-slate-950/70 px-1.5 py-0.5 rounded-lg border border-amber-400/30" id="categoryCountButtons">
+                        <span class="text-[9px] uppercase font-bold text-emerald-300 mr-0.5">Määrä:</span>
+                        <button onclick="setCategoryCount(3)" id="btnCat3" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">3</button>
+                        <button onclick="setCategoryCount(4)" id="btnCat4" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">4</button>
+                        <button onclick="setCategoryCount(5)" id="btnCat5" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">5</button>
+                        <button onclick="setCategoryCount(6)" id="btnCat6" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-amber-400 text-slate-950 transition">6</button>
+                        <button onclick="setCategoryCount(7)" id="btnCat7" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">7</button>
+                        <button onclick="setCategoryCount(8)" id="btnCat8" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">8</button>
+                    </div>
+                </div>
+
+                <!-- Timer Control -->
+                <div class="flex items-center gap-2">
+                    <div class="text-right">
+                        <span id="timerText" class="text-amber-300 font-mono font-extrabold text-xl md:text-2xl drop-shadow">60 s</span>
+                    </div>
+                    <button id="startTimerBtn" onclick="toggleTimer()" class="px-3 py-1 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-bold text-xs rounded-lg shadow-md border border-emerald-300 transition flex items-center gap-1 active:scale-95">
+                        <i id="timerIcon" class="fa-solid fa-stopwatch"></i> <span id="timerBtnText">Käynnistä Aika</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Categories List Grid -->
+            <div class="w-full my-1.5 flex flex-col gap-1 flex-grow justify-center min-h-0" id="categoryList">
+                <!-- Categories populated by JS -->
+            </div>
+
+            <!-- Rule Reminder Box -->
+            <div class="w-full bg-slate-950/80 border border-emerald-500/40 py-1 px-2 rounded-xl text-center text-[11px] text-emerald-100/90 shadow-inner flex-shrink-0">
+                <i class="fa-solid fa-circle-info text-amber-400 mr-1"></i> 
+                <strong>Sääntö:</strong> Pisteen saa vain sanoista, joita <u>kukaan muu tiimi ei ole kirjoittanut</u>!
+            </div>
+        </div>
+    </main>
+
+    <!-- SCOREBOARD FOOTER WITH 3-6 TEAM SELECTOR -->
+    <footer class="bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-950 border-t-2 border-amber-400 py-1.5 px-3 shadow-2xl relative z-10 flex-shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-2">
+            <!-- Team Count Selector (3-6) -->
+            <div class="flex items-center gap-1 flex-shrink-0">
+                <span class="text-[10px] uppercase font-bold text-amber-300 tracking-wider mr-1">TIIMIT:</span>
+                <button onclick="setTeamCount(3)" id="btnTeam3" class="px-2 py-0.5 text-xs font-bold rounded border bg-slate-800 border-amber-400/40 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">3</button>
+                <button onclick="setTeamCount(4)" id="btnTeam4" class="px-2 py-0.5 text-xs font-bold rounded border bg-amber-400 border-amber-200 text-slate-950 transition">4</button>
+                <button onclick="setTeamCount(5)" id="btnTeam5" class="px-2 py-0.5 text-xs font-bold rounded border bg-slate-800 border-amber-400/40 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">5</button>
+                <button onclick="setTeamCount(6)" id="btnTeam6" class="px-2 py-0.5 text-xs font-bold rounded border bg-slate-800 border-amber-400/40 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">6</button>
+            </div>
+
+            <!-- Dynamic Teams inserted via JS -->
+            <div class="flex-grow w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2" id="scoreboardContainer"></div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT GAME LOGIC -->
+    <script>
+        // --- GAME CONFIGURATION ---
+        const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'V', 'Y'];
+        
+        let categories = [
+            "Kategoria 1",
+            "Kategoria 2",
+            "Kategoria 3",
+            "Kategoria 4",
+            "Kategoria 5",
+            "Kategoria 6"
+        ];
+
+        let teams = [
+            { name: "Joukkue 1", score: 0 },
+            { name: "Joukkue 2", score: 0 },
+            { name: "Joukkue 3", score: 0 },
+            { name: "Joukkue 4", score: 0 }
+        ];
+
+        let audioEnabled = true;
+        let isSpinning = false;
+        let currentRotation = 0;
+        let timerInterval = null;
+        let timerTimeLeft = 60;
+        let isTimerRunning = false;
+
+        // --- AUDIO ENGINE ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioContext();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playSound(type) {
+            if (!audioEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'spinTick') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(450, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.03);
+                    osc.start(now);
+                    osc.stop(now + 0.03);
+                } else if (type === 'timerStart') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    osc.frequency.setValueAtTime(783.99, now + 0.2);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'timerTick') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+                    osc.start(now);
+                    osc.stop(now + 0.03);
+                } else if (type === 'timerTickUrgent') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(1000, now);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                    osc.start(now);
+                    osc.stop(now + 0.04);
+                } else if (type === 'win') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(587.33, now);
+                    osc.frequency.setValueAtTime(880, now + 0.12);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'alarm') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(350, now);
+                    osc.frequency.setValueAtTime(200, now + 0.2);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } else if (type === 'reset') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.setValueAtTime(250, now + 0.1);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+            } catch (e) {
+                console.error("Audio error:", e);
+            }
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            document.getElementById('soundIcon').className = audioEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark text-red-400";
+            document.getElementById('soundText').textContent = audioEnabled ? "Äänet Päällä" : "Äänet Pois";
+        }
+
+        // --- RESET GAME LOGIC ---
+        function resetGame() {
+            stopTimer();
+            timerTimeLeft = 60;
+            isTimerRunning = false;
+            
+            const timerText = document.getElementById('timerText');
+            const timerBtnText = document.getElementById('timerBtnText');
+            const timerIcon = document.getElementById('timerIcon');
+            if (timerText) timerText.innerText = "60 s";
+            if (timerBtnText) timerBtnText.innerText = "Käynnistä Aika";
+            if (timerIcon) timerIcon.className = "fa-solid fa-stopwatch";
+
+            const letterEl = document.getElementById('selectedLetter');
+            if (letterEl) letterEl.innerText = "?";
+            
+            currentRotation = 0;
+            if (canvas) canvas.style.transform = `rotate(0deg)`;
+
+            teams.forEach(team => team.score = 0);
+            renderScoreboard();
+
+            playSound('reset');
+        }
+
+        // --- DRAW SPINNER WHEEL ---
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        const numSlices = LETTERS.length;
+        const sliceAngleDeg = 360 / numSlices;
+        const sliceAngleRad = (2 * Math.PI) / numSlices;
+
+        function drawWheel() {
+            const radius = canvas.width / 2;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const sliceColors = ['#065f46', '#991b1b'];
+
+            LETTERS.forEach((letter, index) => {
+                const angle = index * sliceAngleRad;
+                ctx.beginPath();
+                ctx.fillStyle = sliceColors[index % sliceColors.length];
+                ctx.moveTo(radius, radius);
+                ctx.arc(radius, radius, radius, angle, angle + sliceAngleRad);
+                ctx.lineTo(radius, radius);
+                ctx.fill();
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(radius, radius);
+                ctx.rotate(angle + sliceAngleRad / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#fef08a";
+                ctx.font = "bold 13px Montserrat, sans-serif";
+                ctx.fillText(letter, radius - 10, 4);
+                ctx.restore();
+            });
+        }
+
+        // --- SPIN WHEEL LOGIC ---
+        function spinWheel() {
+            if (isSpinning) return;
+            
+            if (isTimerRunning) {
+                stopTimer();
+            }
+            resetTimerDisplay();
+
+            isSpinning = true;
+            document.getElementById('spinBtn').disabled = true;
+            document.getElementById('selectedLetter').innerText = "...";
+
+            const randomSliceIndex = Math.floor(Math.random() * numSlices);
+            const centerOffsetDeg = (randomSliceIndex + 0.5) * sliceAngleDeg;
+            const targetRotationDegrees = 270 - centerOffsetDeg;
+            
+            const currentMod = currentRotation % 360;
+            let neededDelta = (targetRotationDegrees - currentMod) % 360;
+            if (neededDelta < 0) neededDelta += 360;
+            
+            const extraSpins = 360 * 5;
+            const totalAdd = extraSpins + neededDelta;
+            currentRotation += totalAdd;
+
+            canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+            let ticks = 0;
+            const tickInterval = setInterval(() => {
+                playSound('spinTick');
+                ticks++;
+                if (ticks > 25) clearInterval(tickInterval);
+            }, 130);
+
+            setTimeout(() => {
+                isSpinning = false;
+                document.getElementById('spinBtn').disabled = false;
+                const wonLetter = LETTERS[randomSliceIndex];
+                document.getElementById('selectedLetter').innerText = wonLetter;
+                playSound('win');
+
+                setTimeout(() => {
+                    startTimer();
+                }, 400);
+            }, 4000);
+        }
+
+        // --- CATEGORY COUNT & RENDERING (3-8) ---
+        function setCategoryCount(count) {
+            while (categories.length < count) {
+                categories.push(`Kategoria ${categories.length + 1}`);
+            }
+            if (categories.length > count) {
+                categories = categories.slice(0, count);
+            }
+
+            [3, 4, 5, 6, 7, 8].forEach((num) => {
+                const btn = document.getElementById(`btnCat${num}`);
+                if (!btn) return;
+                if (num === count) {
+                    btn.className = "px-1.5 py-0.5 text-[11px] font-bold rounded bg-amber-400 text-slate-950 transition";
+                } else {
+                    btn.className = "px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition";
+                }
+            });
+
+            renderCategories();
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoryList');
+            container.innerHTML = '';
+
+            const compactClass = categories.length >= 7 ? "py-1 px-2.5 text-xs md:text-sm" : "py-1.5 px-3 text-sm md:text-base";
+
+            categories.forEach((cat, idx) => {
+                const card = document.createElement('div');
+                card.className = `bg-slate-900/80 border border-emerald-500/40 hover:border-amber-400/60 transition rounded-lg ${compactClass} flex items-center justify-between shadow`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-6 h-6 bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black rounded-full flex items-center justify-center text-xs shadow flex-shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span class="text-white font-bold truncate">${cat}</span>
+                    </div>
+                    <i class="fa-solid fa-pen text-amber-400/50 hover:text-amber-300 cursor-pointer text-xs transition flex-shrink-0 ml-2" title="Muokkaa kategoriaa" onclick="editCategory(${idx})"></i>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function editCategory(index) {
+            const newName = prompt("Syötä uusi nimi kategorialle:", categories[index]);
+            if (newName && newName.trim() !== "") {
+                categories[index] = newName.trim();
+                renderCategories();
+            }
+        }
+
+        // --- TIMER LOGIC ---
+        function startTimer() {
+            stopTimer();
+            timerTimeLeft = 60;
+            isTimerRunning = true;
+            document.getElementById('timerText').innerText = `${timerTimeLeft} s`;
+            document.getElementById('timerBtnText').innerText = "Pysäytä Aika";
+            document.getElementById('timerIcon').className = "fa-solid fa-pause";
+
+            playSound('timerStart');
+
+            timerInterval = setInterval(() => {
+                timerTimeLeft--;
+                document.getElementById('timerText').innerText = `${timerTimeLeft} s`;
+
+                if (timerTimeLeft > 5 && timerTimeLeft >= 0) {
+                    playSound('timerTick');
+                } else if (timerTimeLeft <= 5 && timerTimeLeft > 0) {
+                    playSound('timerTickUrgent');
+                }
+
+                if (timerTimeLeft <= 0) {
+                    stopTimer();
+                    playSound('alarm');
+                    document.getElementById('timerText').innerText = "AIKA LOPPUI!";
+                    document.getElementById('timerBtnText').innerText = "Käynnistä Uudelleen";
+                    document.getElementById('timerIcon').className = "fa-solid fa-rotate-right";
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = null;
+            isTimerRunning = false;
+        }
+
+        function resetTimerDisplay() {
+            timerTimeLeft = 60;
+            document.getElementById('timerText').innerText = `60 s`;
+            document.getElementById('timerBtnText').innerText = "Käynnistä Aika";
+            document.getElementById('timerIcon').className = "fa-solid fa-play";
+        }
+
+        function toggleTimer() {
+            if (isTimerRunning) {
+                stopTimer();
+                document.getElementById('timerBtnText').innerText = "Jatka Aikaa";
+                document.getElementById('timerIcon').className = "fa-solid fa-play";
+            } else {
+                if (timerTimeLeft <= 0) {
+                    startTimer();
+                } else {
+                    isTimerRunning = true;
+                    document.getElementById('timerBtnText').innerText = "Pysäytä Aika";
+                    document.getElementById('timerIcon').className = "fa-solid fa-pause";
+                    playSound('timerStart');
+                    
+                    timerInterval = setInterval(() => {
+                        timerTimeLeft--;
+                        document.getElementById('timerText').innerText = `${timerTimeLeft} s`;
+
+                        if (timerTimeLeft > 5 && timerTimeLeft >= 0) {
+                            playSound('timerTick');
+                        } else if (timerTimeLeft <= 5 && timerTimeLeft > 0) {
+                            playSound('timerTickUrgent');
+                        }
+
+                        if (timerTimeLeft <= 0) {
+                            stopTimer();
+                            playSound('alarm');
+                            document.getElementById('timerText').innerText = "AIKA LOPPUI!";
+                            document.getElementById('timerBtnText').innerText = "Käynnistä Uudelleen";
+                            document.getElementById('timerIcon').className = "fa-solid fa-rotate-right";
+                        }
+                    }, 1000);
+                }
+            }
+        }
+
+        // --- TEAM COUNT & SCOREBOARD (3-6) ---
+        function setTeamCount(count) {
+            while (teams.length < count) {
+                teams.push({ name: `Joukkue ${teams.length + 1}`, score: 0 });
+            }
+            if (teams.length > count) {
+                teams = teams.slice(0, count);
+            }
+
+            [3, 4, 5, 6].forEach((num) => {
+                const btn = document.getElementById(`btnTeam${num}`);
+                if (!btn) return;
+                if (num === count) {
+                    btn.className = "px-2 py-0.5 text-xs font-bold rounded border bg-amber-400 border-amber-200 text-slate-950 transition";
+                } else {
+                    btn.className = "px-2 py-0.5 text-xs font-bold rounded border bg-slate-800 border-amber-400/40 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition";
+                }
+            });
+
+            renderScoreboard();
+        }
+
+        function renderScoreboard() {
+            const container = document.getElementById('scoreboardContainer');
+            container.innerHTML = '';
+
+            const gridColsClass =
+                teams.length === 3 ? "grid-cols-3" :
+                teams.length === 4 ? "grid-cols-2 sm:grid-cols-4" :
+                teams.length === 5 ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-5" :
+                "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
+
+            container.className = `flex-grow w-full grid ${gridColsClass} gap-1.5 md:gap-2`;
+
+            teams.forEach((team, idx) => {
+                const card = document.createElement('div');
+                card.className = "bg-gradient-to-b from-slate-900 to-emerald-950 border border-amber-400/70 rounded-lg p-1 flex flex-col items-center justify-between shadow-md min-w-0";
+                card.innerHTML = `
+                    <input type="text" value="${team.name}" onchange="updateTeamName(${idx}, this.value)" 
+                        class="bg-transparent text-center font-bold text-amber-300 text-xs w-full focus:outline-none focus:bg-slate-800 rounded truncate" />
+                    <div class="text-sm font-black text-white jeopardy-font gold-glow my-0.5">${team.score} p</div>
+                    <div class="flex items-center gap-1">
+                        <button onclick="changeScore(${idx}, -1)" class="w-5 h-4 bg-rose-900 text-amber-200 hover:bg-rose-800 font-bold text-[10px] rounded shadow border border-rose-700 transition active:scale-95">-1</button>
+                        <button onclick="changeScore(${idx}, 1)" class="w-5 h-4 bg-emerald-700 text-white hover:bg-emerald-600 font-bold text-[10px] rounded shadow border border-emerald-500 transition active:scale-95">+1</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function changeScore(idx, delta) {
+            teams[idx].score += delta;
+            playSound(delta > 0 ? 'win' : 'spinTick');
+            renderScoreboard();
+        }
+
+        function updateTeamName(idx, name) {
+            teams[idx].name = name || `Joukkue ${idx + 1}`;
+            renderScoreboard();
+        }
+
+        // --- SNOW ANIMATION ---
+        function createSnow() {
+            const container = document.getElementById('snowContainer');
+            for (let i = 0; i < 20; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = '<i class="fa-solid fa-snowflake"></i>';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                flake.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(flake);
+            }
+        }
+
+        // INITIALIZE
+        window.onload = function() {
+            drawWheel();
+            setCategoryCount(6);
+            setTeamCount(4);
+            createSnow();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeopardy! Laanila - Pikkujoulut 2026</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Google Fonts for TV Show & Festive feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Impact&family=Montserrat:ital,wght@0,700;0,900;1,900&family=Mountains+of+Christmas:wght@700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Festive Xmas Jeopardy Custom Styling */
+        body {
+            background: radial-gradient(circle, #1a0206 0%, #0d0003 60%, #050001 100%);
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            user-select: none;
+            position: relative;
+        }
+
+        /* Festive snowfall background effect */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1em;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+        }
+
+        .jeopardy-font {
+            font-family: 'Impact', 'Montserrat', sans-serif;
+            letter-spacing: 1.5px;
+        }
+
+        .xmas-font {
+            font-family: 'Mountains of Christmas', cursive;
+        }
+
+        .jeopardy-gold {
+            color: #fbbf24;
+            text-shadow: 2px 2px 0px #78350f, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0px 4px 15px rgba(251, 191, 36, 0.6);
+        }
+
+        .jeopardy-card {
+            background: radial-gradient(circle, #b91c1c 0%, #7f1d1d 70%, #450a0a 100%);
+            border: 2px solid #f59e0b;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0,0,0,0.6);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .jeopardy-card:hover:not(.played) {
+            transform: scale(1.03);
+            border-color: #fef08a;
+            box-shadow: inset 0 0 15px rgba(254, 240, 138, 0.6), 0 0 15px rgba(245, 158, 11, 0.8);
+            cursor: pointer;
+        }
+
+        .jeopardy-card.played {
+            background: #180505 !important;
+            border-color: #370d0d !important;
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        .gold-glow {
+            text-shadow: 0 0 14px rgba(251, 191, 36, 0.8), 2px 2px 6px #000;
+        }
+
+        .xmas-screen-gradient {
+            background: radial-gradient(circle at center, #991b1b 0%, #450a0a 70%, #180303 100%);
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0003;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col justify-between overflow-hidden">
+
+    <!-- Snowflakes Background Containers -->
+    <div id="snowContainer" aria-hidden="true"></div>
+
+    <!-- TOP BAR / HEADER -->
+    <header class="bg-gradient-to-r from-red-950 via-green-950 to-red-950 border-b-2 border-yellow-500 py-1.5 px-4 shadow-xl flex flex-wrap justify-between items-center relative z-10 flex-shrink-0">
+        <!-- Logo and Title Area with LAANILA badge -->
+        <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-snowflake text-yellow-400 text-2xl md:text-3xl animate-spin-slow"></i>
+            <div class="flex flex-col">
+                <div class="flex items-baseline gap-1.5">
+                    <h1 class="text-2xl md:text-3xl jeopardy-font jeopardy-gold tracking-widest uppercase inline-block leading-none">
+                        JEOPARDY!
+                    </h1>
+                    <!-- TV Show Subscript Style Laanila Badge -->
+                    <span class="text-[10px] md:text-xs font-black bg-gradient-to-r from-yellow-400 to-amber-500 text-red-950 px-1.5 py-0.2 rounded shadow border border-yellow-200 uppercase tracking-widest italic transform -rotate-3">
+                        LAANILA
+                    </span>
+                </div>
+                <span class="text-lg md:text-xl text-yellow-300 font-bold tracking-wider xmas-font gold-glow flex items-center gap-1 leading-tight">
+                    <i class="fa-solid fa-holly-berry text-red-500 text-xs"></i> Pikkujoulut 2026 <i class="fa-solid fa-holly-berry text-red-500 text-xs"></i>
+                </span>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-2 mt-1 sm:mt-0">
+            <!-- Audio Toggle Button -->
+            <button id="audioBtn" onclick="toggleAudio()" class="px-3 py-1 bg-yellow-500 hover:bg-yellow-400 text-red-950 text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center space-x-1.5 border border-yellow-200">
+                <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                <span id="soundText">Äänet Päällä</span>
+            </button>
+            
+            <!-- Reset Button -->
+            <button onclick="confirmReset()" class="px-3 py-1 bg-red-700 hover:bg-red-600 text-yellow-200 text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center space-x-1.5 border border-red-500">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span class="hidden md:inline">Nollaa Peli</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN GAME BOARD -->
+    <main class="flex-grow flex items-center justify-center p-2 md:p-3 relative z-10 overflow-hidden">
+        <div id="gameBoard" class="w-full max-w-6xl h-full grid grid-cols-5 gap-1.5 md:gap-2">
+            <!-- Grid generated by JS -->
+        </div>
+    </main>
+
+    <!-- SCOREBOARD FOOTER WITH 3-6 TEAM SELECTOR -->
+    <footer class="bg-gradient-to-r from-green-950 via-red-950 to-green-950 border-t-2 border-yellow-500 py-1.5 px-3 shadow-xl relative z-10 flex-shrink-0">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-2">
+            <!-- Team Count Selector (3-6) -->
+            <div class="flex items-center gap-1 flex-shrink-0">
+                <span class="text-[10px] uppercase font-bold text-yellow-300 tracking-wider mr-1">TIIMIT:</span>
+                <button onclick="setTeamCount(3)" id="btnTeam3" class="px-2.5 py-0.5 text-xs font-bold rounded border bg-red-900/90 border-yellow-500/50 text-yellow-300 hover:bg-yellow-400 hover:text-red-950 transition">3</button>
+                <button onclick="setTeamCount(4)" id="btnTeam4" class="px-2.5 py-0.5 text-xs font-bold rounded border bg-yellow-400 border-yellow-200 text-red-950 transition">4</button>
+                <button onclick="setTeamCount(5)" id="btnTeam5" class="px-2.5 py-0.5 text-xs font-bold rounded border bg-red-900/90 border-yellow-500/50 text-yellow-300 hover:bg-yellow-400 hover:text-red-950 transition">5</button>
+                <button onclick="setTeamCount(6)" id="btnTeam6" class="px-2.5 py-0.5 text-xs font-bold rounded border bg-red-900/90 border-yellow-500/50 text-yellow-300 hover:bg-yellow-400 hover:text-red-950 transition">6</button>
+            </div>
+
+            <!-- Dynamic Team Cards -->
+            <div id="scoreboardContainer" class="flex-grow w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+        </div>
+    </footer>
+
+    <!-- FULLSCREEN QUESTION MODAL -->
+    <div id="questionModal" class="fixed inset-0 xmas-screen-gradient z-50 flex flex-col justify-between p-4 md:p-8 hidden opacity-0 transition-opacity duration-300">
+        <!-- Modal Top Bar -->
+        <div class="flex justify-between items-center border-b border-yellow-500 pb-2">
+            <div class="flex flex-col">
+                <span id="modalCategory" class="text-yellow-400 font-bold text-base md:text-xl uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-gift text-red-400"></i> KATEGORIA 1
+                </span>
+                <span id="modalPoints" class="text-yellow-200 text-xs md:text-base font-semibold jeopardy-font gold-glow">
+                    100p KYSYMYS
+                </span>
+            </div>
+            <button onclick="closeModal()" class="text-yellow-400 hover:text-white text-2xl font-bold transition transform hover:scale-110">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Question & Answer Display Area -->
+        <div class="flex-grow flex flex-col items-center justify-center text-center my-4 max-w-4xl mx-auto w-full px-4">
+            <!-- Question Box -->
+            <div id="modalQuestion" class="text-xl md:text-3xl font-bold text-white mb-6 leading-snug drop-shadow-md">
+                Tähän tulee kysymysteksti...
+            </div>
+
+            <!-- 15s Timer Display Container -->
+            <div id="timerContainer" class="w-full max-w-xl my-2 flex flex-col items-center">
+                <div class="flex items-center justify-between w-full mb-1 px-1">
+                    <span class="text-yellow-300 font-bold text-xs uppercase tracking-wider">Vastausaika</span>
+                    <span id="timerText" class="text-yellow-400 font-mono font-extrabold text-lg">15 s</span>
+                </div>
+                <!-- Progress Bar -->
+                <div class="w-full bg-red-950 border border-yellow-500 rounded-full h-3.5 overflow-hidden p-0.5">
+                    <div id="timerBar" class="bg-gradient-to-r from-green-500 via-yellow-400 to-red-500 h-full rounded-full transition-all duration-1000 w-full"></div>
+                </div>
+            </div>
+
+            <!-- Answer Box (Hidden initially) -->
+            <div id="modalAnswer" class="hidden text-lg md:text-2xl font-extrabold text-yellow-300 bg-red-950 bg-opacity-80 p-4 rounded-xl border-2 border-yellow-400 shadow-xl max-w-2xl w-full animate-bounce-short">
+                Oikea vastaus näkyy tässä!
+            </div>
+        </div>
+
+        <!-- Modal Controls & Team Score Allocation -->
+        <div class="flex flex-col items-center gap-3 border-t border-yellow-500 pt-3">
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <button id="startTimerBtn" onclick="startTimer()" class="px-5 py-2 bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-extrabold text-base rounded-xl shadow-lg transform active:scale-95 transition flex items-center gap-2 border border-yellow-400">
+                    <i class="fa-solid fa-stopwatch"></i> Käynnistä Aika (15s)
+                </button>
+                <button id="showAnswerBtn" onclick="revealAnswer()" class="px-5 py-2 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-red-950 font-extrabold text-base rounded-xl shadow-lg transform active:scale-95 transition flex items-center gap-2 border border-yellow-200">
+                    <i class="fa-solid fa-eye"></i> Näytä Vastaus
+                </button>
+                <button onclick="closeModal()" class="px-5 py-2 bg-gray-800 hover:bg-gray-700 text-white font-bold text-base rounded-xl shadow-lg border border-gray-600 transition">
+                    Sulje Ikkuna
+                </button>
+            </div>
+
+            <!-- Quick Points assign inside Modal -->
+            <div class="w-full max-w-4xl flex flex-wrap justify-center items-center gap-2 mt-1">
+                <span class="text-yellow-400 text-xs font-bold uppercase tracking-wider mr-1">Pisteet joukkueelle:</span>
+                <div id="modalTeamButtons" class="flex flex-wrap gap-1.5 justify-center">
+                    <!-- Dynamic team buttons injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION MODAL FOR RESET -->
+    <div id="resetModal" class="fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-gradient-to-b from-red-900 to-red-950 border-4 border-yellow-500 rounded-2xl p-6 md:p-8 max-w-md w-full text-center shadow-2xl relative transform scale-95 transition-transform duration-300">
+            <i class="fa-solid fa-triangle-exclamation text-yellow-400 text-5xl mb-4 animate-bounce"></i>
+            <h3 class="text-2xl font-black text-yellow-300 jeopardy-font mb-2 gold-glow">NOLLATAANKO PELI?</h3>
+            <p class="text-white text-sm md:text-base mb-6">Tämä nollaa kaikkien joukkueiden pisteet ja avaa kaikki kysymysruudut uudelleen.</p>
+            <div class="flex justify-center gap-4">
+                <button onclick="executeReset()" class="px-6 py-2.5 bg-red-600 hover:bg-red-500 text-white font-extrabold rounded-xl shadow-lg border border-red-400 transition">
+                    Kyllä, Nollaa
+                </button>
+                <button onclick="closeResetModal()" class="px-6 py-2.5 bg-gray-700 hover:bg-gray-600 text-yellow-200 font-bold rounded-xl shadow-lg border border-gray-500 transition">
+                    Peruuta
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT GAME LOGIC -->
+    <script>
+        // --- GAME DATA SETUP ---
+        const CATEGORIES = [
+            "KATEGORIA 1",
+            "KATEGORIA 2",
+            "KATEGORIA 3",
+            "KATEGORIA 4",
+            "KATEGORIA 5"
+        ];
+
+        const POINT_LEVELS = [100, 200, 300, 400, 500];
+
+        // Sample Festive Questions Grid (5x5)
+        const QUESTIONS_DATA = [
+            // Category 1
+            [
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" }
+            ],
+            // Category 2
+            [
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" }
+            ],
+            // Category 3
+            [
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" }
+            ],
+            // Category 4
+            [
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" }
+            ],
+            // Category 5
+            [
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" },
+                { q: "Kysymys", a: "Vastaus" }
+            ]
+        ];
+
+        // --- GAME STATE (3-6 TEAMS SUPPORTED) ---
+        let teams = [
+            { name: "Joukkue 1", score: 0 },
+            { name: "Joukkue 2", score: 0 },
+            { name: "Joukkue 3", score: 0 },
+            { name: "Joukkue 4", score: 0 }
+        ];
+
+        let playedCards = new Set(); // Tracks clicked questions e.g. "0-2"
+        let activeQuestion = null;
+        let audioEnabled = true;
+
+        // Timer variables
+        let timerInterval = null;
+        let timeLeft = 15;
+
+        // --- WEB AUDIO API (Retro Sound Effects) ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!audioEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'open') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.25);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'reveal') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    osc.frequency.setValueAtTime(783.99, now + 0.2);
+                    osc.frequency.setValueAtTime(1046.50, now + 0.3);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+                    osc.start(now);
+                    osc.stop(now + 0.6);
+                } else if (type === 'tick') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'timeUp') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.setValueAtTime(250, now + 0.15);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'scoreUp') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(880, now + 0.08);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'scoreDown') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.linearRampToValueAtTime(110, now + 0.2);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+            } catch (e) {
+                console.log("Audio play error:", e);
+            }
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const soundIcon = document.getElementById('soundIcon');
+            const soundText = document.getElementById('soundText');
+            
+            if (audioEnabled) {
+                soundIcon.className = "fa-solid fa-volume-high";
+                soundText.textContent = "Äänet Päällä";
+            } else {
+                soundIcon.className = "fa-solid fa-volume-xmark text-red-300";
+                soundText.textContent = "Äänet Pois";
+            }
+        }
+
+        // --- RENDER GAME BOARD ---
+        function renderBoard() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+
+            CATEGORIES.forEach((cat) => {
+                const header = document.createElement('div');
+                header.className = "bg-gradient-to-b from-yellow-500 to-amber-700 text-red-950 font-extrabold text-[11px] sm:text-xs md:text-sm p-1 md:p-2 rounded-t-lg border border-yellow-300 text-center uppercase tracking-wider shadow flex flex-col justify-center items-center h-full";
+                header.innerHTML = `
+                    <i class="fa-solid fa-star text-[9px] mb-0.5 text-yellow-200"></i>
+                    <span>${cat}</span>
+                `;
+                board.appendChild(header);
+            });
+
+            POINT_LEVELS.forEach((points, levelIdx) => {
+                CATEGORIES.forEach((cat, catIdx) => {
+                    const cardId = `${catIdx}-${levelIdx}`;
+                    const isPlayed = playedCards.has(cardId);
+                    
+                    const card = document.createElement('div');
+                    card.className = `jeopardy-card rounded-b-md p-1 md:p-2 text-center flex items-center justify-center font-extrabold text-lg sm:text-xl md:text-2xl text-yellow-400 jeopardy-font gold-glow h-full ${isPlayed ? 'played' : ''}`;
+                    
+                    if (!isPlayed) {
+                        card.innerHTML = `${points}`;
+                        card.onclick = () => openQuestion(catIdx, levelIdx);
+                    } else {
+                        card.innerHTML = `<i class="fa-solid fa-snowflake text-red-950 text-sm opacity-40"></i>`;
+                    }
+
+                    board.appendChild(card);
+                });
+            });
+        }
+
+        // --- TEAM COUNT SWITCHER (3-6) ---
+        function setTeamCount(count) {
+            while (teams.length < count) {
+                teams.push({ name: `Joukkue ${teams.length + 1}`, score: 0 });
+            }
+            if (teams.length > count) {
+                teams = teams.slice(0, count);
+            }
+
+            [3, 4, 5, 6].forEach((num) => {
+                const btn = document.getElementById(`btnTeam${num}`);
+                if (!btn) return;
+                if (num === count) {
+                    btn.className = "px-2.5 py-0.5 text-xs font-bold rounded border bg-yellow-400 border-yellow-200 text-red-950 transition";
+                } else {
+                    btn.className = "px-2.5 py-0.5 text-xs font-bold rounded border bg-red-900/90 border-yellow-500/50 text-yellow-300 hover:bg-yellow-400 hover:text-red-950 transition";
+                }
+            });
+
+            renderScoreboard();
+        }
+
+        // --- RENDER SCOREBOARD ---
+        function renderScoreboard() {
+            const container = document.getElementById('scoreboardContainer');
+            container.innerHTML = '';
+
+            const gridColsClass =
+                teams.length === 3 ? "grid-cols-3" :
+                teams.length === 4 ? "grid-cols-2 sm:grid-cols-4" :
+                teams.length === 5 ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-5" :
+                "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
+
+            container.className = `flex-grow w-full grid ${gridColsClass} gap-1.5 md:gap-2`;
+
+            teams.forEach((team, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-gradient-to-b from-red-900 to-red-950 border border-yellow-500 rounded-lg p-1.5 flex flex-col items-center justify-between shadow relative overflow-hidden min-w-0";
+                
+                card.innerHTML = `
+                    <div class="w-full flex items-center justify-center gap-1 border-b border-red-800 pb-0.5">
+                        <input type="text" value="${team.name}" 
+                            onchange="updateTeamName(${index}, this.value)"
+                            class="bg-transparent text-center font-bold text-yellow-300 text-[11px] sm:text-xs w-full focus:outline-none focus:bg-red-800 rounded px-0.5 transition truncate"
+                            title="Klikkaa muokataksesi nimeä" />
+                    </div>
+                    <div class="text-sm sm:text-base md:text-lg font-black text-white jeopardy-font tracking-wide gold-glow my-0.5">
+                        ${team.score} p
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button onclick="changeScore(${index}, -100)" class="w-6 h-5 bg-red-800 hover:bg-red-700 active:bg-red-600 text-yellow-300 rounded font-bold text-[10px] flex items-center justify-center shadow transition border border-red-600" title="Vähennä 100p">
+                            -100
+                        </button>
+                        <button onclick="changeScore(${index}, 100)" class="w-6 h-5 bg-green-700 hover:bg-green-600 active:bg-green-500 text-white rounded font-bold text-[10px] flex items-center justify-center shadow transition border border-green-500" title="Lisää 100p">
+                            +100
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            renderModalTeamButtons();
+        }
+
+        function renderModalTeamButtons() {
+            const modalBtnsContainer = document.getElementById('modalTeamButtons');
+            if (!modalBtnsContainer) return;
+            modalBtnsContainer.innerHTML = '';
+
+            if (!activeQuestion) return;
+            const points = POINT_LEVELS[activeQuestion.levelIdx];
+
+            teams.forEach((team, index) => {
+                const btn = document.createElement('button');
+                btn.className = "px-2.5 py-1 bg-green-800 hover:bg-green-700 active:bg-green-600 text-yellow-200 text-xs font-bold rounded border border-yellow-500 shadow transition flex items-center gap-1";
+                btn.innerHTML = `<i class="fa-solid fa-plus text-[9px]"></i> ${team.name} (+${points}p)`;
+                btn.onclick = () => {
+                    changeScore(index, points);
+                    closeModal();
+                };
+                modalBtnsContainer.appendChild(btn);
+            });
+        }
+
+        // --- SCORE CONTROLS ---
+        function changeScore(teamIdx, delta) {
+            teams[teamIdx].score += delta;
+            playSound(delta > 0 ? 'scoreUp' : 'scoreDown');
+            renderScoreboard();
+        }
+
+        function updateTeamName(teamIdx, newName) {
+            teams[teamIdx].name = newName || `Joukkue ${teamIdx + 1}`;
+            renderScoreboard();
+        }
+
+        // --- MODAL & QUESTION HANDLING ---
+        function openQuestion(catIdx, levelIdx) {
+            const cardId = `${catIdx}-${levelIdx}`;
+            if (playedCards.has(cardId)) return;
+
+            activeQuestion = { catIdx, levelIdx, cardId };
+            const qData = QUESTIONS_DATA[catIdx][levelIdx];
+            const points = POINT_LEVELS[levelIdx];
+
+            document.getElementById('modalCategory').innerHTML = `<i class="fa-solid fa-gift text-red-400"></i> ${CATEGORIES[catIdx]}`;
+            document.getElementById('modalPoints').innerText = `${points}p KYSYMYS`;
+            document.getElementById('modalQuestion').innerText = qData.q;
+            document.getElementById('modalAnswer').innerText = `VASTAUS: ${qData.a}`;
+            
+            document.getElementById('modalAnswer').classList.add('hidden');
+            document.getElementById('showAnswerBtn').classList.remove('hidden');
+            document.getElementById('timerContainer').classList.remove('hidden');
+
+            resetTimer();
+            renderModalTeamButtons();
+
+            const modal = document.getElementById('questionModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+
+            playSound('open');
+        }
+
+        // --- TIMER LOGIC ---
+        function resetTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = null;
+            timeLeft = 15;
+            
+            const timerText = document.getElementById('timerText');
+            const timerBar = document.getElementById('timerBar');
+            const startBtn = document.getElementById('startTimerBtn');
+
+            timerText.innerText = `15 s`;
+            timerText.className = "text-yellow-400 font-mono font-extrabold text-lg";
+            timerBar.style.width = "100%";
+            timerBar.className = "bg-gradient-to-r from-green-500 via-yellow-400 to-red-500 h-full rounded-full transition-all duration-1000 w-full";
+
+            startBtn.disabled = false;
+            startBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            startBtn.innerHTML = `<i class="fa-solid fa-stopwatch"></i> Käynnistä Aika (15s)`;
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            
+            const startBtn = document.getElementById('startTimerBtn');
+            startBtn.disabled = true;
+            startBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            startBtn.innerHTML = `<i class="fa-solid fa-hourglass-half animate-spin"></i> Aika Käynnissä...`;
+
+            playSound('tick');
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const timerText = document.getElementById('timerText');
+                const timerBar = document.getElementById('timerBar');
+
+                if (timeLeft > 0) {
+                    timerText.innerText = `${timeLeft} s`;
+                    const percent = (timeLeft / 15) * 100;
+                    timerBar.style.width = `${percent}%`;
+
+                    if (timeLeft <= 5) {
+                        timerText.className = "text-red-400 font-mono font-extrabold text-xl animate-pulse";
+                        playSound('tick');
+                    } else {
+                        playSound('tick');
+                    }
+                } else {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    timerText.innerText = `AIKA LOPPUI!`;
+                    timerText.className = "text-red-500 font-black text-lg animate-bounce";
+                    timerBar.style.width = `0%`;
+                    
+                    startBtn.innerHTML = `<i class="fa-solid fa-clock font-bold"></i> Aika Päättyi`;
+                    
+                    playSound('timeUp');
+                }
+            }, 1000);
+        }
+
+        function revealAnswer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+
+            document.getElementById('timerContainer').classList.add('hidden');
+            document.getElementById('modalAnswer').classList.remove('hidden');
+            document.getElementById('showAnswerBtn').classList.add('hidden');
+            playSound('reveal');
+        }
+
+        function closeModal() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+
+            const modal = document.getElementById('questionModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                
+                if (activeQuestion) {
+                    playedCards.add(activeQuestion.cardId);
+                    activeQuestion = null;
+                    renderBoard();
+                }
+            }, 300);
+        }
+
+        // --- RESET GAME LOGIC ---
+        function confirmReset() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function executeReset() {
+            closeResetModal();
+            playedCards.clear();
+            teams.forEach(t => t.score = 0);
+            renderBoard();
+            renderScoreboard();
+            playSound('scoreUp');
+        }
+
+        // --- SNOWFLAKE EFFECT GENERATOR ---
+        function createSnowflakes() {
+            const container = document.getElementById('snowContainer');
+            const flakeCount = 20;
+            for (let i = 0; i < flakeCount; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = '<i class="fa-solid fa-snowflake"></i>';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                flake.style.animationDelay = (Math.random() * 5) + 's';
+                flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                container.appendChild(flake);
+            }
+        }
+
+        // --- INITIALIZATION ON LOAD ---
+        window.onload = function () {
+            renderBoard();
+            setTeamCount(4);
+            createSnowflakes();
+        };
+    </script>
+</body>
+</html>
