@@ -221,7 +221,6 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
-        /* Ajastin */
         .timer-bar {
             display: flex;
             justify-content: center;
@@ -344,10 +343,16 @@
             font-size: 38px;
             font-weight: 900;
             text-align: center;
-            width: 180px;
-            padding: 6px;
+            width: 190px;
+            padding: 6px 12px;
             border-radius: 12px;
             outline: none;
+            -moz-appearance: textfield;
+        }
+        .timo-input::-webkit-inner-spin-button,
+        .timo-input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
         .timo-input:focus {
             box-shadow: 0 0 15px rgba(244, 63, 94, 0.6);
@@ -628,7 +633,7 @@
 
             <div class="ans-box" id="card-timo">
                 <div class="ans-label">Timon vastaus</div>
-                <input type="number" step="any" class="timo-input" id="input-timo" placeholder="0" onkeydown="if(event.key==='Enter') handleMainAction()">
+                <input type="number" inputmode="decimal" step="any" class="timo-input" id="input-timo" placeholder="0" onkeydown="if(event.key==='Enter') handleMainAction()">
                 <div class="ans-diff" id="diff-timo"></div>
             </div>
         </div>
