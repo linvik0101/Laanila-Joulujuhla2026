@@ -364,10 +364,54 @@
             flex-direction: column;
             padding: 25px;
         }
+        .qr-modal-content {
+            max-width: 560px;
+            align-items: center;
+            text-align: center;
+        }
+        .qr-input-row {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            margin: 14px 0 18px;
+        }
+        .qr-input-row input {
+            flex: 1;
+            background: #1e293b;
+            border: 1px solid #38bdf8;
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            user-select: text;
+        }
+        .qr-card {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #qr-canvas {
+            width: 260px;
+            height: 260px;
+            display: block;
+        }
+        .qr-link-preview {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #94a3b8;
+            word-break: break-all;
+            user-select: text;
+            max-width: 100%;
+        }
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            width: 100%;
             margin-bottom: 15px;
             border-bottom: 1px solid #334155;
             padding-bottom: 10px;
@@ -452,6 +496,7 @@
         </div>
         <div class="progress-badge" id="q-counter">Kysymys 1 / 10</div>
         <div class="header-btns">
+            <button class="icon-btn" onclick="openQrModal()">📱 QR-koodi</button>
             <button class="icon-btn" onclick="fetchFromSheetUrl(true)">📥 Hae Sheetsistä</button>
             <button class="icon-btn" onclick="toggleSnow()">❄️ Hiutaleet</button>
             <button class="icon-btn" onclick="openSettings()">⚙️ Kysymykset & Keskiarvot</button>
@@ -502,6 +547,27 @@
     </div>
 </div>
 
+<!-- QR-koodi ikkuna -->
+<div class="modal" id="qr-modal">
+    <div class="modal-content qr-modal-content">
+        <div class="modal-header">
+            <h2>Kyselyn QR-koodi</h2>
+            <button class="icon-btn" onclick="closeQrModal()">✖ Sulje</button>
+        </div>
+        <p style="color:#94a3b8; font-size:14px;">
+            Liitä tähän Google Forms -kyselyyn vievä linkki, niin koodi luo siitä QR-koodin yleisölle skannattavaksi.
+        </p>
+        <div class="qr-input-row">
+            <input type="url" id="qr-link-input" placeholder="https://docs.google.com/forms/d/e/.../viewform" oninput="renderQrFromInput()">
+            <button class="btn-main" style="padding:10px 18px; font-size:15px;" onclick="renderQrFromInput()">Luo QR</button>
+        </div>
+        <div class="qr-card">
+            <canvas id="qr-canvas" width="260" height="260"></canvas>
+        </div>
+        <div class="qr-link-preview" id="qr-link-preview">Ei linkkiä syötettynä.</div>
+    </div>
+</div>
+
 <div class="modal" id="settings-modal">
     <div class="modal-content">
         <div class="modal-header">
@@ -512,11 +578,11 @@
         <div class="csv-box">
             <label for="csv-url-input" style="font-size:13px; font-weight:bold; color:#38bdf8;">Google Sheets CSV-osoite:</label>
             <input type="text" id="csv-url-input" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv">
-            <button class="icon-btn" onclick="importCsvFromModal()">📥 Tuo keskiarvot nyt</button>
+            <button class="icon-btn" onclick="importCsvFromModal()">📥 Tuo kaikki tiedot nyt</button>
         </div>
 
         <p style="color: #94a3b8; font-size: 13px; margin-bottom: 10px;">
-            CSV-haussa taulukon rivillä 2 (tai ensimmäisellä lukurivillä) oletetaan olevan kysymysten 1–10 keskiarvot sarakkeista B eteenpäin (tai rivi kerrallaan). Voit aina myös muokata lukuja käsin alla.
+            CSV-haussa peli lukee automaattisesti yleisön keskiarvot sekä kysymystekstit ja oikeat vastaukset, jos ne löytyvät taulukosta. Voit aina myös muokata tai täydentää niitä käsin alla.
         </p>
 
         <div class="q-edit-headers">
@@ -536,6 +602,7 @@
 <script>
     const STORAGE_Q_KEY = 'laanilaj26_timo_questions_v1';
     const STORAGE_CSV_KEY = 'laanilaj26_timo_csv_url_v1';
+    const STORAGE_QR_KEY = 'laanilaj26_timo_qr_url_v1';
 
     const defaultQuestions = [
         { q: "Kuinka monta porrasta on koulun pääportaikossa yhteensä?", correct: 64, crowd: 58.4 },
@@ -552,6 +619,7 @@
 
     let questions = JSON.parse(localStorage.getItem(STORAGE_Q_KEY)) || JSON.parse(JSON.stringify(defaultQuestions));
     let csvUrl = localStorage.getItem(STORAGE_CSV_KEY) || "";
+    let qrUrl = localStorage.getItem(STORAGE_QR_KEY) || "";
     let currentIdx = 0;
     let crowdScore = 0;
     let timoScore = 0;
@@ -575,13 +643,117 @@
 
     function parseNumber(val) {
         if (val === undefined || val === null) return NaN;
-        const cleaned = String(val).replace(/\s+/g, '').replace(',', '.');
-        return parseFloat(cleaned);
+        const cleaned = String(val).trim().replace(/\s+/g, '').replace(',', '.');
+        if (!cleaned || cleaned === '#DIV/0!' || cleaned === '#N/A' || cleaned === '#VALUE!') return NaN;
+        const n = Number(cleaned);
+        return Number.isFinite(n) ? n : NaN;
     }
 
     function parseCsvLine(line) {
+        const result = [];
+        let current = '';
+        let inQuotes = false;
         const delimiter = line.includes(';') && !line.includes(',') ? ';' : ',';
-        return line.split(delimiter).map(cell => cell.trim().replace(/^"|"$/g, ''));
+
+        for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+                if (inQuotes && line[i + 1] === '"') {
+                    current += '"';
+                    i++;
+                } else {
+                    inQuotes = !inQuotes;
+                }
+            } else if (ch === delimiter && !inQuotes) {
+                result.push(current.trim());
+                current = '';
+            } else {
+                current += ch;
+            }
+        }
+        result.push(current.trim());
+        return result;
+    }
+
+    function syncQuestionsFromCsvRows(rows) {
+        let updatedCount = 0;
+
+        // 1) Tarkistetaan, onko taulukossa rivi kerrallaan (kysymysteksti + oikea vastaus + keskiarvo)
+        const rowBasedItems = [];
+        for (const row of rows) {
+            const nonEmpty = row.filter(Boolean);
+            if (nonEmpty.length >= 2) {
+                const textCell = row.find(c => c && isNaN(parseNumber(c)) && !/^kysymys\s*\d+$/i.test(c));
+                const numCells = row.map(parseNumber).filter(n => !isNaN(n));
+                if (textCell && numCells.length >= 1) {
+                    rowBasedItems.push({
+                        q: textCell,
+                        correct: numCells.length >= 2 ? numCells[0] : null,
+                        crowd: numCells.length >= 2 ? numCells[1] : numCells[0]
+                    });
+                }
+            }
+        }
+
+        if (rowBasedItems.length >= 2) {
+            rowBasedItems.slice(0, questions.length).forEach((item, idx) => {
+                questions[idx].q = item.q;
+                if (item.crowd !== null && !isNaN(item.crowd)) questions[idx].crowd = item.crowd;
+                if (item.correct !== null && !isNaN(item.correct)) questions[idx].correct = item.correct;
+                updatedCount++;
+            });
+            return updatedCount;
+        }
+
+        // 2) Sarakepohjainen taulukko (esim. kysymykset otsikkorivillä / sarakkeissa ja keskiarvot rivillä 2)
+        const headerRow = rows[0] || [];
+        let answerRowIndex = -1;
+        let crowdRowIndex = -1;
+
+        for (let r = 1; r < rows.length; r++) {
+            const firstLabel = String(rows[r][0] || '').toLowerCase();
+            if (answerRowIndex === -1 && (firstLabel.includes('oikea') || firstLabel.includes('vastaus') || firstLabel.includes('correct'))) {
+                answerRowIndex = r;
+            } else if (crowdRowIndex === -1 && (firstLabel.includes('keskiarvo') || firstLabel.includes('yleisö') || firstLabel.includes('average'))) {
+                crowdRowIndex = r;
+            }
+        }
+
+        if (crowdRowIndex === -1 && rows.length >= 2) {
+            crowdRowIndex = 1;
+        }
+
+        const startCol = headerRow.length > 0 && String(headerRow[0]).toLowerCase().includes('kysymys') ? 0 : (headerRow.length > 10 ? 1 : 0);
+
+        for (let i = 0; i < questions.length; i++) {
+            const col = startCol + i;
+            if (col >= headerRow.length) break;
+
+            const qCandidate = headerRow[col];
+            const isGenericLabel = /^kysymys\s*\d+$/i.test(qCandidate);
+            if (qCandidate && !isGenericLabel) {
+                questions[i].q = qCandidate;
+            }
+
+            if (answerRowIndex !== -1 && rows[answerRowIndex] && col < rows[answerRowIndex].length) {
+                const ansNum = parseNumber(rows[answerRowIndex][col]);
+                if (!isNaN(ansNum)) {
+                    questions[i].correct = ansNum;
+                }
+            }
+
+            if (crowdRowIndex !== -1 && rows[crowdRowIndex] && col < rows[crowdRowIndex].length) {
+                const crowdNum = parseNumber(rows[crowdRowIndex][col]);
+                if (!isNaN(crowdNum)) {
+                    questions[i].crowd = crowdNum;
+                    updatedCount++;
+                }
+            } else if (qCandidate || (answerRowIndex !== -1 && !isNaN(parseNumber(rows[answerRowIndex]?.[col])))) {
+                updatedCount++;
+            }
+        }
+
+        return updatedCount;
     }
 
     async function fetchFromSheetUrl(showFeedback = false, customUrl = null) {
@@ -601,19 +773,10 @@
             const text = await res.text();
             const rows = text.split(/\r?\n/).map(r => r.trim()).filter(Boolean).map(parseCsvLine);
 
-            let bestNums = [];
-            for (const row of rows) {
-                const nums = row.map(parseNumber).filter(n => !isNaN(n));
-                if (nums.length > bestNums.length) bestNums = nums;
-            }
+            if (rows.length === 0) throw new Error("Tyhjä taulukko");
 
-            if (bestNums.length === 0) throw new Error("Lukuja ei löytynyt");
-
-            questions.forEach((item, idx) => {
-                if (idx < bestNums.length) {
-                    item.crowd = bestNums[idx];
-                }
-            });
+            const synced = syncQuestionsFromCsvRows(rows);
+            if (synced === 0) throw new Error("Tietoja ei löytynyt");
 
             localStorage.setItem(STORAGE_Q_KEY, JSON.stringify(questions));
             if (document.getElementById('settings-modal').style.display === 'flex') {
@@ -621,12 +784,12 @@
             }
             renderQuestion();
             if (showFeedback) {
-                statusBannerEl.textContent = `✅ Haettu ${Math.min(questions.length, bestNums.length)} keskiarvoa Sheetsistä!`;
+                statusBannerEl.textContent = `✅ Päivitetty tiedot Sheetsistä (${synced} kysymystä)!`;
                 statusBannerEl.style.color = "#10b981";
             }
         } catch (err) {
             if (showFeedback) {
-                statusBannerEl.textContent = "⚠️ CSV-haku epäonnistui. Tarkista julkaisuasetus tai syötä luvut käsin.";
+                statusBannerEl.textContent = "⚠️ CSV-haku epäonnistui. Tarkista julkaisuasetus tai syötä tiedot käsin.";
                 statusBannerEl.style.color = "#f43f5e";
             }
         }
@@ -637,6 +800,375 @@
         csvUrl = inputVal;
         localStorage.setItem(STORAGE_CSV_KEY, csvUrl);
         fetchFromSheetUrl(true, inputVal);
+    }
+
+    const QRGenerator = (() => {
+        const EXP = new Uint8Array(512);
+        const LOG = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+            EXP[i] = x;
+            LOG[x] = i;
+            x <<= 1;
+            if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+        function gfMul(a, b) {
+            if (!a || !b) return 0;
+            return EXP[(LOG[a] + LOG[b]) % 255];
+        }
+
+        function rsDivisorPoly(ecLen) {
+            let poly = [1];
+            for (let i = 0; i < ecLen; i++) {
+                const next = new Array(poly.length + 1).fill(0);
+                const root = EXP[i];
+                for (let j = 0; j < poly.length; j++) {
+                    next[j] ^= poly[j];
+                    next[j + 1] ^= gfMul(poly[j], root);
+                }
+                poly = next;
+            }
+            return poly.slice(1);
+        }
+
+        function rsEncode(data, ecLen) {
+            const gen = rsDivisorPoly(ecLen);
+            const rem = new Array(ecLen).fill(0);
+            for (let i = 0; i < data.length; i++) {
+                const factor = data[i] ^ rem[0];
+                rem.shift();
+                rem.push(0);
+                for (let j = 0; j < ecLen; j++) {
+                    rem[j] ^= gfMul(gen[j], factor);
+                }
+            }
+            return rem;
+        }
+
+        function selectVersion(byteLen) {
+            const capacities = [0, 14, 26, 42, 62, 84, 106, 122, 152, 180, 213];
+            for (let v = 1; v < capacities.length; v++) {
+                if (byteLen <= capacities[v]) return v;
+            }
+            return null;
+        }
+
+        const SPECS = {
+            1: { total: 26, ec: 7, blocks: [[1, 19]] },
+            2: { total: 44, ec: 10, blocks: [[1, 34]] },
+            3: { total: 70, ec: 15, blocks: [[1, 55]] },
+            4: { total: 100, ec: 20, blocks: [[1, 80]] },
+            5: { total: 134, ec: 26, blocks: [[1, 108]] },
+            6: { total: 172, ec: 18, blocks: [[2, 68]] },
+            7: { total: 196, ec: 20, blocks: [[2, 78]] },
+            8: { total: 242, ec: 24, blocks: [[2, 97]] },
+            9: { total: 292, ec: 30, blocks: [[2, 116]] },
+            10: { total: 346, ec: 18, blocks: [[2, 68], [2, 69]] }
+        };
+
+        const ALIGN_CENTERS = {
+            2: [6, 18],
+            3: [6, 22],
+            4: [6, 26],
+            5: [6, 30],
+            6: [6, 34],
+            7: [6, 22, 38],
+            8: [6, 24, 42],
+            9: [6, 26, 46],
+            10: [6, 28, 50]
+        };
+
+        function createMatrix(size) {
+            const m = Array.from({ length: size }, () => Array(size).fill(null));
+            const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+            function placeFinder(r0, c0) {
+                for (let r = -1; r <= 7; r++) {
+                    for (let c = -1; c <= 7; c++) {
+                        const rr = r0 + r, cc = c0 + c;
+                        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                        const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                        const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+                        const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                        m[rr][cc] = inBox && (isBorder || isCenter) ? 1 : 0;
+                        reserved[rr][cc] = true;
+                    }
+                }
+            }
+
+            placeFinder(0, 0);
+            placeFinder(0, size - 7);
+            placeFinder(size - 7, 0);
+
+            for (let i = 8; i < size - 8; i++) {
+                const val = i % 2 === 0 ? 1 : 0;
+                if (!reserved[6][i]) { m[6][i] = val; reserved[6][i] = true; }
+                if (!reserved[i][6]) { m[i][6] = val; reserved[i][6] = true; }
+            }
+
+            const centers = ALIGN_CENTERS[Math.floor((size - 17) / 4)] || [];
+            if (centers.length) {
+                for (const r of centers) {
+                    for (const c of centers) {
+                        if (reserved[r][c]) continue;
+                        for (let dr = -2; dr <= 2; dr++) {
+                            for (let dc = -2; dc <= 2; dc++) {
+                                const edge = Math.abs(dr) === 2 || Math.abs(dc) === 2;
+                                const center = dr === 0 && dc === 0;
+                                m[r + dr][c + dc] = edge || center ? 1 : 0;
+                                reserved[r + dr][c + dc] = true;
+                            }
+                        }
+                    }
+                }
+            }
+
+            m[size - 8][8] = 1;
+            reserved[size - 8][8] = true;
+            for (let i = 0; i < 9; i++) {
+                if (i < size) reserved[8][i] = true;
+                if (i < size) reserved[i][8] = true;
+            }
+            for (let i = 0; i < 8; i++) {
+                reserved[8][size - 1 - i] = true;
+                reserved[size - 1 - i][8] = true;
+            }
+
+            return { matrix: m, reserved };
+        }
+
+        function writeFormatBits(matrix, mask, ecLevelBits = 1) {
+            const size = matrix.length;
+            const data = (ecLevelBits << 3) | mask;
+            let rem = data << 10;
+            const poly = 0x537;
+            for (let i = 14; i >= 10; i--) {
+                if ((rem >> i) & 1) rem ^= poly << (i - 10);
+            }
+            const bits = ((data << 10) | rem) ^ 0x5412;
+
+            const coordsA = [
+                [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+                [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+            ];
+            for (let i = 0; i < 15; i++) {
+                const bit = (bits >> (14 - i)) & 1;
+                const [r, c] = coordsA[i];
+                matrix[r][c] = bit;
+            }
+
+            const coordsB = [
+                [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8],
+                [size - 5, 8], [size - 6, 8], [size - 7, 8],
+                [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5],
+                [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]
+            ];
+            for (let i = 0; i < 15; i++) {
+                const bit = (bits >> (14 - i)) & 1;
+                const [r, c] = coordsB[i];
+                matrix[r][c] = bit;
+            }
+        }
+
+        function penaltyScore(m) {
+            const n = m.length;
+            let score = 0;
+            for (let r = 0; r < n; r++) {
+                let run = 1;
+                for (let c = 1; c < n; c++) {
+                    if (m[r][c] === m[r][c - 1]) run++;
+                    else { if (run >= 5) score += run - 2; run = 1; }
+                }
+                if (run >= 5) score += run - 2;
+            }
+            for (let c = 0; c < n; c++) {
+                let run = 1;
+                for (let r = 1; r < n; r++) {
+                    if (m[r][c] === m[r - 1][c]) run++;
+                    else { if (run >= 5) score += run - 2; run = 1; }
+                }
+                if (run >= 5) score += run - 2;
+            }
+            for (let r = 0; r < n - 1; r++) {
+                for (let c = 0; c < n - 1; c++) {
+                    const v = m[r][c];
+                    if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) score += 3;
+                }
+            }
+            return score;
+        }
+
+        function generate(text) {
+            const bytes = new TextEncoder().encode(text);
+            const version = selectVersion(bytes.length);
+            if (!version) return null;
+
+            const spec = SPECS[version];
+            const dataCap = spec.blocks.reduce((sum, [cnt, len]) => sum + cnt * len, 0);
+
+            const bits = [];
+            const pushBits = (val, len) => {
+                for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+            };
+
+            pushBits(0b0100, 4);
+            pushBits(bytes.length, version < 10 ? 8 : 16);
+            for (const b of bytes) pushBits(b, 8);
+
+            const maxBits = dataCap * 8;
+            const padZeroLen = Math.min(4, maxBits - bits.length);
+            for (let i = 0; i < padZeroLen; i++) bits.push(0);
+            while (bits.length % 8 !== 0) bits.push(0);
+
+            const codewords = [];
+            for (let i = 0; i < bits.length; i += 8) {
+                let byte = 0;
+                for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+                codewords.push(byte);
+            }
+            const padBytes = [0xec, 0x11];
+            let pIdx = 0;
+            while (codewords.length < dataCap) {
+                codewords.push(padBytes[pIdx++ % 2]);
+            }
+
+            const dataBlocks = [];
+            const ecBlocks = [];
+            let offset = 0;
+            for (const [cnt, len] of spec.blocks) {
+                for (let b = 0; b < cnt; b++) {
+                    const block = codewords.slice(offset, offset + len);
+                    offset += len;
+                    dataBlocks.push(block);
+                    ecBlocks.push(rsEncode(block, spec.ec));
+                }
+            }
+
+            const finalStream = [];
+            const maxDataLen = Math.max(...dataBlocks.map(b => b.length));
+            for (let i = 0; i < maxDataLen; i++) {
+                for (const blk of dataBlocks) if (i < blk.length) finalStream.push(blk[i]);
+            }
+            for (let i = 0; i < spec.ec; i++) {
+                for (const blk of ecBlocks) if (i < blk.length) finalStream.push(blk[i]);
+            }
+
+            const allBits = [];
+            for (const cw of finalStream) {
+                for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+            }
+
+            const size = 17 + version * 4;
+            const { matrix: baseMatrix, reserved } = createMatrix(size);
+
+            let bitIdx = 0;
+            let upward = true;
+            for (let col = size - 1; col >= 1; col -= 2) {
+                if (col === 6) col = 5;
+                for (let i = 0; i < size; i++) {
+                    const row = upward ? (size - 1 - i) : i;
+                    for (let cOff = 0; cOff < 2; cOff++) {
+                        const c = col - cOff;
+                        if (!reserved[row][c]) {
+                            baseMatrix[row][c] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                        }
+                    }
+                }
+                upward = !upward;
+            }
+
+            let bestMatrix = null;
+            let bestScore = Infinity;
+            for (let mask = 0; mask < 8; mask++) {
+                const candidate = baseMatrix.map(r => r.slice());
+                for (let r = 0; r < size; r++) {
+                    for (let c = 0; c < size; c++) {
+                        if (!reserved[r][c]) {
+                            const cond =
+                                mask === 0 ? (r + c) % 2 === 0 :
+                                mask === 1 ? r % 2 === 0 :
+                                mask === 2 ? c % 3 === 0 :
+                                mask === 3 ? (r + c) % 3 === 0 :
+                                mask === 4 ? (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0 :
+                                mask === 5 ? ((r * c) % 2) + ((r * c) % 3) === 0 :
+                                mask === 6 ? (((r * c) % 2) + ((r * c) % 3)) % 2 === 0 :
+                                (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+                            if (cond) candidate[r][c] ^= 1;
+                        }
+                    }
+                }
+                writeFormatBits(candidate, mask, 1);
+                const score = penaltyScore(candidate);
+                if (score < bestScore) {
+                    bestScore = score;
+                    bestMatrix = candidate;
+                }
+            }
+            return bestMatrix;
+        }
+
+        return { generate };
+    })();
+
+    function drawQrCode(text) {
+        const canvas = document.getElementById('qr-canvas');
+        const ctx = canvas.getContext('2d');
+        const previewEl = document.getElementById('qr-link-preview');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const trimmed = (text || '').trim();
+        if (!trimmed) {
+            previewEl.textContent = "Ei linkkiä syötettynä.";
+            return;
+        }
+
+        const matrix = QRGenerator.generate(trimmed);
+        if (!matrix) {
+            previewEl.textContent = "Linkki on liian pitkä QR-koodiin. Lyhennä osoitetta.";
+            return;
+        }
+
+        const quiet = 4;
+        const totalCells = matrix.length + quiet * 2;
+        const cellSize = Math.floor(canvas.width / totalCells);
+        const offset = Math.floor((canvas.width - cellSize * totalCells) / 2);
+
+        ctx.fillStyle = '#0f172a';
+        for (let r = 0; r < matrix.length; r++) {
+            for (let c = 0; c < matrix.length; c++) {
+                if (matrix[r][c]) {
+                    ctx.fillRect(
+                        offset + (c + quiet) * cellSize,
+                        offset + (r + quiet) * cellSize,
+                        cellSize,
+                        cellSize
+                    );
+                }
+            }
+        }
+        previewEl.textContent = trimmed;
+    }
+
+    function openQrModal() {
+        const inputEl = document.getElementById('qr-link-input');
+        inputEl.value = qrUrl;
+        document.getElementById('qr-modal').style.display = 'flex';
+        drawQrCode(qrUrl);
+        inputEl.focus();
+    }
+
+    function closeQrModal() {
+        document.getElementById('qr-modal').style.display = 'none';
+    }
+
+    function renderQrFromInput() {
+        const val = document.getElementById('qr-link-input').value.trim();
+        qrUrl = val;
+        localStorage.setItem(STORAGE_QR_KEY, qrUrl);
+        drawQrCode(val);
     }
 
     function renderQuestion() {
