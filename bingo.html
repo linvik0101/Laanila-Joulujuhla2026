@@ -48,6 +48,15 @@
         .title-font { font-family: 'Montserrat', sans-serif; letter-spacing: 1px; }
         .gold-glow { text-shadow: 0 0 15px rgba(245, 158, 11, 0.75), 2px 2px 6px #000; }
 
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
         .num-cell {
             transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
         }
@@ -92,10 +101,16 @@
                 <span>Voittorivit</span>
             </button>
 
-            <select id="rangeSelect" aria-label="Numeroiden yläraja" class="px-3 py-1 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow cursor-pointer">
-                <option value="75" selected>Numerot 1–75</option>
-                <option value="90">Numerot 1–90</option>
-            </select>
+            <!-- OMAN NUMEROVÄLIN VALINTA -->
+            <div class="px-2.5 py-1 bg-slate-900/90 border border-yellow-500/60 rounded-xl flex items-center gap-1.5 shadow text-xs">
+                <span class="font-bold text-yellow-300">Väli:</span>
+                <input id="minNumInput" type="number" value="1" aria-label="Alkunumero" onkeydown="if(event.key==='Enter') applyRangeFromInputs()" class="w-12 bg-slate-950 border border-yellow-500/40 rounded px-1.5 py-0.5 text-center font-mono font-bold text-yellow-200 focus:outline-none focus:border-yellow-300">
+                <span class="text-emerald-300 font-bold">–</span>
+                <input id="maxNumInput" type="number" value="75" aria-label="Lopputunumero" onkeydown="if(event.key==='Enter') applyRangeFromInputs()" class="w-12 bg-slate-950 border border-yellow-500/40 rounded px-1.5 py-0.5 text-center font-mono font-bold text-yellow-200 focus:outline-none focus:border-yellow-300">
+                <button type="button" onclick="applyRangeFromInputs()" class="px-2 py-0.5 bg-yellow-500/20 hover:bg-yellow-500/35 border border-yellow-400/60 rounded text-[11px] font-black text-yellow-300 transition">
+                    Aseta
+                </button>
+            </div>
 
             <button id="bgModeBtn" onclick="toggleBackgroundMode()" class="px-3 py-1 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow transition flex items-center gap-1.5">
                 <i class="fa-solid fa-shuffle text-yellow-400"></i>
@@ -240,7 +255,7 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "laanila_bingo_state_2026";
+        const STORAGE_KEY = "laanila_bingo_state_2026_v2";
 
         let isMixedMode = true;
         let intensityPercent = 45;
@@ -316,7 +331,8 @@
             createMixedDecorations();
         }
 
-        const rangeSelect = document.getElementById("rangeSelect");
+        const minNumInput = document.getElementById("minNumInput");
+        const maxNumInput = document.getElementById("maxNumInput");
         const drawBtn = document.getElementById("drawBtn");
         const resetBtn = document.getElementById("resetBtn");
         const currentBall = document.getElementById("currentBall");
@@ -326,14 +342,23 @@
         const countTextEl = document.getElementById("countText");
         const winnersCountTextEl = document.getElementById("winnersCountText");
 
+        let minNumber = 1;
         let maxNumber = 75;
         let remaining = [];
         let called = [];
         let winners = [false, false, false];
 
+        function buildPool(minVal, maxVal) {
+            const list = [];
+            for (let n = minVal; n <= maxVal; n++) {
+                list.push(n);
+            }
+            return list;
+        }
+
         function saveState() {
             try {
-                const state = { maxNumber, remaining, called, winners };
+                const state = { minNumber, maxNumber, remaining, called, winners };
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             } catch (e) {
                 console.warn("Tallennus selaimen muistiin ei onnistunut:", e);
@@ -347,28 +372,58 @@
                 const parsed = JSON.parse(raw);
                 if (!parsed || !Array.isArray(parsed.called) || !Array.isArray(parsed.remaining)) return false;
 
-                maxNumber = Number(parsed.maxNumber) || 75;
+                const parsedMin = Number(parsed.minNumber);
+                const parsedMax = Number(parsed.maxNumber);
+                if (!Number.isInteger(parsedMin) || !Number.isInteger(parsedMax) || parsedMin > parsedMax) return false;
+
+                minNumber = parsedMin;
+                maxNumber = parsedMax;
                 remaining = parsed.remaining;
                 called = parsed.called;
                 winners = Array.isArray(parsed.winners) && parsed.winners.length === 3
                     ? parsed.winners
                     : [false, false, false];
 
-                rangeSelect.value = String(maxNumber);
+                minNumInput.value = String(minNumber);
+                maxNumInput.value = String(maxNumber);
                 return true;
             } catch (e) {
                 return false;
             }
         }
 
-        function initGame(newMax = maxNumber, shouldSave = true) {
+        function initGame(newMin = minNumber, newMax = maxNumber, shouldSave = true) {
+            minNumber = Number(newMin);
             maxNumber = Number(newMax);
-            remaining = Array.from({ length: maxNumber }, (_, i) => i + 1);
+            remaining = buildPool(minNumber, maxNumber);
             called = [];
             winners = [false, false, false];
 
+            minNumInput.value = String(minNumber);
+            maxNumInput.value = String(maxNumber);
+
             renderFullUI();
             if (shouldSave) saveState();
+        }
+
+        function applyRangeFromInputs() {
+            let startVal = parseInt(minNumInput.value, 10);
+            let endVal = parseInt(maxNumInput.value, 10);
+
+            if (Number.isNaN(startVal)) startVal = 1;
+            if (Number.isNaN(endVal)) endVal = 75;
+
+            if (startVal > endVal) {
+                const temp = startVal;
+                startVal = endVal;
+                endVal = temp;
+            }
+
+            if (endVal - startVal > 499) {
+                endVal = startVal + 499;
+            }
+
+            initGame(startVal, endVal, true);
         }
 
         function renderFullUI() {
@@ -403,9 +458,14 @@
 
         function renderBoard() {
             numberGridEl.innerHTML = "";
-            for (let n = 1; n <= maxNumber; n++) {
+            const totalCount = maxNumber - minNumber + 1;
+            const textSizeClass = totalCount > 100
+                ? "text-[10px] sm:text-xs md:text-sm"
+                : "text-xs sm:text-sm md:text-base";
+
+            for (let n = minNumber; n <= maxNumber; n++) {
                 const cell = document.createElement("div");
-                cell.className = "num-cell rounded-lg bg-slate-900/85 border border-yellow-500/20 flex items-center justify-center font-black text-xs sm:text-sm md:text-base text-emerald-200/60";
+                cell.className = `num-cell rounded-lg bg-slate-900/85 border border-yellow-500/20 flex items-center justify-center font-black ${textSizeClass} text-emerald-200/60`;
                 cell.id = `num-${n}`;
                 cell.textContent = n;
                 numberGridEl.appendChild(cell);
@@ -413,7 +473,8 @@
         }
 
         function updateCount() {
-            countTextEl.textContent = `${called.length} / ${maxNumber}`;
+            const totalCount = maxNumber - minNumber + 1;
+            countTextEl.textContent = `${called.length} / ${totalCount} (${minNumber}–${maxNumber})`;
         }
 
         function renderHistory() {
@@ -516,31 +577,17 @@
         drawBtn.addEventListener("click", drawNumber);
 
         resetBtn.addEventListener("click", () => {
-            if (called.length > 0 || winners.some(Boolean)) {
-                const ok = confirm("Nollataanko koko bingo ja aloitetaanko arvonta alusta?");
-                if (!ok) return;
-            }
-            initGame(maxNumber, true);
-        });
-
-        rangeSelect.addEventListener("change", (e) => {
-            if (called.length > 0) {
-                const ok = confirm("Numerovälin vaihto nollaa nykyisen arvonnan. Jatketaanko?");
-                if (!ok) {
-                    rangeSelect.value = String(maxNumber);
-                    return;
-                }
-            }
-            initGame(e.target.value, true);
+            initGame(minNumber, maxNumber, true);
         });
 
         document.addEventListener("keydown", (e) => {
             const modalOpen = !document.getElementById("rulesModal").classList.contains("hidden");
+            const activeTag = document.activeElement ? document.activeElement.tagName : "";
             if (e.code === "Escape" && modalOpen) {
                 closeRulesModal();
                 return;
             }
-            if (e.code === "Space" && !modalOpen && document.activeElement.tagName !== "SELECT") {
+            if (e.code === "Space" && !modalOpen && activeTag !== "INPUT") {
                 e.preventDefault();
                 if (!drawBtn.disabled) drawNumber();
             }
@@ -553,7 +600,7 @@
             if (restored) {
                 renderFullUI();
             } else {
-                initGame(75, true);
+                initGame(1, 75, true);
             }
         };
     </script>
