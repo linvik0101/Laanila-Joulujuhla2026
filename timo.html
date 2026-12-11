@@ -26,6 +26,78 @@
             padding: 16px 35px;
         }
 
+        #welcome-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(2, 6, 23, 0.96);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 32px;
+            text-align: center;
+        }
+        .welcome-top {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            justify-content: flex-start;
+        }
+        .welcome-center {
+            max-width: 720px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .welcome-badge {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: rgba(244, 63, 94, 0.16);
+            border: 2px solid rgba(251, 191, 36, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+        }
+        .welcome-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #fde047;
+            text-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+        }
+        .welcome-sub {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 22px;
+            font-weight: 700;
+            color: #38bdf8;
+            letter-spacing: 1px;
+        }
+        .welcome-btn {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #090d16;
+            border: 1px solid #fef08a;
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .welcome-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
         #snow-canvas {
             position: fixed;
             top: 0;
@@ -566,6 +638,23 @@
 </head>
 <body>
 
+<!-- TERVETULONÄKYMÄ -->
+<div id="welcome-overlay">
+    <div class="welcome-top">
+        <a href="./index.html" class="home-link">← Takaisin valikkoon</a>
+    </div>
+
+    <div class="welcome-center">
+        <div class="welcome-badge">🎯</div>
+        <h2 class="welcome-title">Tervetuloa pelaamaan Kaikki vastaan Timo -peliä!</h2>
+        <p class="welcome-sub">Laanilan Lukio &bull; Pikkujoulut 2026</p>
+    </div>
+
+    <div>
+        <button type="button" class="welcome-btn" onclick="enterGame()">Siirry pelaamaan</button>
+    </div>
+</div>
+
 <canvas id="snow-canvas"></canvas>
 
 <div class="container">
@@ -705,6 +794,11 @@
     const STORAGE_CSV_KEY = 'laanilaj26_timo_csv_url_v1';
     const STORAGE_QR_KEY = 'laanilaj26_timo_qr_url_v1';
     const STORAGE_TIMER_KEY = 'laanilaj26_timo_timer_sec_v1';
+
+    function enterGame() {
+        const overlay = document.getElementById('welcome-overlay');
+        if (overlay) overlay.style.display = 'none';
+    }
 
     const defaultQuestions = [
         { q: "Kysymys 1", correct: 0, crowd: 0 },
