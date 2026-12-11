@@ -87,6 +87,11 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+            <button id="rulesBtn" onclick="openRulesModal()" class="px-3 py-1 bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-400/70 rounded-xl font-bold text-xs text-emerald-200 shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-table-cells text-yellow-400"></i>
+                <span>Voittorivit</span>
+            </button>
+
             <select id="rangeSelect" aria-label="Numeroiden yläraja" class="px-3 py-1 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow cursor-pointer">
                 <option value="75" selected>Numerot 1–75</option>
                 <option value="90">Numerot 1–90</option>
@@ -113,27 +118,54 @@
 
     <!-- MAIN CONTENT -->
     <main class="flex-grow max-w-7xl mx-auto w-full p-3 md:p-4 relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-0">
-        <!-- LEFT: DRAW PANEL -->
-        <section class="lg:col-span-4 bg-gradient-to-b from-emerald-950/95 to-slate-950/95 border-2 border-yellow-500/80 rounded-2xl p-4 md:p-5 flex flex-col justify-between items-center text-center shadow-2xl min-h-0">
-            <div class="text-xs uppercase tracking-widest font-black text-emerald-300">
-                Arvottu numero
+        <!-- LEFT: DRAW PANEL + WINNERS -->
+        <section class="lg:col-span-4 bg-gradient-to-b from-emerald-950/95 to-slate-950/95 border-2 border-yellow-500/80 rounded-2xl p-3.5 md:p-4 flex flex-col justify-between items-center text-center shadow-2xl min-h-0">
+            <div class="w-full flex items-center justify-between text-xs uppercase tracking-widest font-black text-emerald-300">
+                <span>Arvottu numero</span>
+                <span class="text-[11px] font-bold text-emerald-300/75 flex items-center gap-1">
+                    <i class="fa-solid fa-floppy-disk text-yellow-400"></i> Muistissa
+                </span>
             </div>
 
-            <div id="currentBall" class="w-40 h-40 md:w-48 md:h-48 rounded-full bg-slate-900/90 border-4 border-dashed border-yellow-500/40 flex flex-col items-center justify-center my-2 transition-all duration-200">
-                <span id="currentNumber" class="text-6xl md:text-7xl title-font font-black text-emerald-200/50 leading-none">—</span>
+            <div id="currentBall" class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-slate-900/90 border-4 border-dashed border-yellow-500/40 flex flex-col items-center justify-center my-1.5 transition-all duration-200">
+                <span id="currentNumber" class="text-5xl md:text-6xl title-font font-black text-emerald-200/50 leading-none">—</span>
             </div>
 
-            <div class="w-full">
-                <div class="text-xs font-bold text-emerald-200/80 mb-1.5">Edelliset numerot</div>
-                <div id="historyList" class="flex justify-center items-center gap-2 min-h-[34px] flex-wrap"></div>
+            <!-- 3 VOITTAJAN SEURANTA -->
+            <div class="w-full bg-slate-900/75 border border-yellow-500/35 rounded-xl p-2 my-1">
+                <div class="flex justify-between items-center text-[11px] font-bold text-emerald-200 mb-1.5 px-1">
+                    <span>Bingon voittajat (klikkaa kun löytyy)</span>
+                    <span id="winnersCountText" class="text-yellow-300 font-mono">0 / 3</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" onclick="toggleWinner(0)" id="winnerBtn-0" class="py-1.5 px-2 rounded-lg border border-yellow-500/30 bg-slate-950/80 text-emerald-200/70 font-black text-xs transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-trophy text-[11px]"></i>
+                        <span>1. Voittaja</span>
+                    </button>
+                    <button type="button" onclick="toggleWinner(1)" id="winnerBtn-1" class="py-1.5 px-2 rounded-lg border border-yellow-500/30 bg-slate-950/80 text-emerald-200/70 font-black text-xs transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-trophy text-[11px]"></i>
+                        <span>2. Voittaja</span>
+                    </button>
+                    <button type="button" onclick="toggleWinner(2)" id="winnerBtn-2" class="py-1.5 px-2 rounded-lg border border-yellow-500/30 bg-slate-950/80 text-emerald-200/70 font-black text-xs transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-trophy text-[11px]"></i>
+                        <span>3. Voittaja</span>
+                    </button>
+                </div>
             </div>
 
-            <div class="w-full grid grid-cols-3 gap-2 mt-3">
-                <button id="drawBtn" class="col-span-2 py-3 px-4 rounded-xl bg-yellow-500 hover:bg-yellow-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 title-font font-black text-sm md:text-base uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2">
+            <!-- EDELLISET NUMEROT -->
+            <div class="w-full my-1">
+                <div class="text-[11px] font-bold text-emerald-200/80 mb-1">Edelliset numerot</div>
+                <div id="historyList" class="flex justify-center items-center gap-1.5 min-h-[30px] flex-wrap"></div>
+            </div>
+
+            <!-- ARVO & NOLLAA -->
+            <div class="w-full grid grid-cols-3 gap-2 mt-1.5">
+                <button id="drawBtn" class="col-span-2 py-2.5 px-4 rounded-xl bg-yellow-500 hover:bg-yellow-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 title-font font-black text-sm md:text-base uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
                     <span>Arvo</span>
                 </button>
-                <button id="resetBtn" class="col-span-1 py-3 px-3 rounded-xl bg-red-950/90 hover:bg-red-900 border border-red-400/70 text-red-200 font-black text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5">
+                <button id="resetBtn" class="col-span-1 py-2.5 px-3 rounded-xl bg-red-950/90 hover:bg-red-900 border border-red-400/70 text-red-200 font-black text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-rotate-left"></i>
                     <span>Nollaa</span>
                 </button>
@@ -156,7 +188,60 @@
         Laanilan Lukio &bull; Pikkujoulut 2026
     </footer>
 
+    <!-- VOITTORIVIT-MODAL -->
+    <div id="rulesModal" onclick="if(event.target === this) closeRulesModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-emerald-950 to-slate-950 border-2 border-yellow-400 rounded-2xl max-w-3xl w-full p-5 md:p-6 shadow-2xl relative">
+            <div class="flex justify-between items-center border-b border-yellow-500/40 pb-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-table-cells text-yellow-400 text-xl"></i>
+                    <h2 class="text-lg md:text-2xl title-font font-black text-yellow-300 uppercase gold-glow">
+                        Millä riveillä voi voittaa?
+                    </h2>
+                </div>
+                <button onclick="closeRulesModal()" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-red-900/80 border border-yellow-500/50 text-yellow-300 flex items-center justify-center transition" aria-label="Sulje">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <p class="text-xs md:text-sm text-emerald-200 mb-4">
+                Bingo syntyy, kun saat paperilapullesi <strong class="text-yellow-300">5 arvottua numeroa suoraan riviin</strong> jollakin alla olevista tavoista:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                <!-- VAAKARIVI -->
+                <div class="bg-slate-900/85 border border-yellow-500/40 rounded-xl p-3.5 text-center">
+                    <div id="demoHorizontal" class="grid grid-cols-5 gap-1 w-36 h-36 mx-auto mb-2.5"></div>
+                    <h3 class="title-font font-black text-sm text-yellow-300 uppercase">Vaakarivi</h3>
+                    <p class="text-xs text-emerald-200/80 mt-0.5">5 numeroa vierekkäin millä tahansa vaakarivillä</p>
+                </div>
+
+                <!-- PYSTYRIVI -->
+                <div class="bg-slate-900/85 border border-yellow-500/40 rounded-xl p-3.5 text-center">
+                    <div id="demoVertical" class="grid grid-cols-5 gap-1 w-36 h-36 mx-auto mb-2.5"></div>
+                    <h3 class="title-font font-black text-sm text-yellow-300 uppercase">Pystyrivi</h3>
+                    <p class="text-xs text-emerald-200/80 mt-0.5">5 numeroa allekkain missä tahansa pystysarakkeessa</p>
+                </div>
+
+                <!-- VINORIVI -->
+                <div class="bg-slate-900/85 border border-yellow-500/40 rounded-xl p-3.5 text-center">
+                    <div id="demoDiagonal" class="grid grid-cols-5 gap-1 w-36 h-36 mx-auto mb-2.5"></div>
+                    <h3 class="title-font font-black text-sm text-yellow-300 uppercase">Vinorivi</h3>
+                    <p class="text-xs text-emerald-200/80 mt-0.5">5 numeroa kulmasta kulmaan vinottain</p>
+                </div>
+            </div>
+
+            <div class="bg-yellow-500/10 border border-yellow-400/40 rounded-xl p-3 text-xs text-emerald-100 flex flex-wrap items-center justify-between gap-2">
+                <span><strong class="text-yellow-300">Huom!</strong> Juontaja ilmoittaa erikseen, jos jollain kierroksella haetaan esim. 2 riviä tai koko lappua.</span>
+                <button onclick="closeRulesModal()" class="px-4 py-1.5 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black uppercase tracking-wider text-xs shadow">
+                    Selvä!
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        const STORAGE_KEY = "laanila_bingo_state_2026";
+
         let isMixedMode = true;
         let intensityPercent = 45;
 
@@ -239,24 +324,81 @@
         const historyListEl = document.getElementById("historyList");
         const numberGridEl = document.getElementById("numberGrid");
         const countTextEl = document.getElementById("countText");
+        const winnersCountTextEl = document.getElementById("winnersCountText");
 
         let maxNumber = 75;
         let remaining = [];
         let called = [];
+        let winners = [false, false, false];
 
-        function initGame(newMax = maxNumber) {
+        function saveState() {
+            try {
+                const state = { maxNumber, remaining, called, winners };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn("Tallennus selaimen muistiin ei onnistunut:", e);
+            }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !Array.isArray(parsed.called) || !Array.isArray(parsed.remaining)) return false;
+
+                maxNumber = Number(parsed.maxNumber) || 75;
+                remaining = parsed.remaining;
+                called = parsed.called;
+                winners = Array.isArray(parsed.winners) && parsed.winners.length === 3
+                    ? parsed.winners
+                    : [false, false, false];
+
+                rangeSelect.value = String(maxNumber);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function initGame(newMax = maxNumber, shouldSave = true) {
             maxNumber = Number(newMax);
             remaining = Array.from({ length: maxNumber }, (_, i) => i + 1);
             called = [];
+            winners = [false, false, false];
 
-            currentBall.className = "w-40 h-40 md:w-48 md:h-48 rounded-full bg-slate-900/90 border-4 border-dashed border-yellow-500/40 flex flex-col items-center justify-center my-2 transition-all duration-200";
-            currentNumberEl.className = "text-6xl md:text-7xl title-font font-black text-emerald-200/50 leading-none";
-            currentNumberEl.textContent = "—";
-            drawBtn.disabled = false;
+            renderFullUI();
+            if (shouldSave) saveState();
+        }
 
+        function renderFullUI() {
             renderBoard();
+
+            called.forEach((n, idx) => {
+                const cell = document.getElementById(`num-${n}`);
+                if (cell) {
+                    cell.classList.add("called");
+                    if (idx === called.length - 1) {
+                        cell.classList.add("latest");
+                    }
+                }
+            });
+
+            if (called.length > 0) {
+                const latestNum = called[called.length - 1];
+                currentBall.className = "w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-b from-amber-300 via-yellow-500 to-amber-600 border-4 border-yellow-200 flex flex-col items-center justify-center my-1.5 shadow-[0_0_30px_rgba(245,158,11,0.55)] transition-all duration-200";
+                currentNumberEl.className = "text-5xl md:text-6xl title-font font-black text-slate-950 leading-none";
+                currentNumberEl.textContent = latestNum;
+            } else {
+                currentBall.className = "w-32 h-32 md:w-40 md:h-40 rounded-full bg-slate-900/90 border-4 border-dashed border-yellow-500/40 flex flex-col items-center justify-center my-1.5 transition-all duration-200";
+                currentNumberEl.className = "text-5xl md:text-6xl title-font font-black text-emerald-200/50 leading-none";
+                currentNumberEl.textContent = "—";
+            }
+
+            drawBtn.disabled = remaining.length === 0;
             renderHistory();
             updateCount();
+            renderWinners();
         }
 
         function renderBoard() {
@@ -279,10 +421,31 @@
             const recent = called.slice(-6, -1).reverse();
             recent.forEach((n) => {
                 const ball = document.createElement("div");
-                ball.className = "w-8 h-8 rounded-full bg-slate-900 border border-yellow-400/60 text-yellow-300 font-black text-xs flex items-center justify-center shadow";
+                ball.className = "w-7 h-7 rounded-full bg-slate-900 border border-yellow-400/60 text-yellow-300 font-black text-xs flex items-center justify-center shadow";
                 ball.textContent = n;
                 historyListEl.appendChild(ball);
             });
+        }
+
+        function toggleWinner(index) {
+            winners[index] = !winners[index];
+            renderWinners();
+            saveState();
+        }
+
+        function renderWinners() {
+            let count = 0;
+            winners.forEach((won, i) => {
+                const btn = document.getElementById(`winnerBtn-${i}`);
+                if (!btn) return;
+                if (won) {
+                    count++;
+                    btn.className = "py-1.5 px-2 rounded-lg border border-yellow-300 bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-black text-xs shadow transition flex items-center justify-center gap-1";
+                } else {
+                    btn.className = "py-1.5 px-2 rounded-lg border border-yellow-500/30 bg-slate-950/80 hover:bg-slate-800 text-emerald-200/70 font-black text-xs transition flex items-center justify-center gap-1";
+                }
+            });
+            winnersCountTextEl.textContent = `${count} / 3`;
         }
 
         function drawNumber() {
@@ -292,8 +455,8 @@
             const picked = remaining.splice(randomIndex, 1)[0];
             called.push(picked);
 
-            currentBall.className = "w-40 h-40 md:w-48 md:h-48 rounded-full bg-gradient-to-b from-amber-300 via-yellow-500 to-amber-600 border-4 border-yellow-200 flex flex-col items-center justify-center my-2 shadow-[0_0_30px_rgba(245,158,11,0.55)] transition-all duration-200";
-            currentNumberEl.className = "text-6xl md:text-7xl title-font font-black text-slate-950 leading-none";
+            currentBall.className = "w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-b from-amber-300 via-yellow-500 to-amber-600 border-4 border-yellow-200 flex flex-col items-center justify-center my-1.5 shadow-[0_0_30px_rgba(245,158,11,0.55)] transition-all duration-200";
+            currentNumberEl.className = "text-5xl md:text-6xl title-font font-black text-slate-950 leading-none";
             currentNumberEl.textContent = picked;
 
             document.querySelectorAll(".num-cell.latest").forEach((el) => {
@@ -311,14 +474,73 @@
             if (remaining.length === 0) {
                 drawBtn.disabled = true;
             }
+
+            saveState();
+        }
+
+        function buildDemoGrids() {
+            const configs = [
+                { id: "demoHorizontal", active: [5, 6, 7, 8, 9] },
+                { id: "demoVertical", active: [2, 7, 12, 17, 22] },
+                { id: "demoDiagonal", active: [0, 6, 12, 18, 24] }
+            ];
+
+            configs.forEach(({ id, active }) => {
+                const container = document.getElementById(id);
+                if (!container) return;
+                container.innerHTML = "";
+                for (let i = 0; i < 25; i++) {
+                    const cell = document.createElement("div");
+                    const isHit = active.includes(i);
+                    cell.className = isHit
+                        ? "rounded bg-yellow-400 border border-yellow-200 flex items-center justify-center text-slate-950 font-black text-xs shadow"
+                        : "rounded bg-slate-800/90 border border-white/10";
+                    if (isHit) cell.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    container.appendChild(cell);
+                }
+            });
+        }
+
+        function openRulesModal() {
+            const modal = document.getElementById("rulesModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeRulesModal() {
+            const modal = document.getElementById("rulesModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
         }
 
         drawBtn.addEventListener("click", drawNumber);
-        resetBtn.addEventListener("click", () => initGame(maxNumber));
-        rangeSelect.addEventListener("change", (e) => initGame(e.target.value));
+
+        resetBtn.addEventListener("click", () => {
+            if (called.length > 0 || winners.some(Boolean)) {
+                const ok = confirm("Nollataanko koko bingo ja aloitetaanko arvonta alusta?");
+                if (!ok) return;
+            }
+            initGame(maxNumber, true);
+        });
+
+        rangeSelect.addEventListener("change", (e) => {
+            if (called.length > 0) {
+                const ok = confirm("Numerovälin vaihto nollaa nykyisen arvonnan. Jatketaanko?");
+                if (!ok) {
+                    rangeSelect.value = String(maxNumber);
+                    return;
+                }
+            }
+            initGame(e.target.value, true);
+        });
 
         document.addEventListener("keydown", (e) => {
-            if (e.code === "Space" && document.activeElement.tagName !== "SELECT") {
+            const modalOpen = !document.getElementById("rulesModal").classList.contains("hidden");
+            if (e.code === "Escape" && modalOpen) {
+                closeRulesModal();
+                return;
+            }
+            if (e.code === "Space" && !modalOpen && document.activeElement.tagName !== "SELECT") {
                 e.preventDefault();
                 if (!drawBtn.disabled) drawNumber();
             }
@@ -326,7 +548,13 @@
 
         window.onload = function () {
             createMixedDecorations();
-            initGame(75);
+            buildDemoGrids();
+            const restored = loadState();
+            if (restored) {
+                renderFullUI();
+            } else {
+                initGame(75, true);
+            }
         };
     </script>
 </body>
