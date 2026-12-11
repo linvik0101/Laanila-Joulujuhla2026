@@ -59,6 +59,9 @@
 
         .num-cell {
             transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+            min-width: 0;
+            min-height: 0;
+            line-height: 1;
         }
         .num-cell.called {
             background: rgba(16, 185, 129, 0.25);
@@ -70,7 +73,8 @@
             border-color: #fef08a;
             color: #051a10;
             transform: scale(1.06);
-            box-shadow: 0 0 14px rgba(251, 191, 36, 0.7);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
+            z-index: 2;
         }
     </style>
 </head>
@@ -188,13 +192,13 @@
         </section>
 
         <!-- RIGHT: NUMBER BOARD -->
-        <section class="lg:col-span-8 bg-gradient-to-b from-emerald-950/95 to-slate-950/95 border-2 border-yellow-500/80 rounded-2xl p-3 md:p-4 flex flex-col justify-between shadow-2xl min-h-0">
-            <div class="flex flex-wrap justify-between items-center gap-2 text-xs md:text-sm text-emerald-200 mb-2">
+        <section class="lg:col-span-8 bg-gradient-to-b from-emerald-950/95 to-slate-950/95 border-2 border-yellow-500/80 rounded-2xl p-3 md:p-4 flex flex-col justify-between shadow-2xl min-h-0 overflow-hidden">
+            <div class="flex flex-wrap justify-between items-center gap-2 text-xs md:text-sm text-emerald-200 mb-2 flex-shrink-0">
                 <span>Arvottu: <strong id="countText" class="text-yellow-300 font-mono">0 / 75</strong></span>
                 <span class="text-emerald-300/80 text-xs">Välilyönti (<strong class="text-yellow-300">Space</strong>) arpoo uuden numeron</span>
             </div>
 
-            <div id="numberGrid" class="flex-grow grid grid-cols-10 sm:grid-cols-15 gap-1.5 md:gap-2 content-stretch min-h-0"></div>
+            <div id="numberGrid" class="flex-grow w-full min-h-0 overflow-hidden"></div>
         </section>
     </main>
 
@@ -222,7 +226,7 @@
                 Bingo syntyy, kun saat paperilapullesi <strong class="text-yellow-300">5 arvottua numeroa suoraan riviin</strong> jollakin alla olevista tavoista:
             </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <!-- VAAKARIVI -->
                 <div class="bg-slate-900/85 border border-yellow-500/40 rounded-xl p-3.5 text-center">
                     <div id="demoHorizontal" class="grid grid-cols-5 gap-1 w-36 h-36 mx-auto mb-2.5"></div>
@@ -243,13 +247,6 @@
                     <h3 class="title-font font-black text-sm text-yellow-300 uppercase">Vinorivi</h3>
                     <p class="text-xs text-emerald-200/80 mt-0.5">5 numeroa kulmasta kulmaan vinottain</p>
                 </div>
-            </div>
-
-            <div class="bg-yellow-500/10 border border-yellow-400/40 rounded-xl p-3 text-xs text-emerald-100 flex flex-wrap items-center justify-between gap-2">
-                <span><strong class="text-yellow-300">Huom!</strong> Juontaja ilmoittaa erikseen, jos jollain kierroksella haetaan esim. 2 riviä tai koko lappua.</span>
-                <button onclick="closeRulesModal()" class="px-4 py-1.5 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black uppercase tracking-wider text-xs shadow">
-                    Selvä!
-                </button>
             </div>
         </div>
     </div>
@@ -456,16 +453,38 @@
             renderWinners();
         }
 
+        function getGridLayout(totalCount) {
+            if (totalCount <= 75) {
+                return { cols: 15, rows: Math.ceil(totalCount / 15), gap: "6px", radius: "8px", fontSize: "clamp(0.72rem, 1.15vw, 1.05rem)" };
+            }
+            if (totalCount <= 100) {
+                return { cols: 15, rows: Math.ceil(totalCount / 15), gap: "5px", radius: "7px", fontSize: "clamp(0.65rem, 1.0vw, 0.92rem)" };
+            }
+            if (totalCount <= 150) {
+                return { cols: 18, rows: Math.ceil(totalCount / 18), gap: "4px", radius: "6px", fontSize: "clamp(0.58rem, 0.88vw, 0.8rem)" };
+            }
+            if (totalCount <= 220) {
+                return { cols: 20, rows: Math.ceil(totalCount / 20), gap: "3px", radius: "5px", fontSize: "clamp(0.52rem, 0.78vw, 0.72rem)" };
+            }
+            return { cols: 24, rows: Math.ceil(totalCount / 24), gap: "2px", radius: "4px", fontSize: "clamp(0.46rem, 0.68vw, 0.64rem)" };
+        }
+
         function renderBoard() {
             numberGridEl.innerHTML = "";
-            const totalCount = maxNumber - minNumber + 1;
-            const textSizeClass = totalCount > 100
-                ? "text-[10px] sm:text-xs md:text-sm"
-                : "text-xs sm:text-sm md:text-base";
+            const totalCount = Math.max(1, maxNumber - minNumber + 1);
+            const layout = getGridLayout(totalCount);
+
+            numberGridEl.style.display = "grid";
+            numberGridEl.style.gridTemplateColumns = `repeat(${layout.cols}, minmax(0, 1fr))`;
+            numberGridEl.style.gridTemplateRows = `repeat(${layout.rows}, minmax(0, 1fr))`;
+            numberGridEl.style.gap = layout.gap;
+            numberGridEl.style.height = "100%";
 
             for (let n = minNumber; n <= maxNumber; n++) {
                 const cell = document.createElement("div");
-                cell.className = `num-cell rounded-lg bg-slate-900/85 border border-yellow-500/20 flex items-center justify-center font-black ${textSizeClass} text-emerald-200/60`;
+                cell.className = "num-cell bg-slate-900/85 border border-yellow-500/20 flex items-center justify-center font-black text-emerald-200/65 overflow-hidden";
+                cell.style.borderRadius = layout.radius;
+                cell.style.fontSize = layout.fontSize;
                 cell.id = `num-${n}`;
                 cell.textContent = n;
                 numberGridEl.appendChild(cell);
