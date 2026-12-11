@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingo - Pikkujoulut 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,900;1,900&family=Mountains+of+Christmas:wght@700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: radial-gradient(circle at center, #0a2f1d 0%, #051a10 60%, #020d08 100%);
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            user-select: none;
+        }
+        .snowflake {
+            position: fixed;
+            top: -20px;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 1.1em;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: var(--item-opacity, 0.5); }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: calc(var(--item-opacity, 0.5) * 0.35); }
+        }
+        .floating-item {
+            position: fixed;
+            top: -50px;
+            object-fit: cover;
+            opacity: var(--item-opacity, 0.45);
+            pointer-events: none;
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+            animation: fallItem linear infinite;
+        }
+        @keyframes fallItem {
+            0% { transform: translateY(-12vh) rotate(0deg); opacity: var(--item-opacity, 0.5); }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: calc(var(--item-opacity, 0.5) * 0.35); }
+        }
+        .xmas-font { font-family: 'Mountains of Christmas', cursive; }
+        .title-font { font-family: 'Montserrat', sans-serif; letter-spacing: 1px; }
+        .gold-glow { text-shadow: 0 0 15px rgba(245, 158, 11, 0.75), 2px 2px 6px #000; }
+
+        .num-cell {
+            transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .num-cell.called {
+            background: rgba(16, 185, 129, 0.25);
+            border-color: rgba(52, 211, 153, 0.85);
+            color: #ecfdf5;
+        }
+        .num-cell.latest {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            border-color: #fef08a;
+            color: #051a10;
+            transform: scale(1.06);
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.7);
+        }
+    </style>
+</head>
+<body class="min-h-screen lg:h-screen flex flex-col justify-between relative lg:overflow-hidden">
+
+    <div id="snowContainer" aria-hidden="true"></div>
+
+    <!-- HEADER -->
+    <header class="bg-gradient-to-r from-emerald-950 via-green-950 to-emerald-950 border-b-2 border-yellow-500/80 py-2 px-4 shadow-2xl relative z-20 flex flex-wrap justify-between items-center gap-2 flex-shrink-0">
+        <div class="flex items-center space-x-3">
+            <div class="bg-yellow-500/20 p-2 rounded-xl border border-yellow-400/50 flex items-center justify-center">
+                <i class="fa-solid fa-clover text-yellow-400 text-xl md:text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="text-base md:text-xl title-font font-black text-yellow-400 tracking-wider uppercase leading-none gold-glow">
+                    BINGO
+                </h1>
+                <div class="text-xs text-emerald-300 font-bold xmas-font flex items-center gap-1 leading-tight mt-0.5">
+                    <i class="fa-solid fa-holly-berry text-red-500 text-[10px]"></i>
+                    <span>Laanilan Lukio &bull; Pikkujoulut 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <select id="rangeSelect" aria-label="Numeroiden yläraja" class="px-3 py-1 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow cursor-pointer">
+                <option value="75" selected>Numerot 1–75</option>
+                <option value="90">Numerot 1–90</option>
+            </select>
+
+            <button id="bgModeBtn" onclick="toggleBackgroundMode()" class="px-3 py-1 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-shuffle text-yellow-400"></i>
+                <span id="bgModeLabel">Sekaisin</span>
+            </button>
+
+            <div class="px-3 py-1 bg-slate-900/90 border border-yellow-500/60 rounded-xl flex items-center gap-2 shadow text-xs">
+                <i class="fa-solid fa-sliders text-yellow-400"></i>
+                <span class="font-bold text-yellow-300">Voimakkuus</span>
+                <input id="intensitySlider" type="range" min="0" max="100" value="45" oninput="updateIntensity(this.value)" class="w-16 md:w-20 accent-yellow-400 cursor-pointer">
+                <span id="intensityValue" class="font-mono font-bold text-emerald-200 w-8 text-right">45%</span>
+            </div>
+
+            <a href="index.html" class="px-3 py-1 bg-yellow-500 hover:bg-yellow-400 text-slate-950 border border-yellow-300 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Valikko</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-7xl mx-auto w-full p-3 md:p-4 relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-0">
+        <!-- LEFT: DRAW PANEL -->
+        <section class="lg:col-span-4 bg-gradient-to-b from-emerald-950/95 to-slate-950/95 border-2 border-yellow-500/80 rounded-2xl p-4 md:p-5 flex flex-col justify-between items-center text-center shadow-2xl min-h-0">
+            <div class="text-xs uppercase tracking-widest font-black text-emerald-300">
+                Arvottu numero
+            </div>
+
+            <div id="currentBall" class="w-40 h-40 md:w-48 md:h-48 rounded-full bg-slate-900/90 border-4 border-dashed border-yellow-500/40 flex flex-col items-center justify-center my-2 transition-all duration-200">
+                <span id="currentNumber" class="text-6xl md:text-7xl title-font font-black text-emerald-200/50 leading-none">—</span>
+            </div>
+
+            <div class="w-full">
+                <div class="text-xs font-bold text-emerald-200/80 mb-1.5">Edelliset numerot</div>
+                <div id="historyList" class="flex justify-center items-center gap-2 min-h-[34px] flex-wrap"></div>
+            </div>
+
+            <div class="w-full grid grid-cols-3 gap-2 mt-3">
+                <button id="drawBtn" class="col-span-2 py-3 px-4 rounded-xl bg-yellow-500 hover:bg-yellow-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 title-font font-black text-sm md:text-base uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Arvo</span>
+                </button>
+                <button id="resetBtn" class="col-span-1 py-3 px-3 rounded-xl bg-red-950/90 hover:bg-red-900 border border-red-400/70 text-red-200 font-black text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Nollaa</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- RIGHT: NUMBER BOARD -->
+        <section class="lg:col-span-8 bg-gradient-to-b from-emerald-950/95 to-slate-950/95 border-2 border-yellow-500/80 rounded-2xl p-3 md:p-4 flex flex-col justify-between shadow-2xl min-h-0">
+            <div class="flex flex-wrap justify-between items-center gap-2 text-xs md:text-sm text-emerald-200 mb-2">
+                <span>Arvottu: <strong id="countText" class="text-yellow-300 font-mono">0 / 75</strong></span>
+                <span class="text-emerald-300/80 text-xs">Välilyönti (<strong class="text-yellow-300">Space</strong>) arpoo uuden numeron</span>
+            </div>
+
+            <div id="numberGrid" class="flex-grow grid grid-cols-10 sm:grid-cols-15 gap-1.5 md:gap-2 content-stretch min-h-0"></div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-950 border-t border-yellow-500/60 py-2 px-4 text-center text-[11px] text-emerald-300/80 relative z-20 flex-shrink-0">
+        Laanilan Lukio &bull; Pikkujoulut 2026
+    </footer>
+
+    <script>
+        let isMixedMode = true;
+        let intensityPercent = 45;
+
+        function createMixedDecorations() {
+            const container = document.getElementById('snowContainer');
+            container.innerHTML = '';
+
+            if (intensityPercent <= 0) return;
+
+            const ratio = intensityPercent / 100;
+            const totalItems = Math.max(4, Math.round(ratio * 32));
+            const itemOpacity = Math.min(0.95, Math.max(0.12, ratio * 0.85)).toFixed(2);
+
+            for (let i = 0; i < totalItems; i++) {
+                const slot = isMixedMode ? (i % 3) : 0;
+                const leftPos = (Math.random() * 94) + 'vw';
+                const duration = (Math.random() * 7 + 7) + 's';
+                const delay = (Math.random() * 6) + 's';
+
+                if (slot === 0) {
+                    const flake = document.createElement('div');
+                    flake.className = 'snowflake';
+                    flake.innerHTML = '<i class="fa-solid fa-snowflake"></i>';
+                    flake.style.left = leftPos;
+                    flake.style.animationDuration = duration;
+                    flake.style.animationDelay = delay;
+                    flake.style.fontSize = (Math.random() * 10 + 12) + 'px';
+                    flake.style.setProperty('--item-opacity', itemOpacity);
+                    container.appendChild(flake);
+                } else if (slot === 1) {
+                    const badge = document.createElement('img');
+                    badge.src = 'merkki.png';
+                    badge.alt = '';
+                    badge.className = 'floating-item rounded-full';
+                    const size = Math.random() * 12 + 28;
+                    badge.style.width = size + 'px';
+                    badge.style.height = size + 'px';
+                    badge.style.left = leftPos;
+                    badge.style.animationDuration = duration;
+                    badge.style.animationDelay = delay;
+                    badge.style.setProperty('--item-opacity', itemOpacity);
+                    badge.onerror = function () { this.remove(); };
+                    container.appendChild(badge);
+                } else {
+                    const cardImg = document.createElement('img');
+                    cardImg.src = 'kortti.png';
+                    cardImg.alt = '';
+                    cardImg.className = 'floating-item rounded-lg';
+                    const height = Math.random() * 14 + 34;
+                    const width = Math.round(height * 0.75);
+                    cardImg.style.width = width + 'px';
+                    cardImg.style.height = height + 'px';
+                    cardImg.style.left = leftPos;
+                    cardImg.style.animationDuration = duration;
+                    cardImg.style.animationDelay = delay;
+                    cardImg.style.setProperty('--item-opacity', itemOpacity);
+                    cardImg.onerror = function () { this.remove(); };
+                    container.appendChild(cardImg);
+                }
+            }
+        }
+
+        function toggleBackgroundMode() {
+            isMixedMode = !isMixedMode;
+            document.getElementById('bgModeLabel').textContent = isMixedMode ? 'Sekaisin' : 'Lumihiutaleet';
+            createMixedDecorations();
+        }
+
+        function updateIntensity(val) {
+            intensityPercent = Number(val);
+            document.getElementById('intensityValue').textContent = `${intensityPercent}%`;
+            createMixedDecorations();
+        }
+
+        const rangeSelect = document.getElementById("rangeSelect");
+        const drawBtn = document.getElementById("drawBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const currentBall = document.getElementById("currentBall");
+        const currentNumberEl = document.getElementById("currentNumber");
+        const historyListEl = document.getElementById("historyList");
+        const numberGridEl = document.getElementById("numberGrid");
+        const countTextEl = document.getElementById("countText");
+
+        let maxNumber = 75;
+        let remaining = [];
+        let called = [];
+
+        function initGame(newMax = maxNumber) {
+            maxNumber = Number(newMax);
+            remaining = Array.from({ length: maxNumber }, (_, i) => i + 1);
+            called = [];
+
+            currentBall.className = "w-40 h-40 md:w-48 md:h-48 rounded-full bg-slate-900/90 border-4 border-dashed border-yellow-500/40 flex flex-col items-center justify-center my-2 transition-all duration-200";
+            currentNumberEl.className = "text-6xl md:text-7xl title-font font-black text-emerald-200/50 leading-none";
+            currentNumberEl.textContent = "—";
+            drawBtn.disabled = false;
+
+            renderBoard();
+            renderHistory();
+            updateCount();
+        }
+
+        function renderBoard() {
+            numberGridEl.innerHTML = "";
+            for (let n = 1; n <= maxNumber; n++) {
+                const cell = document.createElement("div");
+                cell.className = "num-cell rounded-lg bg-slate-900/85 border border-yellow-500/20 flex items-center justify-center font-black text-xs sm:text-sm md:text-base text-emerald-200/60";
+                cell.id = `num-${n}`;
+                cell.textContent = n;
+                numberGridEl.appendChild(cell);
+            }
+        }
+
+        function updateCount() {
+            countTextEl.textContent = `${called.length} / ${maxNumber}`;
+        }
+
+        function renderHistory() {
+            historyListEl.innerHTML = "";
+            const recent = called.slice(-6, -1).reverse();
+            recent.forEach((n) => {
+                const ball = document.createElement("div");
+                ball.className = "w-8 h-8 rounded-full bg-slate-900 border border-yellow-400/60 text-yellow-300 font-black text-xs flex items-center justify-center shadow";
+                ball.textContent = n;
+                historyListEl.appendChild(ball);
+            });
+        }
+
+        function drawNumber() {
+            if (remaining.length === 0) return;
+
+            const randomIndex = Math.floor(Math.random() * remaining.length);
+            const picked = remaining.splice(randomIndex, 1)[0];
+            called.push(picked);
+
+            currentBall.className = "w-40 h-40 md:w-48 md:h-48 rounded-full bg-gradient-to-b from-amber-300 via-yellow-500 to-amber-600 border-4 border-yellow-200 flex flex-col items-center justify-center my-2 shadow-[0_0_30px_rgba(245,158,11,0.55)] transition-all duration-200";
+            currentNumberEl.className = "text-6xl md:text-7xl title-font font-black text-slate-950 leading-none";
+            currentNumberEl.textContent = picked;
+
+            document.querySelectorAll(".num-cell.latest").forEach((el) => {
+                el.classList.remove("latest");
+            });
+
+            const cell = document.getElementById(`num-${picked}`);
+            if (cell) {
+                cell.classList.add("called", "latest");
+            }
+
+            renderHistory();
+            updateCount();
+
+            if (remaining.length === 0) {
+                drawBtn.disabled = true;
+            }
+        }
+
+        drawBtn.addEventListener("click", drawNumber);
+        resetBtn.addEventListener("click", () => initGame(maxNumber));
+        rangeSelect.addEventListener("change", (e) => initGame(e.target.value));
+
+        document.addEventListener("keydown", (e) => {
+            if (e.code === "Space" && document.activeElement.tagName !== "SELECT") {
+                e.preventDefault();
+                if (!drawBtn.disabled) drawNumber();
+            }
+        });
+
+        window.onload = function () {
+            createMixedDecorations();
+            initGame(75);
+        };
+    </script>
+</body>
+</html>
