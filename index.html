@@ -392,6 +392,13 @@
         window.onload = function() {
             createMixedDecorations();
             renderProgramList();
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('from') === 'game') {
+                const overlay = document.getElementById('welcomeOverlay');
+                if (overlay) overlay.classList.add('hidden');
+                closeProgramModal();
+            }
         };
     </script>
 </body>
