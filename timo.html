@@ -43,7 +43,8 @@
             width: 100%;
             max-width: 1400px;
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
+            align-items: center;
         }
         .welcome-center {
             max-width: 720px;
@@ -232,6 +233,20 @@
         }
         .icon-btn:hover {
             background: rgba(255, 255, 255, 0.2);
+        }
+        .program-btn {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            border: 1px solid #fef08a;
+            color: #090d16;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+        .program-btn:hover {
+            filter: brightness(1.06);
         }
 
         .scoreboard {
@@ -499,7 +514,7 @@
             width: 100%;
             height: 100%;
             background: rgba(2, 6, 23, 0.92);
-            z-index: 10;
+            z-index: 60;
             justify-content: center;
             align-items: center;
             padding: 20px;
@@ -514,6 +529,42 @@
             display: flex;
             flex-direction: column;
             padding: 25px;
+        }
+        .program-modal-content {
+            max-width: 660px;
+            border-color: #fbbf24;
+        }
+        .program-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+        .program-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .program-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #090d16;
+            font-weight: 900;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
         .qr-modal-content {
             max-width: 560px;
@@ -642,6 +693,7 @@
 <div id="welcome-overlay">
     <div class="welcome-top">
         <a href="./index.html" class="home-link">← Takaisin valikkoon</a>
+        <button type="button" class="program-btn" onclick="openProgramModal()">📋 Ohjelma</button>
     </div>
 
     <div class="welcome-center">
@@ -652,6 +704,17 @@
 
     <div>
         <button type="button" class="welcome-btn" onclick="enterGame()">Siirry pelaamaan</button>
+    </div>
+</div>
+
+<!-- OHJELMANUMEROTAULU -->
+<div class="modal" id="program-modal" onclick="if(event.target === this) closeProgramModal()">
+    <div class="modal-content program-modal-content">
+        <div class="modal-header">
+            <h2 style="color:#fbbf24;">📋 Ohjelmanumerot</h2>
+            <button class="icon-btn" onclick="closeProgramModal()">✖ Sulje</button>
+        </div>
+        <div class="program-list" id="program-list"></div>
     </div>
 </div>
 
@@ -675,6 +738,7 @@
         </div>
         <div class="progress-badge" id="q-counter">Kysymys 1 / 10</div>
         <div class="header-btns">
+            <button class="program-btn" onclick="openProgramModal()">📋 Ohjelma</button>
             <button class="icon-btn" onclick="openQrModal()">📱 QR-koodi</button>
             <button class="icon-btn" onclick="fetchFromSheetUrl(true)">📥 Hae Sheetsistä</button>
             <button class="icon-btn" onclick="toggleSnow()">❄️ Hiutaleet</button>
@@ -790,6 +854,35 @@
 </div>
 
 <script>
+    // MUOKKAA OHJELMANUMEROT TÄSTÄ:
+    const PROGRAM_ITEMS = [
+        "Ohjelmanumero 1",
+        "Ohjelmanumero 2",
+        "Ohjelmanumero 3",
+        "Ohjelmanumero 4",
+        "Ohjelmanumero 5",
+        "Ohjelmanumero 6",
+        "Ohjelmanumero 7",
+        "Ohjelmanumero 8"
+    ];
+
+    function openProgramModal() {
+        const list = document.getElementById('program-list');
+        if (list) {
+            list.innerHTML = PROGRAM_ITEMS.map((item, idx) => `
+                <div class="program-item">
+                    <span class="program-num">${idx + 1}</span>
+                    <span>${item}</span>
+                </div>
+            `).join('');
+        }
+        document.getElementById('program-modal').style.display = 'flex';
+    }
+
+    function closeProgramModal() {
+        document.getElementById('program-modal').style.display = 'none';
+    }
+
     const STORAGE_Q_KEY = 'laanilaj26_timo_questions_v1';
     const STORAGE_CSV_KEY = 'laanilaj26_timo_csv_url_v1';
     const STORAGE_QR_KEY = 'laanilaj26_timo_qr_url_v1';
