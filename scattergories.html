@@ -3,31 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scattergories - Laanila Pikkujoulut 2026</title>
+    <title>Scattergories - Pikkujoulut 2026</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Impact&family=Montserrat:ital,wght@0,700;0,900;1,900&family=Mountains+of+Christmas:wght@700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,900;1,900&family=Mountains+of+Christmas:wght@700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
 
     <style>
         body {
-            background: radial-gradient(circle at center, #0f2b46 0%, #071927 60%, #020b14 100%);
+            background: radial-gradient(circle at center, #0a2f1d 0%, #051a10 60%, #020d08 100%);
             font-family: 'Roboto', sans-serif;
             color: white;
             user-select: none;
-            position: relative;
+            overflow-x: hidden;
         }
-
         .snowflake {
             position: fixed;
             top: -20px;
-            color: rgba(255, 255, 255, 0.45);
+            color: rgba(255, 255, 255, 0.3);
             font-size: 1.1em;
             pointer-events: none;
             z-index: 1;
             animation: fall linear infinite;
-            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
         }
         @keyframes fall {
             0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
@@ -37,78 +35,62 @@
             position: fixed;
             top: -50px;
             object-fit: cover;
-            opacity: 0.45;
+            opacity: 0.4;
             pointer-events: none;
             z-index: 1;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
             animation: fallItem linear infinite;
         }
         @keyframes fallItem {
-            0% { transform: translateY(-12vh) rotate(0deg); opacity: 0.5; }
+            0% { transform: translateY(-12vh) rotate(0deg); opacity: 0.45; }
             100% { transform: translateY(110vh) rotate(360deg); opacity: 0.15; }
         }
-
-        .jeopardy-font {
-            font-family: 'Impact', 'Montserrat', sans-serif;
-            letter-spacing: 1.5px;
+        .xmas-font { font-family: 'Mountains of Christmas', cursive; }
+        .title-font { font-family: 'Montserrat', sans-serif; letter-spacing: 1px; }
+        .gold-glow { text-shadow: 0 0 15px rgba(245, 158, 11, 0.7), 2px 2px 6px #000; }
+        .category-card {
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-
-        .xmas-font {
-            font-family: 'Mountains of Christmas', cursive;
+        .category-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.35);
         }
-
-        .jeopardy-gold {
-            color: #fce7f3;
-            background: linear-gradient(to bottom, #ffe89a, #f59e0b, #d97706);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.8));
+        @keyframes letterFlash {
+            0% { transform: scale(0.6) rotate(-10deg); opacity: 0; }
+            70% { transform: scale(1.15) rotate(5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
         }
-
-        .gold-glow {
-            text-shadow: 0 0 14px rgba(251, 191, 36, 0.8), 2px 2px 6px #000;
+        .letter-anim {
+            animation: letterFlash 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
-
-        #wheelCanvas {
-            transition: transform 4s cubic-bezier(0.15, 0.99, 0.15, 0.99);
-            box-shadow: 0 0 30px rgba(245, 158, 11, 0.4), 0 0 15px rgba(16, 185, 129, 0.3);
+        input::-webkit-inner-spin-button, input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
-
-        .wheel-pointer {
-            width: 0; 
-            height: 0; 
-            border-left: 15px solid transparent;
-            border-right: 15px solid transparent;
-            border-top: 30px solid #ef4444;
-            filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.8));
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #071927; }
-        ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 4px; }
+        input[type=number] { -moz-appearance: textfield; }
     </style>
 </head>
-<body class="h-screen flex flex-col justify-between overflow-hidden">
+<body class="min-h-screen flex flex-col justify-between relative">
 
     <!-- TERVETULONÄKYMÄ -->
     <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-between p-6 text-center">
         <div class="w-full flex justify-between items-center">
-            <a href="index.html" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-amber-400/60 rounded-xl font-bold text-xs text-amber-300 transition flex items-center gap-1.5">
+            <a href="index.html?from=game" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 transition flex items-center gap-1.5">
                 <i class="fa-solid fa-arrow-left"></i>
                 <span>Takaisin valikkoon</span>
             </a>
-            <button onclick="openProgramModal()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
+            <button onclick="openProgramModal()" class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
                 <i class="fa-solid fa-clipboard-list"></i>
                 <span>Ohjelma</span>
             </button>
         </div>
 
         <div class="max-w-2xl mx-auto my-auto flex flex-col items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-emerald-400/20 border-2 border-amber-400/70 flex items-center justify-center shadow-xl">
-                <i class="fa-solid fa-arrows-spin text-amber-300 text-3xl"></i>
+            <div class="w-16 h-16 rounded-2xl bg-yellow-500/20 border-2 border-yellow-400/70 flex items-center justify-center shadow-xl">
+                <i class="fa-solid fa-arrows-spin text-yellow-400 text-3xl"></i>
             </div>
-            <h2 class="text-2xl md:text-4xl jeopardy-font jeopardy-gold uppercase">
-                Tervetuloa pelaamaan Scattergoriesia!
+            <h2 class="text-2xl md:text-4xl title-font font-black text-yellow-300 uppercase gold-glow">
+                Tervetuloa pelaamaan Scattergories-peliä!
             </h2>
             <p class="text-sm md:text-base text-emerald-200/90">
                 Laanilan Lukio &bull; Pikkujoulut 2026
@@ -116,7 +98,7 @@
         </div>
 
         <div class="pb-2">
-            <button onclick="enterGame()" class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs md:text-sm rounded-xl shadow-lg transition active:scale-95">
+            <button onclick="enterGame()" class="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-xs md:text-sm rounded-xl shadow-lg transition active:scale-95">
                 Siirry pelaamaan
             </button>
         </div>
@@ -124,21 +106,21 @@
 
     <!-- OHJELMANUMEROTAULU -->
     <div id="programModal" onclick="if(event.target === this) closeProgramModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-gradient-to-b from-slate-900 via-slate-950 to-emerald-950/90 border-2 border-amber-400 rounded-2xl max-w-2xl w-full p-5 md:p-6 shadow-2xl relative flex flex-col max-h-[88vh]">
-            <div class="flex justify-between items-center border-b border-amber-400/40 pb-3 mb-4 flex-shrink-0">
+        <div class="bg-gradient-to-b from-emerald-950 via-slate-950 to-red-950/90 border-2 border-yellow-400 rounded-2xl max-w-3xl w-full p-5 shadow-2xl relative flex flex-col">
+            <div class="flex justify-between items-center border-b border-yellow-500/40 pb-3 mb-3.5">
                 <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-clipboard-list text-amber-300 text-xl"></i>
-                    <h2 class="text-lg md:text-2xl jeopardy-font jeopardy-gold uppercase">
+                    <i class="fa-solid fa-clipboard-list text-yellow-400 text-xl"></i>
+                    <h2 class="text-lg md:text-2xl title-font font-black text-yellow-300 uppercase gold-glow">
                         Ohjelmanumerot
                     </h2>
                 </div>
-                <button onclick="closeProgramModal()" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-red-900/80 border border-amber-400/50 text-amber-300 flex items-center justify-center transition" aria-label="Sulje">
+                <button onclick="closeProgramModal()" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-red-900/80 border border-yellow-500/50 text-yellow-300 flex items-center justify-center transition" aria-label="Sulje">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
             <div id="programList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-            <div class="mt-4 pt-3 border-t border-amber-400/30 flex justify-end flex-shrink-0">
-                <button onclick="closeProgramModal()" class="px-5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow transition">
+            <div class="mt-3.5 pt-3 border-t border-yellow-500/30 flex justify-end">
+                <button onclick="closeProgramModal()" class="px-5 py-2 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow transition">
                     Sulje taulu
                 </button>
             </div>
@@ -147,141 +129,135 @@
 
     <div id="snowContainer" aria-hidden="true"></div>
 
-    <!-- HEADER -->
-    <header class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 border-b-2 border-amber-400 py-1.5 px-4 shadow-2xl flex flex-wrap justify-between items-center relative z-10 flex-shrink-0">
-        <div class="flex items-center space-x-2">
-            <a href="index.html" class="px-2.5 py-1 bg-slate-800/90 hover:bg-slate-700 text-amber-300 text-xs font-bold rounded-lg shadow transition flex items-center gap-1.5 border border-amber-400/60 mr-1">
+    <!-- HEADER & TOOLBAR -->
+    <header class="bg-gradient-to-r from-emerald-950 via-green-950 to-emerald-950 border-b-2 border-yellow-500/80 py-2.5 px-6 shadow-2xl relative z-20 flex flex-wrap justify-between items-center gap-4">
+        <div class="flex items-center space-x-3">
+            <a href="index.html?from=game" class="px-3 py-1.5 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow transition flex items-center gap-1.5">
                 <i class="fa-solid fa-arrow-left"></i>
                 <span>Takaisin valikkoon</span>
             </a>
-            <i class="fa-solid fa-snowflake text-amber-300 text-xl md:text-2xl drop-shadow"></i>
-            <div class="flex flex-col">
-                <div class="flex items-baseline gap-1.5">
-                    <h1 class="text-xl md:text-2xl jeopardy-font jeopardy-gold tracking-widest uppercase inline-block leading-none">
-                        SCATTERGORIES
-                    </h1>
-                    <span class="text-[10px] font-black bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-emerald-950 px-1.5 py-0.5 rounded shadow border border-amber-100 uppercase tracking-widest italic transform -rotate-3">
-                        LAANILA
-                    </span>
+            <div class="bg-yellow-500/20 p-2 rounded-xl border border-yellow-400/50 flex items-center justify-center">
+                <i class="fa-solid fa-arrows-spin text-yellow-400 text-2xl md:text-3xl"></i>
+            </div>
+            <div>
+                <h1 class="text-xl md:text-2xl title-font font-black text-yellow-400 tracking-wider uppercase leading-none gold-glow">
+                    SCATTERGORIES
+                </h1>
+                <div class="text-xs md:text-sm text-emerald-300 font-bold xmas-font flex items-center gap-1.5 leading-tight mt-0.5">
+                    <i class="fa-solid fa-holly-berry text-red-500 text-xs"></i>
+                    <span>Laanilan Lukio &bull; Pikkujoulut 2026</span>
                 </div>
-                <span class="text-sm md:text-base text-amber-200 font-bold tracking-wider xmas-font gold-glow flex items-center gap-1 leading-tight">
-                    <i class="fa-solid fa-holly-berry text-red-500 text-[10px]"></i> Pikkujoulut 2026 <i class="fa-solid fa-holly-berry text-red-500 text-[10px]"></i>
-                </span>
             </div>
         </div>
 
-        <div class="flex items-center space-x-2">
-            <button onclick="openProgramModal()" class="px-3 py-1 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black rounded-lg shadow-md transition flex items-center space-x-1.5 border border-amber-200 active:scale-95">
+        <div class="flex flex-wrap items-center gap-3">
+            <button onclick="openProgramModal()" class="px-3.5 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 border border-yellow-200 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
                 <i class="fa-solid fa-clipboard-list"></i>
                 <span>Ohjelma</span>
             </button>
-            <button id="resetBtn" onclick="resetGame()" class="px-2.5 py-1 bg-rose-800 hover:bg-rose-700 text-white text-xs font-bold rounded-lg shadow transition flex items-center space-x-1.5 border border-rose-400 active:scale-95">
-                <i class="fa-solid fa-rotate-left"></i>
-                <span>Nollaa Peli</span>
-            </button>
-            <button id="audioBtn" onclick="toggleAudio()" class="px-3 py-1 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-xs font-black rounded-lg shadow-md transition flex items-center space-x-1.5 border border-amber-200 active:scale-95">
-                <i id="soundIcon" class="fa-solid fa-volume-high"></i>
-                <span id="soundText">Äänet Päällä</span>
+
+            <div class="flex items-center space-x-1.5 bg-slate-900/80 p-1 rounded-xl border border-yellow-500/40">
+                <span class="text-[10px] uppercase font-bold text-yellow-400/80 px-2 tracking-widest">TIIMIT:</span>
+                <button onclick="setTeamCount(3)" id="btnTeam3" class="px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">3</button>
+                <button onclick="setTeamCount(4)" id="btnTeam4" class="px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-yellow-500 border-yellow-400 text-slate-950">4</button>
+                <button onclick="setTeamCount(5)" id="btnTeam5" class="px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">5</button>
+                <button onclick="setTeamCount(6)" id="btnTeam6" class="px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">6</button>
+            </div>
+
+            <button onclick="resetAllScores()" class="px-3.5 py-1.5 bg-red-950/90 hover:bg-red-900 text-red-200 border border-red-500/50 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow transition">
+                <i class="fa-solid fa-rotate-left"></i> Nollaa Pisteet
             </button>
         </div>
     </header>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="flex-grow flex flex-col md:flex-row items-center justify-around p-2 md:p-3 relative z-10 overflow-hidden gap-3 max-w-7xl mx-auto w-full min-h-0">
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 relative z-20 flex flex-col gap-5 justify-center">
         
-        <!-- LEFT: SPINNER WHEEL & CURRENT LETTER -->
-        <div class="flex flex-col items-center justify-center bg-slate-900/80 border-2 border-amber-400/80 p-3 md:p-4 rounded-2xl shadow-2xl backdrop-blur-md w-full md:w-1/3 h-full">
-            <h2 class="text-amber-300 font-bold text-base md:text-lg uppercase tracking-wider mb-1 flex items-center gap-2 drop-shadow">
-                <i class="fa-solid fa-arrows-spin text-emerald-400"></i> Kirjainhyrrä
-            </h2>
-
-            <div class="relative flex flex-col items-center justify-center my-2">
-                <div class="wheel-pointer absolute -top-3 z-20"></div>
-                <canvas id="wheelCanvas" width="220" height="220" class="rounded-full border-4 border-amber-400"></canvas>
-            </div>
-
-            <button id="spinBtn" onclick="spinWheel()" class="mt-1 px-5 py-2 bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black text-base rounded-xl shadow-lg transform active:scale-95 transition border border-amber-200 flex items-center gap-2">
-                <i class="fa-solid fa-play"></i> PYÖRITÄ HYRRÄÄ
-            </button>
-
-            <div class="mt-2 text-center">
-                <span class="text-emerald-300/90 text-[10px] font-bold uppercase tracking-widest block">KIERROKSEN KIRJAIN:</span>
-                <span id="selectedLetter" class="text-4xl md:text-5xl font-black text-white jeopardy-font gold-glow inline-block min-h-[50px] leading-tight">
-                    ?
-                </span>
-            </div>
-        </div>
-
-        <!-- RIGHT: ROUNDS, CATEGORIES & TIMER -->
-        <div class="flex flex-col items-center justify-between bg-gradient-to-b from-slate-900/90 to-emerald-950/90 border-2 border-amber-400/80 p-3 rounded-2xl shadow-2xl backdrop-blur-md w-full md:w-2/3 h-full min-h-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             
-            <!-- KIERROSVALITSIN -->
-            <div class="w-full flex items-center justify-between bg-slate-950/70 border border-amber-400/35 rounded-xl px-2.5 py-1 mb-1.5 flex-shrink-0">
-                <div class="flex items-center gap-2">
-                    <button onclick="prevRound()" class="w-6 h-6 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-full font-black text-xs flex items-center justify-center shadow transition active:scale-95" title="Edellinen kierros">
-                        <i class="fa-solid fa-chevron-left"></i>
-                    </button>
-                    <span id="currentRoundTitle" class="text-xs md:text-sm font-black text-amber-300 jeopardy-font tracking-wider">Kierros 1 / 4</span>
-                    <button onclick="nextRound()" class="w-6 h-6 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-full font-black text-xs flex items-center justify-center shadow transition active:scale-95" title="Seuraava kierros">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                </div>
-
-                <div class="flex items-center gap-1">
-                    <button onclick="setRound(0)" id="btnRound0" class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-400 text-slate-950 transition">1</button>
-                    <button onclick="setRound(1)" id="btnRound1" class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">2</button>
-                    <button onclick="setRound(2)" id="btnRound2" class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">3</button>
-                    <button onclick="setRound(3)" id="btnRound3" class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">4</button>
-                </div>
-            </div>
-
-            <div class="w-full flex flex-wrap justify-between items-center gap-2 border-b border-amber-400/30 pb-2 flex-shrink-0">
-                <div class="flex flex-wrap items-center gap-2">
-                    <h2 class="text-amber-300 font-bold text-base md:text-lg uppercase tracking-wider flex items-center gap-1.5">
-                        <i class="fa-solid fa-list-check text-red-400"></i> Kategoriat
-                    </h2>
-                    <div class="flex items-center gap-1 bg-slate-950/70 px-1.5 py-0.5 rounded-lg border border-amber-400/30" id="categoryCountButtons">
-                        <span class="text-[9px] uppercase font-bold text-emerald-300 mr-0.5">Määrä:</span>
-                        <button onclick="setCategoryCount(3)" id="btnCat3" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">3</button>
-                        <button onclick="setCategoryCount(4)" id="btnCat4" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">4</button>
-                        <button onclick="setCategoryCount(5)" id="btnCat5" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">5</button>
-                        <button onclick="setCategoryCount(6)" id="btnCat6" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-amber-400 text-slate-950 transition">6</button>
-                        <button onclick="setCategoryCount(7)" id="btnCat7" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">7</button>
-                        <button onclick="setCategoryCount(8)" id="btnCat8" class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">8</button>
+            <div class="lg:col-span-5 bg-gradient-to-b from-slate-900/95 to-emerald-950/95 border-2 border-yellow-500/80 rounded-2xl p-6 shadow-2xl backdrop-blur-md flex flex-col justify-between items-center text-center">
+                <span class="text-xs uppercase font-bold text-yellow-400/90 tracking-widest bg-yellow-500/10 px-3 py-1 rounded-full border border-yellow-500/40">
+                    Arvottu Kirjain
+                </span>
+                
+                <div class="my-4 relative flex items-center justify-center">
+                    <div id="letterCircle" class="w-40 h-40 md:w-48 md:h-48 rounded-full bg-gradient-to-br from-emerald-800 via-emerald-950 to-slate-950 border-4 border-yellow-400 shadow-[0_0_30px_rgba(250,204,21,0.5)] flex items-center justify-center">
+                        <span id="currentLetter" class="text-7xl md:text-8xl title-font font-black text-yellow-400 gold-glow">
+                            ?
+                        </span>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2">
-                    <div class="text-right">
-                        <span id="timerText" class="text-amber-300 font-mono font-extrabold text-xl md:text-2xl drop-shadow">60 s</span>
+                <div class="w-full">
+                    <button onclick="drawLetter()" class="w-full py-3.5 bg-gradient-to-r from-yellow-500 via-yellow-400 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-slate-950 title-font font-black text-lg md:text-xl rounded-xl shadow-xl border border-yellow-200 transition active:scale-95 flex items-center justify-center gap-2 uppercase tracking-wider">
+                        <i class="fa-solid fa-dice"></i> Arvo Kirjain
+                    </button>
+                    <p class="text-[11px] text-emerald-300/70 mt-2">
+                        Kaikki kirjaimet (A–Ö) paitsi harvinaisimmat Q, W, X, Å.
+                    </p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-4 justify-between">
+                <div class="bg-gradient-to-b from-slate-900/95 to-red-950/90 border-2 border-red-500/80 rounded-2xl p-6 shadow-2xl backdrop-blur-md flex flex-col justify-between flex-grow">
+                    <div class="flex justify-between items-center border-b border-red-500/30 pb-2">
+                        <span class="text-xs uppercase font-bold text-red-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-stopwatch text-red-400"></i> Kierrosaika
+                        </span>
+                        <span id="timerStatus" class="text-xs font-bold text-emerald-300 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/30">
+                            Valmis
+                        </span>
                     </div>
-                    <button id="startTimerBtn" onclick="toggleTimer()" class="px-3 py-1 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-bold text-xs rounded-lg shadow-md border border-emerald-300 transition flex items-center gap-1 active:scale-95">
-                        <i id="timerIcon" class="fa-solid fa-stopwatch"></i> <span id="timerBtnText">Käynnistä Aika</span>
+
+                    <div class="my-4 text-center">
+                        <span id="timerDisplay" class="text-5xl md:text-7xl font-mono font-black text-white gold-glow">
+                            01:00
+                        </span>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <button onclick="startTimer(60)" class="px-3 py-2 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-lg shadow border border-emerald-400 transition">60 s</button>
+                        <button onclick="startTimer(90)" class="px-3 py-2 bg-yellow-600 hover:bg-yellow-500 text-white font-bold text-xs rounded-lg shadow border border-yellow-300 transition">90 s</button>
+                        <button onclick="startTimer(120)" class="px-3 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-lg shadow border border-amber-300 transition">2 min</button>
+                        <button onclick="stopTimer()" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs rounded-lg shadow border border-slate-400 transition">Pysäytä</button>
+                        <button onclick="resetTimer()" class="px-3 py-2 bg-red-800 hover:bg-red-700 text-white font-bold text-xs rounded-lg shadow border border-red-400 transition flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-left"></i> Nollaa
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-950/80 border border-yellow-500/50 rounded-xl p-3.5 shadow-xl backdrop-blur-md flex justify-between items-center">
+                    <button onclick="prevRound()" class="w-10 h-10 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black flex items-center justify-center shadow transition active:scale-95">
+                        <i class="fa-solid fa-chevron-left text-lg"></i>
+                    </button>
+                    <div class="text-center">
+                        <span class="text-[10px] uppercase font-bold text-yellow-400/80 tracking-widest block">KATEGORIALISTA</span>
+                        <span id="currentRoundTitle" class="text-base md:text-lg font-black text-white title-font">Kierros 1 / 4</span>
+                    </div>
+                    <button onclick="nextRound()" class="w-10 h-10 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black flex items-center justify-center shadow transition active:scale-95">
+                        <i class="fa-solid fa-chevron-right text-lg"></i>
                     </button>
                 </div>
             </div>
 
-            <div class="w-full my-1.5 flex flex-col gap-1 flex-grow justify-center min-h-0" id="categoryList"></div>
+        </div>
 
-            <div class="w-full bg-slate-950/80 border border-emerald-500/40 py-1 px-2 rounded-xl text-center text-[11px] text-emerald-100/90 shadow-inner flex-shrink-0">
-                <i class="fa-solid fa-circle-info text-amber-400 mr-1"></i> 
-                <strong>Sääntö:</strong> Pisteen saa vain sanoista, joita <u>kukaan muu tiimi ei ole kirjoittanut</u>!
+        <div class="bg-gradient-to-b from-slate-900/95 to-emerald-950/90 border-2 border-yellow-500/80 rounded-2xl p-6 shadow-2xl backdrop-blur-md">
+            <h2 class="text-center title-font font-black text-lg md:text-xl text-yellow-400 uppercase tracking-wider mb-5 gold-glow">
+                6 Kategoriaa Kierroksella:
+            </h2>
+            
+            <div id="categoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- Kategoriat generoidaan JS:llä -->
             </div>
         </div>
+
     </main>
 
-    <!-- SCOREBOARD FOOTER WITH 3-6 TEAM SELECTOR -->
-    <footer class="bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-950 border-t-2 border-amber-400 py-1.5 px-3 shadow-2xl relative z-10 flex-shrink-0">
-        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-2">
-            <div class="flex items-center gap-1 flex-shrink-0">
-                <span class="text-[10px] uppercase font-bold text-amber-300 tracking-wider mr-1">TIIMIT:</span>
-                <button onclick="setTeamCount(3)" id="btnTeam3" class="px-2 py-0.5 text-xs font-bold rounded border bg-slate-800 border-amber-400/40 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">3</button>
-                <button onclick="setTeamCount(4)" id="btnTeam4" class="px-2 py-0.5 text-xs font-bold rounded border bg-amber-400 border-amber-200 text-slate-950 transition">4</button>
-                <button onclick="setTeamCount(5)" id="btnTeam5" class="px-2 py-0.5 text-xs font-bold rounded border bg-slate-800 border-amber-400/40 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">5</button>
-                <button onclick="setTeamCount(6)" id="btnTeam6" class="px-2 py-0.5 text-xs font-bold rounded border bg-slate-800 border-amber-400/40 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition">6</button>
-            </div>
-
-            <div class="flex-grow w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2" id="scoreboardContainer"></div>
+    <!-- SCOREBOARD FOOTER -->
+    <footer class="bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-950 border-t-2 border-yellow-500/80 py-2.5 px-4 shadow-2xl relative z-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2.5" id="scoreboard">
+            <!-- Joukkuelaatikot generoidaan JS:llä -->
         </div>
     </footer>
 
@@ -302,11 +278,11 @@
             const list = document.getElementById('programList');
             if (list) {
                 list.innerHTML = PROGRAM_ITEMS.map((item, idx) => `
-                    <div class="bg-slate-900/90 border border-amber-400/35 rounded-xl px-4 py-3 flex items-center gap-3.5 shadow">
-                        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 font-black text-sm flex items-center justify-center flex-shrink-0 shadow">
+                    <div class="bg-slate-900/90 border border-yellow-500/35 rounded-xl px-3 py-2 flex items-center gap-2.5 shadow">
+                        <span class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 text-slate-950 font-black text-xs flex items-center justify-center flex-shrink-0 shadow">
                             ${idx + 1}
                         </span>
-                        <span class="text-sm md:text-base font-bold text-white">${item}</span>
+                        <span class="text-xs md:text-sm font-bold text-white leading-tight">${item}</span>
                     </div>
                 `).join('');
             }
@@ -328,40 +304,41 @@
             }
         });
 
-        const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'V', 'Y'];
+        const letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "R", "S", "T", "U", "V", "Y", "Ä", "Ö"];
+        let usedLetters = [];
 
-        const ROUNDS_DATA = [
+        const rounds = [
             [
-                "Kierros 1 - Kategoria 1",
-                "Kierros 1 - Kategoria 2",
-                "Kierros 1 - Kategoria 3",
-                "Kierros 1 - Kategoria 4",
-                "Kierros 1 - Kategoria 5",
-                "Kierros 1 - Kategoria 6"
+                "Kategoria 1",
+                "Kategoria 2",
+                "Kategoria 3",
+                "Kategoria 4",
+                "Kategoria 5",
+                "Kategoria 6"
             ],
             [
-                "Kierros 2 - Kategoria 1",
-                "Kierros 2 - Kategoria 2",
-                "Kierros 2 - Kategoria 3",
-                "Kierros 2 - Kategoria 4",
-                "Kierros 2 - Kategoria 5",
-                "Kierros 2 - Kategoria 6"
+                "Kategoria 2.1",
+                "Kategoria 2.2",
+                "Kategoria 2.3",
+                "Kategoria 2.4",
+                "Kategoria 2.5",
+                "Kategoria 2.6"
             ],
             [
-                "Kierros 3 - Kategoria 1",
-                "Kierros 3 - Kategoria 2",
-                "Kierros 3 - Kategoria 3",
-                "Kierros 3 - Kategoria 4",
-                "Kierros 3 - Kategoria 5",
-                "Kierros 3 - Kategoria 6"
+                "Kategoria 3.1",
+                "Kategoria 3.2",
+                "Kategoria 3.3",
+                "Kategoria 3.4",
+                "Kategoria 3.5",
+                "Kategoria 3.6"
             ],
             [
-                "Kierros 4 - Kategoria 1",
-                "Kierros 4 - Kategoria 2",
-                "Kierros 4 - Kategoria 3",
-                "Kierros 4 - Kategoria 4",
-                "Kierros 4 - Kategoria 5",
-                "Kierros 4 - Kategoria 6"
+                "Kategoria 4.1",
+                "Kategoria 4.2",
+                "Kategoria 4.3",
+                "Kategoria 4.4",
+                "Kategoria 4.5",
+                "Kategoria 4.6"
             ]
         ];
 
@@ -374,333 +351,109 @@
             { name: "Joukkue 4", score: 0 }
         ];
 
-        let audioEnabled = true;
-        let isSpinning = false;
-        let currentRotation = 0;
         let timerInterval = null;
-        let timerTimeLeft = 60;
-        let isTimerRunning = false;
-
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        let audioCtx = null;
+        let timeLeft = 60;
+        let initialTime = 60;
 
         function enterGame() {
             const overlay = document.getElementById('welcomeOverlay');
             if (overlay) overlay.classList.add('hidden');
         }
 
-        function initAudio() {
-            if (!audioCtx) audioCtx = new AudioContext();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-        }
-
-        function playSound(type) {
-            if (!audioEnabled) return;
-            try {
-                initAudio();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                const now = audioCtx.currentTime;
-
-                if (type === 'spinTick') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(450, now);
-                    gain.gain.setValueAtTime(0.08, now);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.03);
-                    osc.start(now);
-                    osc.stop(now + 0.03);
-                } else if (type === 'timerStart') {
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(523.25, now);
-                    osc.frequency.setValueAtTime(659.25, now + 0.1);
-                    osc.frequency.setValueAtTime(783.99, now + 0.2);
-                    gain.gain.setValueAtTime(0.25, now);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-                    osc.start(now);
-                    osc.stop(now + 0.35);
-                } else if (type === 'timerTick') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(800, now);
-                    gain.gain.setValueAtTime(0.08, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
-                    osc.start(now);
-                    osc.stop(now + 0.03);
-                } else if (type === 'timerTickUrgent') {
-                    osc.type = 'square';
-                    osc.frequency.setValueAtTime(1000, now);
-                    gain.gain.setValueAtTime(0.12, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-                    osc.start(now);
-                    osc.stop(now + 0.04);
-                } else if (type === 'win') {
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(587.33, now);
-                    osc.frequency.setValueAtTime(880, now + 0.12);
-                    gain.gain.setValueAtTime(0.25, now);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-                    osc.start(now);
-                    osc.stop(now + 0.35);
-                } else if (type === 'alarm') {
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(350, now);
-                    osc.frequency.setValueAtTime(200, now + 0.2);
-                    gain.gain.setValueAtTime(0.3, now);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
-                    osc.start(now);
-                    osc.stop(now + 0.5);
-                } else if (type === 'reset') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(400, now);
-                    osc.frequency.setValueAtTime(250, now + 0.1);
-                    gain.gain.setValueAtTime(0.2, now);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
-                    osc.start(now);
-                    osc.stop(now + 0.25);
-                }
-            } catch (e) {
-                console.error("Audio error:", e);
+        function drawLetter() {
+            const available = letters.filter(l => !usedLetters.includes(l));
+            let picked;
+            
+            if (available.length === 0) {
+                usedLetters = [];
+                picked = letters[Math.floor(Math.random() * letters.length)];
+            } else {
+                picked = available[Math.floor(Math.random() * available.length)];
+                usedLetters.push(picked);
             }
+
+            const letterEl = document.getElementById('currentLetter');
+            const circleEl = document.getElementById('letterCircle');
+            
+            letterEl.innerText = picked;
+            
+            letterEl.classList.remove('letter-anim');
+            void letterEl.offsetWidth;
+            letterEl.classList.add('letter-anim');
+
+            circleEl.classList.add('scale-105', 'border-white');
+            setTimeout(() => {
+                circleEl.classList.remove('scale-105', 'border-white');
+            }, 300);
         }
 
-        function toggleAudio() {
-            audioEnabled = !audioEnabled;
-            document.getElementById('soundIcon').className = audioEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark text-red-400";
-            document.getElementById('soundText').textContent = audioEnabled ? "Äänet Päällä" : "Äänet Pois";
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = '';
+            document.getElementById('currentRoundTitle').innerText = `Kierros ${currentRoundIndex + 1} / ${rounds.length}`;
+
+            const currentCats = rounds[currentRoundIndex];
+            currentCats.forEach((catName, idx) => {
+                const card = document.createElement('div');
+                card.className = "category-card bg-slate-900/90 border-2 border-yellow-500/40 rounded-xl p-3.5 flex items-center gap-3 shadow-lg";
+                card.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-yellow-500 text-slate-950 font-black flex items-center justify-center flex-shrink-0 shadow">
+                        ${idx + 1}
+                    </div>
+                    <span class="font-bold text-white text-sm md:text-base leading-snug">
+                        ${catName}
+                    </span>
+                `;
+                grid.appendChild(card);
+            });
         }
 
-        function getCurrentCategories() {
-            return ROUNDS_DATA[currentRoundIndex];
-        }
-
-        function updateRoundUI() {
-            document.getElementById('currentRoundTitle').innerText = `Kierros ${currentRoundIndex + 1} / ${ROUNDS_DATA.length}`;
-            for (let i = 0; i < ROUNDS_DATA.length; i++) {
-                const btn = document.getElementById(`btnRound${i}`);
-                if (!btn) continue;
-                if (i === currentRoundIndex) {
-                    btn.className = "px-2 py-0.5 text-[11px] font-bold rounded bg-amber-400 text-slate-950 transition";
-                } else {
-                    btn.className = "px-2 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition";
-                }
-            }
-            syncCategoryCountButtons();
-            renderCategories();
-        }
-
-        function setRound(roundIdx) {
-            if (roundIdx >= 0 && roundIdx < ROUNDS_DATA.length) {
-                currentRoundIndex = roundIdx;
-                updateRoundUI();
+        function nextRound() {
+            if (currentRoundIndex < rounds.length - 1) {
+                currentRoundIndex++;
+                renderCategories();
             }
         }
 
         function prevRound() {
             if (currentRoundIndex > 0) {
                 currentRoundIndex--;
-                updateRoundUI();
-            }
-        }
-
-        function nextRound() {
-            if (currentRoundIndex < ROUNDS_DATA.length - 1) {
-                currentRoundIndex++;
-                updateRoundUI();
-            }
-        }
-
-        function resetGame() {
-            stopTimer();
-            timerTimeLeft = 60;
-            isTimerRunning = false;
-            currentRoundIndex = 0;
-
-            const timerText = document.getElementById('timerText');
-            const timerBtnText = document.getElementById('timerBtnText');
-            const timerIcon = document.getElementById('timerIcon');
-            if (timerText) timerText.innerText = "60 s";
-            if (timerBtnText) timerBtnText.innerText = "Käynnistä Aika";
-            if (timerIcon) timerIcon.className = "fa-solid fa-stopwatch";
-
-            const letterEl = document.getElementById('selectedLetter');
-            if (letterEl) letterEl.innerText = "?";
-            
-            currentRotation = 0;
-            if (canvas) canvas.style.transform = `rotate(0deg)`;
-
-            teams.forEach(team => team.score = 0);
-            renderScoreboard();
-            updateRoundUI();
-
-            playSound('reset');
-        }
-
-        const canvas = document.getElementById('wheelCanvas');
-        const ctx = canvas.getContext('2d');
-        const numSlices = LETTERS.length;
-        const sliceAngleDeg = 360 / numSlices;
-        const sliceAngleRad = (2 * Math.PI) / numSlices;
-
-        function drawWheel() {
-            const radius = canvas.width / 2;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            const sliceColors = ['#065f46', '#991b1b'];
-
-            LETTERS.forEach((letter, index) => {
-                const angle = index * sliceAngleRad;
-                ctx.beginPath();
-                ctx.fillStyle = sliceColors[index % sliceColors.length];
-                ctx.moveTo(radius, radius);
-                ctx.arc(radius, radius, radius, angle, angle + sliceAngleRad);
-                ctx.lineTo(radius, radius);
-                ctx.fill();
-                ctx.strokeStyle = '#f59e0b';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-
-                ctx.save();
-                ctx.translate(radius, radius);
-                ctx.rotate(angle + sliceAngleRad / 2);
-                ctx.textAlign = "right";
-                ctx.fillStyle = "#fef08a";
-                ctx.font = "bold 13px Montserrat, sans-serif";
-                ctx.fillText(letter, radius - 10, 4);
-                ctx.restore();
-            });
-        }
-
-        function spinWheel() {
-            if (isSpinning) return;
-            
-            if (isTimerRunning) {
-                stopTimer();
-            }
-            resetTimerDisplay();
-
-            isSpinning = true;
-            document.getElementById('spinBtn').disabled = true;
-            document.getElementById('selectedLetter').innerText = "...";
-
-            const randomSliceIndex = Math.floor(Math.random() * numSlices);
-            const centerOffsetDeg = (randomSliceIndex + 0.5) * sliceAngleDeg;
-            const targetRotationDegrees = 270 - centerOffsetDeg;
-            
-            const currentMod = currentRotation % 360;
-            let neededDelta = (targetRotationDegrees - currentMod) % 360;
-            if (neededDelta < 0) neededDelta += 360;
-            
-            const extraSpins = 360 * 5;
-            const totalAdd = extraSpins + neededDelta;
-            currentRotation += totalAdd;
-
-            canvas.style.transform = `rotate(${currentRotation}deg)`;
-
-            let ticks = 0;
-            const tickInterval = setInterval(() => {
-                playSound('spinTick');
-                ticks++;
-                if (ticks > 25) clearInterval(tickInterval);
-            }, 130);
-
-            setTimeout(() => {
-                isSpinning = false;
-                document.getElementById('spinBtn').disabled = false;
-                const wonLetter = LETTERS[randomSliceIndex];
-                document.getElementById('selectedLetter').innerText = wonLetter;
-                playSound('win');
-
-                setTimeout(() => {
-                    startTimer();
-                }, 400);
-            }, 4000);
-        }
-
-        function syncCategoryCountButtons() {
-            const count = getCurrentCategories().length;
-            [3, 4, 5, 6, 7, 8].forEach((num) => {
-                const btn = document.getElementById(`btnCat${num}`);
-                if (!btn) return;
-                if (num === count) {
-                    btn.className = "px-1.5 py-0.5 text-[11px] font-bold rounded bg-amber-400 text-slate-950 transition";
-                } else {
-                    btn.className = "px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-800 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition";
-                }
-            });
-        }
-
-        function setCategoryCount(count) {
-            const currentCats = getCurrentCategories();
-            while (currentCats.length < count) {
-                currentCats.push(`Kierros ${currentRoundIndex + 1} - Kategoria ${currentCats.length + 1}`);
-            }
-            if (currentCats.length > count) {
-                ROUNDS_DATA[currentRoundIndex] = currentCats.slice(0, count);
-            }
-
-            syncCategoryCountButtons();
-            renderCategories();
-        }
-
-        function renderCategories() {
-            const container = document.getElementById('categoryList');
-            container.innerHTML = '';
-            const currentCats = getCurrentCategories();
-
-            const compactClass = currentCats.length >= 7 ? "py-1 px-2.5 text-xs md:text-sm" : "py-1.5 px-3 text-sm md:text-base";
-
-            currentCats.forEach((cat, idx) => {
-                const card = document.createElement('div');
-                card.className = `bg-slate-900/80 border border-emerald-500/40 hover:border-amber-400/60 transition rounded-lg ${compactClass} flex items-center justify-between shadow`;
-                card.innerHTML = `
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-6 h-6 bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black rounded-full flex items-center justify-center text-xs shadow flex-shrink-0">
-                            ${idx + 1}
-                        </span>
-                        <span class="text-white font-bold truncate">${cat}</span>
-                    </div>
-                    <i class="fa-solid fa-pen text-amber-400/50 hover:text-amber-300 cursor-pointer text-xs transition flex-shrink-0 ml-2" title="Muokkaa kategoriaa" onclick="editCategory(${idx})"></i>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function editCategory(index) {
-            const currentCats = getCurrentCategories();
-            const newName = prompt("Syötä uusi nimi kategorialle:", currentCats[index]);
-            if (newName && newName.trim() !== "") {
-                currentCats[index] = newName.trim();
                 renderCategories();
             }
         }
 
-        function startTimer() {
-            stopTimer();
-            timerTimeLeft = 60;
-            isTimerRunning = true;
-            document.getElementById('timerText').innerText = `${timerTimeLeft} s`;
-            document.getElementById('timerBtnText').innerText = "Pysäytä Aika";
-            document.getElementById('timerIcon').className = "fa-solid fa-pause";
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const secs = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
+            
+            const display = document.getElementById('timerDisplay');
+            if (timeLeft <= 10 && timeLeft > 0) {
+                display.classList.remove('text-white');
+                display.classList.add('text-red-500', 'animate-pulse');
+            } else {
+                display.classList.remove('text-red-500', 'animate-pulse');
+                display.classList.add('text-white');
+            }
+        }
 
-            playSound('timerStart');
+        function startTimer(seconds) {
+            stopTimer();
+            initialTime = seconds;
+            timeLeft = seconds;
+            updateTimerDisplay();
+            document.getElementById('timerStatus').innerText = "Käynnissä...";
+            document.getElementById('timerStatus').className = "text-xs font-bold text-yellow-300 px-2 py-0.5 rounded bg-yellow-950/80 border border-yellow-500/40 animate-pulse";
 
             timerInterval = setInterval(() => {
-                timerTimeLeft--;
-                document.getElementById('timerText').innerText = `${timerTimeLeft} s`;
-
-                if (timerTimeLeft > 5 && timerTimeLeft >= 0) {
-                    playSound('timerTick');
-                } else if (timerTimeLeft <= 5 && timerTimeLeft > 0) {
-                    playSound('timerTickUrgent');
-                }
-
-                if (timerTimeLeft <= 0) {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
                     stopTimer();
-                    playSound('alarm');
-                    document.getElementById('timerText').innerText = "AIKA LOPPUI!";
-                    document.getElementById('timerBtnText').innerText = "Käynnistä Uudelleen";
-                    document.getElementById('timerIcon').className = "fa-solid fa-rotate-right";
+                    document.getElementById('timerDisplay').innerText = "AIKA LOPPUI!";
+                    document.getElementById('timerDisplay').classList.add('text-red-500');
+                    document.getElementById('timerStatus').innerText = "Päättynyt";
+                    document.getElementById('timerStatus').className = "text-xs font-bold text-red-300 px-2 py-0.5 rounded bg-red-950/80 border border-red-500/40";
                 }
             }, 1000);
         }
@@ -708,50 +461,18 @@
         function stopTimer() {
             if (timerInterval) clearInterval(timerInterval);
             timerInterval = null;
-            isTimerRunning = false;
-        }
-
-        function resetTimerDisplay() {
-            timerTimeLeft = 60;
-            document.getElementById('timerText').innerText = `60 s`;
-            document.getElementById('timerBtnText').innerText = "Käynnistä Aika";
-            document.getElementById('timerIcon').className = "fa-solid fa-play";
-        }
-
-        function toggleTimer() {
-            if (isTimerRunning) {
-                stopTimer();
-                document.getElementById('timerBtnText').innerText = "Jatka Aikaa";
-                document.getElementById('timerIcon').className = "fa-solid fa-play";
-            } else {
-                if (timerTimeLeft <= 0) {
-                    startTimer();
-                } else {
-                    isTimerRunning = true;
-                    document.getElementById('timerBtnText').innerText = "Pysäytä Aika";
-                    document.getElementById('timerIcon').className = "fa-solid fa-pause";
-                    playSound('timerStart');
-                    
-                    timerInterval = setInterval(() => {
-                        timerTimeLeft--;
-                        document.getElementById('timerText').innerText = `${timerTimeLeft} s`;
-
-                        if (timerTimeLeft > 5 && timerTimeLeft >= 0) {
-                            playSound('timerTick');
-                        } else if (timerTimeLeft <= 5 && timerTimeLeft > 0) {
-                            playSound('timerTickUrgent');
-                        }
-
-                        if (timerTimeLeft <= 0) {
-                            stopTimer();
-                            playSound('alarm');
-                            document.getElementById('timerText').innerText = "AIKA LOPPUI!";
-                            document.getElementById('timerBtnText').innerText = "Käynnistä Uudelleen";
-                            document.getElementById('timerIcon').className = "fa-solid fa-rotate-right";
-                        }
-                    }, 1000);
-                }
+            if (timeLeft > 0) {
+                document.getElementById('timerStatus').innerText = "Pysäytetty";
+                document.getElementById('timerStatus').className = "text-xs font-bold text-slate-300 px-2 py-0.5 rounded bg-slate-800 border border-slate-500/40";
             }
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timeLeft = initialTime;
+            updateTimerDisplay();
+            document.getElementById('timerStatus').innerText = "Valmis";
+            document.getElementById('timerStatus').className = "text-xs font-bold text-emerald-300 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/30";
         }
 
         function setTeamCount(count) {
@@ -762,13 +483,12 @@
                 teams = teams.slice(0, count);
             }
 
-            [3, 4, 5, 6].forEach((num) => {
+            [3, 4, 5, 6].forEach(num => {
                 const btn = document.getElementById(`btnTeam${num}`);
-                if (!btn) return;
                 if (num === count) {
-                    btn.className = "px-2 py-0.5 text-xs font-bold rounded border bg-amber-400 border-amber-200 text-slate-950 transition";
+                    btn.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-yellow-500 border-yellow-400 text-slate-950";
                 } else {
-                    btn.className = "px-2 py-0.5 text-xs font-bold rounded border bg-slate-800 border-amber-400/40 text-amber-200 hover:bg-amber-400 hover:text-slate-950 transition";
+                    btn.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950";
                 }
             });
 
@@ -776,36 +496,29 @@
         }
 
         function renderScoreboard() {
-            const container = document.getElementById('scoreboardContainer');
+            const container = document.getElementById('scoreboard');
             container.innerHTML = '';
 
-            const gridColsClass =
-                teams.length === 3 ? "grid-cols-3" :
-                teams.length === 4 ? "grid-cols-2 sm:grid-cols-4" :
-                teams.length === 5 ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-5" :
-                "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
-
-            container.className = `flex-grow w-full grid ${gridColsClass} gap-1.5 md:gap-2`;
-
             teams.forEach((team, idx) => {
-                const card = document.createElement('div');
-                card.className = "bg-gradient-to-b from-slate-900 to-emerald-950 border border-amber-400/70 rounded-lg p-1 flex flex-col items-center justify-between shadow-md min-w-0";
-                card.innerHTML = `
-                    <input type="text" value="${team.name}" onchange="updateTeamName(${idx}, this.value)" 
-                        class="bg-transparent text-center font-bold text-amber-300 text-xs w-full focus:outline-none focus:bg-slate-800 rounded truncate" />
-                    <div class="text-sm font-black text-white jeopardy-font gold-glow my-0.5">${team.score} p</div>
-                    <div class="flex items-center gap-1">
-                        <button onclick="changeScore(${idx}, -1)" class="w-5 h-4 bg-rose-900 text-amber-200 hover:bg-rose-800 font-bold text-[10px] rounded shadow border border-rose-700 transition active:scale-95">-1</button>
-                        <button onclick="changeScore(${idx}, 1)" class="w-5 h-4 bg-emerald-700 text-white hover:bg-emerald-600 font-bold text-[10px] rounded shadow border border-emerald-500 transition active:scale-95">+1</button>
+                const box = document.createElement('div');
+                box.className = "bg-slate-900/90 border border-yellow-500/60 rounded-xl p-2 flex items-center justify-between shadow";
+                box.innerHTML = `
+                    <div class="min-w-0 flex-1 mr-1">
+                        <input type="text" value="${team.name}" onchange="updateTeamName(${idx}, this.value)" 
+                            class="bg-transparent font-bold text-yellow-300 text-xs w-full focus:outline-none focus:bg-slate-800 rounded truncate" />
+                        <div class="text-sm md:text-base font-black text-white title-font leading-none mt-1">${team.score} p</div>
+                    </div>
+                    <div class="flex flex-col gap-0.5 flex-shrink-0">
+                        <button onclick="modifyScore(${idx}, 1)" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px] px-2 py-0.5 rounded shadow font-mono">+1</button>
+                        <button onclick="modifyScore(${idx}, -1)" class="bg-red-800 hover:bg-red-700 text-yellow-300 font-bold text-[10px] px-2 py-0.5 rounded shadow font-mono">-1</button>
                     </div>
                 `;
-                container.appendChild(card);
+                container.appendChild(box);
             });
         }
 
-        function changeScore(idx, delta) {
+        function modifyScore(idx, delta) {
             teams[idx].score += delta;
-            playSound(delta > 0 ? 'win' : 'spinTick');
             renderScoreboard();
         }
 
@@ -814,9 +527,14 @@
             renderScoreboard();
         }
 
+        function resetAllScores() {
+            teams.forEach(t => t.score = 0);
+            renderScoreboard();
+        }
+
         function createMixedDecorations() {
             const container = document.getElementById('snowContainer');
-            const totalItems = 21;
+            const totalItems = 24;
 
             for (let i = 0; i < totalItems; i++) {
                 const mode = i % 3;
@@ -831,14 +549,14 @@
                     flake.style.left = leftPos;
                     flake.style.animationDuration = duration;
                     flake.style.animationDelay = delay;
-                    flake.style.fontSize = (Math.random() * 10 + 11) + 'px';
+                    flake.style.fontSize = (Math.random() * 10 + 12) + 'px';
                     container.appendChild(flake);
                 } else if (mode === 1) {
                     const badge = document.createElement('img');
                     badge.src = 'merkki.png';
                     badge.alt = '';
                     badge.className = 'floating-item rounded-full';
-                    const size = Math.random() * 12 + 26;
+                    const size = Math.random() * 12 + 28;
                     badge.style.width = size + 'px';
                     badge.style.height = size + 'px';
                     badge.style.left = leftPos;
@@ -851,7 +569,7 @@
                     cardImg.src = 'kortti.png';
                     cardImg.alt = '';
                     cardImg.className = 'floating-item rounded-lg';
-                    const height = Math.random() * 14 + 32;
+                    const height = Math.random() * 14 + 34;
                     const width = Math.round(height * 0.75);
                     cardImg.style.width = width + 'px';
                     cardImg.style.height = height + 'px';
@@ -865,9 +583,9 @@
         }
 
         window.onload = function() {
-            drawWheel();
-            updateRoundUI();
-            setTeamCount(4);
+            renderCategories();
+            renderScoreboard();
+            updateTimerDisplay();
             createMixedDecorations();
         };
     </script>
