@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaikki vastaan Timo</title>
+    <title>Kaikki vastaan Timo - Pikkujoulut 2026</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,900;1,900&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
@@ -15,8 +15,8 @@
             user-select: none;
         }
         body {
-            background: radial-gradient(circle at top, #0f1c2e 0%, #050811 100%);
-            color: #ffffff;
+            background: radial-gradient(circle at top, #2a090d 0%, #0b2419 52%, #05110b 100%);
+            color: #fffbeb;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             height: 100vh;
             overflow: hidden;
@@ -30,7 +30,7 @@
             position: fixed;
             inset: 0;
             z-index: 50;
-            background: rgba(2, 6, 23, 0.96);
+            background: radial-gradient(circle at top, rgba(127, 29, 29, 0.96) 0%, rgba(6, 46, 30, 0.97) 58%, rgba(4, 15, 10, 0.98) 100%);
             backdrop-filter: blur(8px);
             display: flex;
             flex-direction: column;
@@ -47,7 +47,7 @@
             align-items: center;
         }
         .welcome-center {
-            max-width: 720px;
+            max-width: 740px;
             margin: auto;
             display: flex;
             flex-direction: column;
@@ -55,16 +55,16 @@
             gap: 14px;
         }
         .welcome-badge {
-            width: 64px;
-            height: 64px;
-            border-radius: 18px;
-            background: rgba(244, 63, 94, 0.16);
-            border: 2px solid rgba(251, 191, 36, 0.75);
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(185, 28, 28, 0.55), rgba(20, 83, 45, 0.55));
+            border: 2px solid #fbbf24;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            font-size: 32px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(251, 191, 36, 0.35);
         }
         .welcome-title {
             font-family: 'Montserrat', sans-serif;
@@ -73,25 +73,26 @@
             text-transform: uppercase;
             letter-spacing: 1.5px;
             color: #fde047;
-            text-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+            text-shadow: 0 0 18px rgba(250, 204, 21, 0.5), 2px 2px 6px rgba(0, 0, 0, 0.85);
         }
         .welcome-sub {
             font-family: 'Mountains of Christmas', cursive;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 700;
-            color: #38bdf8;
+            color: #86efac;
             letter-spacing: 1px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
         }
         .welcome-btn {
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-            color: #090d16;
-            border: 1px solid #fef08a;
-            padding: 10px 22px;
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            color: #2b0902;
+            border: 1px solid #fef9c3;
+            padding: 11px 24px;
             border-radius: 12px;
             font-size: 14px;
             font-weight: 900;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.45);
             transition: transform 0.15s ease, filter 0.15s ease;
         }
         .welcome-btn:hover {
@@ -125,15 +126,18 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid rgba(56, 189, 248, 0.3);
-            padding-bottom: 10px;
+            background: linear-gradient(90deg, rgba(69, 10, 10, 0.85), rgba(6, 78, 59, 0.85), rgba(69, 10, 10, 0.85));
+            border: 1.5px solid rgba(251, 191, 36, 0.65);
+            border-radius: 16px;
+            padding: 10px 18px;
             gap: 12px;
             flex-wrap: wrap;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
         .title-group {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
         }
         .brand-lockup {
@@ -148,16 +152,17 @@
         }
         .brand-top h1 {
             font-family: 'Montserrat', sans-serif;
-            font-size: 26px;
+            font-size: 25px;
             font-weight: 900;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            background: linear-gradient(90deg, #38bdf8, #f43f5e);
+            background: linear-gradient(90deg, #fde047, #fca5a5, #86efac);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
         }
         .laanila-badge {
-            background: #f59e0b;
+            background: linear-gradient(135deg, #fbbf24, #d97706);
             color: #2b0902;
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
@@ -166,7 +171,7 @@
             letter-spacing: 2px;
             padding: 4px 12px;
             border-radius: 6px;
-            border: 1.5px solid #fde047;
+            border: 1.5px solid #fef08a;
             transform: rotate(-3deg);
             box-shadow: 0 3px 10px rgba(245, 158, 11, 0.45);
             text-transform: uppercase;
@@ -174,18 +179,18 @@
         }
         .brand-sub {
             font-family: 'Mountains of Christmas', cursive;
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 700;
-            color: #facc15;
+            color: #fde047;
             letter-spacing: 1px;
             margin-top: 2px;
             display: flex;
             align-items: center;
             gap: 6px;
-            text-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
         }
         .holly-dot {
-            color: #f43f5e;
+            color: #fb7185;
             font-size: 13px;
         }
         .home-link {
@@ -193,27 +198,28 @@
             align-items: center;
             gap: 6px;
             text-decoration: none;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid #38bdf8;
-            color: #38bdf8;
+            background: rgba(20, 83, 45, 0.75);
+            border: 1px solid #fbbf24;
+            color: #fde047;
             padding: 8px 14px;
             border-radius: 8px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             transition: 0.2s;
         }
         .home-link:hover {
-            background: rgba(56, 189, 248, 0.28);
+            background: rgba(22, 101, 52, 0.95);
             color: #ffffff;
         }
         .progress-badge {
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid #38bdf8;
-            color: #38bdf8;
+            background: rgba(127, 29, 29, 0.75);
+            border: 1.5px solid #fbbf24;
+            color: #fde047;
             padding: 6px 16px;
             border-radius: 20px;
-            font-weight: bold;
-            font-size: 18px;
+            font-weight: 800;
+            font-size: 17px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.35);
         }
         .header-btns {
             display: flex;
@@ -221,29 +227,32 @@
             flex-wrap: wrap;
         }
         .icon-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #fff;
-            padding: 8px 14px;
+            background: rgba(20, 40, 29, 0.82);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fef3c7;
+            padding: 8px 13px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13px;
+            font-weight: 700;
             transition: 0.2s;
         }
         .icon-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(153, 27, 27, 0.75);
+            border-color: #fde047;
+            color: #ffffff;
         }
         .program-btn {
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-            border: 1px solid #fef08a;
-            color: #090d16;
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            border: 1px solid #fef9c3;
+            color: #2b0902;
             padding: 8px 14px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 14px;
-            font-weight: 800;
+            font-size: 13px;
+            font-weight: 900;
             transition: 0.2s;
+            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
         }
         .program-btn:hover {
             filter: brightness(1.06);
@@ -257,7 +266,7 @@
             margin: 6px 0;
         }
         .team-box {
-            background: rgba(15, 23, 42, 0.85);
+            background: linear-gradient(145deg, rgba(10, 42, 27, 0.9), rgba(20, 12, 16, 0.9));
             border-radius: 16px;
             padding: 12px 25px;
             display: flex;
@@ -265,38 +274,43 @@
             align-items: center;
             border: 2px solid transparent;
             transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
         }
         .team-crowd {
-            border-color: #38bdf8;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+            border-color: #4ade80;
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.18);
         }
         .team-timo {
-            border-color: #f43f5e;
-            box-shadow: 0 0 20px rgba(244, 63, 94, 0.15);
+            border-color: #fb7185;
+            box-shadow: 0 0 20px rgba(251, 113, 133, 0.18);
         }
         .team-name {
-            font-size: 25px;
+            font-size: 24px;
             font-weight: 800;
             letter-spacing: 1px;
         }
-        .team-crowd .team-name { color: #38bdf8; }
-        .team-timo .team-name { color: #f43f5e; }
+        .team-crowd .team-name { color: #86efac; }
+        .team-timo .team-name { color: #fda4af; }
         .team-score {
             font-size: 42px;
             font-weight: 900;
+            color: #fde047;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
         }
         .vs-badge {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 900;
-            color: #94a3b8;
-            background: rgba(255, 255, 255, 0.08);
-            padding: 10px 15px;
+            color: #fde047;
+            background: linear-gradient(135deg, #991b1b, #14532d);
+            border: 2px solid #fbbf24;
+            padding: 10px 14px;
             border-radius: 50%;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
         }
 
         .question-card {
-            background: rgba(15, 23, 42, 0.9);
-            border: 2px solid rgba(255, 255, 255, 0.15);
+            background: linear-gradient(180deg, rgba(13, 46, 30, 0.92) 0%, rgba(36, 10, 14, 0.94) 100%);
+            border: 2px solid rgba(251, 191, 36, 0.7);
             border-radius: 20px;
             padding: 18px 35px 22px;
             text-align: center;
@@ -305,7 +319,7 @@
             flex-direction: column;
             justify-content: space-between;
             margin: 6px 0;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(251, 191, 36, 0.08);
         }
 
         .timer-bar {
@@ -319,34 +333,34 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: rgba(2, 6, 23, 0.85);
+            background: rgba(20, 8, 10, 0.9);
             border: 2px solid #fbbf24;
             border-radius: 999px;
             padding: 6px 20px;
-            box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
             transition: all 0.25s ease;
         }
         .timer-display {
             font-family: 'Montserrat', sans-serif;
             font-size: 28px;
             font-weight: 900;
-            color: #fbbf24;
+            color: #fde047;
             letter-spacing: 1px;
             min-width: 92px;
             text-align: center;
         }
         .timer-pill.timer-warning {
-            border-color: #f43f5e;
-            box-shadow: 0 0 24px rgba(244, 63, 94, 0.55);
+            border-color: #f87171;
+            box-shadow: 0 0 24px rgba(248, 113, 113, 0.6);
             animation: pulseWarn 0.7s infinite alternate;
         }
         .timer-pill.timer-warning .timer-display {
-            color: #f43f5e;
+            color: #fca5a5;
         }
         .timer-pill.timer-done {
-            border-color: #f43f5e;
-            background: rgba(244, 63, 94, 0.22);
-            box-shadow: 0 0 26px rgba(244, 63, 94, 0.65);
+            border-color: #ef4444;
+            background: rgba(153, 27, 27, 0.85);
+            box-shadow: 0 0 26px rgba(239, 68, 68, 0.65);
         }
         .timer-pill.timer-done .timer-display {
             color: #ffffff;
@@ -356,9 +370,9 @@
             to { transform: scale(1.05); }
         }
         .timer-btn {
-            background: rgba(251, 191, 36, 0.16);
+            background: rgba(251, 191, 36, 0.18);
             border: 1px solid #fbbf24;
-            color: #fbbf24;
+            color: #fde047;
             padding: 6px 14px;
             border-radius: 999px;
             font-size: 14px;
@@ -367,16 +381,16 @@
             transition: 0.2s;
         }
         .timer-btn:hover {
-            background: rgba(251, 191, 36, 0.3);
+            background: rgba(251, 191, 36, 0.34);
             color: #ffffff;
         }
         .timer-btn-reset {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #cbd5e1;
+            background: rgba(20, 83, 45, 0.45);
+            border: 1px solid rgba(134, 239, 172, 0.45);
+            color: #dcfce7;
         }
         .timer-btn-reset:hover {
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(22, 101, 52, 0.75);
             color: #ffffff;
         }
 
@@ -384,7 +398,8 @@
             font-size: 32px;
             font-weight: 700;
             line-height: 1.28;
-            color: #f8fafc;
+            color: #fffbeb;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
         }
 
         .answers-grid {
@@ -394,10 +409,10 @@
             margin-top: 10px;
         }
         .ans-box {
-            background: rgba(30, 41, 59, 0.7);
+            background: rgba(12, 34, 24, 0.82);
             border-radius: 16px;
             padding: 16px;
-            border: 2px solid rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(251, 191, 36, 0.28);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -406,27 +421,29 @@
             transition: all 0.3s ease;
         }
         .ans-label {
-            font-size: 16px;
+            font-size: 15px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: #94a3b8;
+            color: #fde68a;
             margin-bottom: 8px;
             font-weight: 700;
         }
         .ans-value {
             font-size: 46px;
             font-weight: 900;
+            color: #fffbeb;
         }
         .ans-diff {
             font-size: 15px;
             margin-top: 5px;
             font-weight: 600;
+            color: #d1fae5;
         }
 
         .timo-input {
-            background: rgba(15, 23, 42, 0.95);
-            border: 2px solid #f43f5e;
-            color: #fff;
+            background: rgba(34, 10, 14, 0.95);
+            border: 2px solid #fb7185;
+            color: #fffbeb;
             font-size: 38px;
             font-weight: 900;
             text-align: center;
@@ -442,31 +459,32 @@
             margin: 0;
         }
         .timo-input:focus {
-            box-shadow: 0 0 15px rgba(244, 63, 94, 0.6);
+            border-color: #fde047;
+            box-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
         }
 
         .hidden-val {
-            color: #475569;
+            color: rgba(253, 230, 138, 0.35);
             letter-spacing: 4px;
         }
         .winner-glow-crowd {
-            border-color: #38bdf8 !important;
-            background: rgba(56, 189, 248, 0.2) !important;
+            border-color: #4ade80 !important;
+            background: rgba(21, 128, 61, 0.32) !important;
             transform: scale(1.04);
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+            box-shadow: 0 0 25px rgba(74, 222, 128, 0.4);
         }
         .winner-glow-timo {
-            border-color: #f43f5e !important;
-            background: rgba(244, 63, 94, 0.2) !important;
+            border-color: #fb7185 !important;
+            background: rgba(190, 18, 60, 0.32) !important;
             transform: scale(1.04);
-            box-shadow: 0 0 25px rgba(244, 63, 94, 0.4);
+            box-shadow: 0 0 25px rgba(251, 113, 133, 0.4);
         }
         .correct-box {
-            border-color: #10b981;
-            background: rgba(16, 185, 129, 0.15);
+            border-color: #fbbf24;
+            background: rgba(146, 64, 14, 0.32);
         }
         .correct-box .ans-value {
-            color: #10b981;
+            color: #fde047;
         }
 
         .controls {
@@ -476,34 +494,36 @@
             padding-top: 8px;
         }
         .btn-main {
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
-            color: #fff;
-            border: none;
+            background: linear-gradient(135deg, #15803d, #22c55e);
+            color: #ffffff;
+            border: 1px solid #bbf7d0;
             padding: 13px 30px;
             font-size: 19px;
             font-weight: 800;
             border-radius: 12px;
             cursor: pointer;
             letter-spacing: 1px;
-            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+            box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
             transition: 0.2s;
         }
         .btn-main:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.55);
         }
         .btn-reveal {
-            background: linear-gradient(135deg, #e11d48, #f43f5e);
-            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.4);
+            background: linear-gradient(135deg, #b91c1c, #e11d48);
+            border: 1px solid #fecdd3;
+            box-shadow: 0 4px 16px rgba(225, 29, 72, 0.4);
         }
         .btn-reveal:hover {
-            box-shadow: 0 6px 20px rgba(244, 63, 94, 0.6);
+            box-shadow: 0 6px 22px rgba(225, 29, 72, 0.6);
         }
         .status-banner {
             font-size: 21px;
             font-weight: 800;
-            color: #fbbf24;
+            color: #fde047;
             text-align: center;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
         }
 
         .modal {
@@ -513,15 +533,15 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(2, 6, 23, 0.92);
+            background: rgba(5, 17, 11, 0.92);
             z-index: 60;
             justify-content: center;
             align-items: center;
             padding: 20px;
         }
         .modal-content {
-            background: #0f172a;
-            border: 2px solid #38bdf8;
+            background: linear-gradient(180deg, #0d2e1e 0%, #260b10 100%);
+            border: 2px solid #fbbf24;
             border-radius: 16px;
             width: 100%;
             max-width: 950px;
@@ -529,10 +549,11 @@
             display: flex;
             flex-direction: column;
             padding: 25px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
         }
         .program-modal-content {
             max-width: 660px;
-            border-color: #fbbf24;
+            border-color: #fde047;
         }
         .program-list {
             display: flex;
@@ -545,20 +566,20 @@
             display: flex;
             align-items: center;
             gap: 14px;
-            background: rgba(30, 41, 59, 0.75);
-            border: 1px solid rgba(251, 191, 36, 0.35);
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(251, 191, 36, 0.4);
             border-radius: 12px;
             padding: 12px 16px;
             font-size: 16px;
             font-weight: 700;
-            color: #f8fafc;
+            color: #fffbeb;
         }
         .program-num {
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-            color: #090d16;
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            color: #2b0902;
             font-weight: 900;
             font-size: 14px;
             display: inline-flex;
@@ -579,9 +600,9 @@
         }
         .qr-input-row input {
             flex: 1;
-            background: #1e293b;
-            border: 1px solid #38bdf8;
-            color: #fff;
+            background: rgba(12, 34, 24, 0.95);
+            border: 1px solid #fbbf24;
+            color: #fffbeb;
             padding: 10px 12px;
             border-radius: 8px;
             font-size: 14px;
@@ -591,6 +612,7 @@
             background: #ffffff;
             padding: 16px;
             border-radius: 14px;
+            border: 3px solid #fbbf24;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
             display: inline-flex;
             justify-content: center;
@@ -604,7 +626,7 @@
         .qr-link-preview {
             margin-top: 12px;
             font-size: 12px;
-            color: #94a3b8;
+            color: #fde68a;
             word-break: break-all;
             user-select: text;
             max-width: 100%;
@@ -615,8 +637,11 @@
             align-items: center;
             width: 100%;
             margin-bottom: 15px;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.35);
             padding-bottom: 10px;
+        }
+        .modal-header h2 {
+            color: #fde047;
         }
         .modal-body {
             overflow-y: auto;
@@ -627,7 +652,8 @@
             display: flex;
             gap: 10px;
             margin-bottom: 14px;
-            background: rgba(30, 41, 59, 0.8);
+            background: rgba(12, 34, 24, 0.85);
+            border: 1px solid rgba(251, 191, 36, 0.3);
             padding: 12px;
             border-radius: 10px;
             align-items: center;
@@ -636,9 +662,9 @@
         .csv-box input[type="text"] {
             flex: 1;
             min-width: 220px;
-            background: #0f172a;
-            border: 1px solid #38bdf8;
-            color: #fff;
+            background: rgba(20, 8, 10, 0.9);
+            border: 1px solid #fbbf24;
+            color: #fffbeb;
             padding: 8px 10px;
             border-radius: 6px;
             font-size: 13px;
@@ -646,9 +672,9 @@
         }
         .csv-box input[type="number"] {
             width: 75px;
-            background: #0f172a;
+            background: rgba(20, 8, 10, 0.9);
             border: 1px solid #fbbf24;
-            color: #fff;
+            color: #fde047;
             padding: 8px 10px;
             border-radius: 6px;
             font-size: 13px;
@@ -661,14 +687,15 @@
             gap: 10px;
             align-items: center;
             margin-bottom: 10px;
-            background: rgba(30, 41, 59, 0.6);
+            background: rgba(12, 34, 24, 0.75);
+            border: 1px solid rgba(251, 191, 36, 0.2);
             padding: 8px 12px;
             border-radius: 8px;
         }
         .q-edit-row input {
-            background: #1e293b;
-            border: 1px solid #475569;
-            color: #fff;
+            background: rgba(20, 8, 10, 0.9);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fffbeb;
             padding: 8px;
             border-radius: 6px;
             font-size: 14px;
@@ -680,7 +707,7 @@
             grid-template-columns: 35px 1fr 130px 130px;
             gap: 10px;
             font-size: 13px;
-            color: #94a3b8;
+            color: #fde68a;
             font-weight: bold;
             margin-bottom: 8px;
             padding: 0 12px;
@@ -697,7 +724,7 @@
     </div>
 
     <div class="welcome-center">
-        <div class="welcome-badge">🎯</div>
+        <div class="welcome-badge">🎄</div>
         <h2 class="welcome-title">Tervetuloa pelaamaan Kaikki vastaan Timo -peliä!</h2>
         <p class="welcome-sub">Laanilan Lukio &bull; Pikkujoulut 2026</p>
     </div>
@@ -711,7 +738,7 @@
 <div class="modal" id="program-modal" onclick="if(event.target === this) closeProgramModal()">
     <div class="modal-content program-modal-content">
         <div class="modal-header">
-            <h2 style="color:#fbbf24;">📋 Ohjelmanumerot</h2>
+            <h2 style="color:#fde047;">📋 Ohjelmanumerot</h2>
             <button class="icon-btn" onclick="closeProgramModal()">✖ Sulje</button>
         </div>
         <div class="program-list" id="program-list"></div>
@@ -723,7 +750,7 @@
 <div class="container">
     <header>
         <div class="title-group">
-            <a href="./index.html" class="home-link" title="Palaa päävalikkoon">🏠 Päävalikko</a>
+            <a href="./index.html" class="home-link" title="Palaa päävalikkoon">🎄 Päävalikko</a>
             <div class="brand-lockup">
                 <div class="brand-top">
                     <h1>❄️ Kaikki vastaan Timo</h1>
@@ -806,7 +833,7 @@
             <h2>Kyselyn QR-koodi</h2>
             <button class="icon-btn" onclick="closeQrModal()">✖ Sulje</button>
         </div>
-        <p style="color:#94a3b8; font-size:14px;">
+        <p style="color:#d1fae5; font-size:14px;">
             Liitä tähän Google Forms -kyselyyn vievä linkki, niin koodi luo siitä QR-koodin yleisölle skannattavaksi.
         </p>
         <div class="qr-input-row">
@@ -828,14 +855,14 @@
         </div>
 
         <div class="csv-box">
-            <label for="csv-url-input" style="font-size:13px; font-weight:bold; color:#38bdf8;">Google Sheets CSV-osoite:</label>
+            <label for="csv-url-input" style="font-size:13px; font-weight:bold; color:#fde047;">Google Sheets CSV-osoite:</label>
             <input type="text" id="csv-url-input" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv">
             <button class="icon-btn" onclick="importCsvFromModal()">📥 Tuo kaikki tiedot nyt</button>
             <label for="timer-seconds-input" style="font-size:13px; font-weight:bold; color:#fbbf24; margin-left:6px;">⏱️ Aika (s):</label>
             <input type="number" id="timer-seconds-input" min="5" max="300" value="20">
         </div>
 
-        <p style="color: #94a3b8; font-size: 13px; margin-bottom: 10px;">
+        <p style="color: #d1fae5; font-size: 13px; margin-bottom: 10px;">
             CSV-haussa peli lukee automaattisesti yleisön keskiarvot sekä kysymystekstit ja oikeat vastaukset, jos ne löytyvät taulukosta. Voit aina myös muokata tai täydentää niitä käsin alla.
         </p>
 
@@ -991,7 +1018,7 @@
                     stopTimer();
                     if (!revealed) {
                         statusBannerEl.textContent = "⏰ AIKA LOPPUI! Syötä Timon vastaus!";
-                        statusBannerEl.style.color = "#f43f5e";
+                        statusBannerEl.style.color = "#fda4af";
                     }
                 }
             }
@@ -1146,12 +1173,12 @@
             renderQuestion();
             if (showFeedback) {
                 statusBannerEl.textContent = `✅ Päivitetty tiedot Sheetsistä (${synced} kysymystä)!`;
-                statusBannerEl.style.color = "#10b981";
+                statusBannerEl.style.color = "#86efac";
             }
         } catch (err) {
             if (showFeedback) {
                 statusBannerEl.textContent = "⚠️ CSV-haku epäonnistui. Tarkista julkaisuasetus tai syötä tiedot käsin.";
-                statusBannerEl.style.color = "#f43f5e";
+                statusBannerEl.style.color = "#fda4af";
             }
         }
     }
@@ -1497,7 +1524,7 @@
         const cellSize = Math.floor(canvas.width / totalCells);
         const offset = Math.floor((canvas.width - cellSize * totalCells) / 2);
 
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#14261c';
         for (let r = 0; r < matrix.length; r++) {
             for (let c = 0; c < matrix.length; c++) {
                 if (matrix[r][c]) {
@@ -1555,7 +1582,7 @@
         cardCorrect.classList.remove('correct-box');
 
         statusBannerEl.textContent = "Mitä Timo vastaa?";
-        statusBannerEl.style.color = "#fbbf24";
+        statusBannerEl.style.color = "#fde047";
         mainBtnEl.textContent = "PALJASTA TULOS";
         mainBtnEl.classList.add('btn-reveal');
     }
@@ -1601,13 +1628,13 @@
             scoreCrowdEl.textContent = crowdScore;
             cardCrowd.classList.add('winner-glow-crowd');
             statusBannerEl.textContent = "🎉 PISTE YLEISÖLLE! Yleisön keskiarvo oli lähempänä vastausta!";
-            statusBannerEl.style.color = "#38bdf8";
+            statusBannerEl.style.color = "#86efac";
         } else if (timoDiff < crowdDiff) {
             timoScore++;
             scoreTimoEl.textContent = timoScore;
             cardTimo.classList.add('winner-glow-timo');
             statusBannerEl.textContent = "🔥 PISTE TIMOLLE! Timon veikkaus oli lähempänä vastausta!";
-            statusBannerEl.style.color = "#f43f5e";
+            statusBannerEl.style.color = "#fda4af";
         } else {
             crowdScore++;
             timoScore++;
@@ -1616,7 +1643,7 @@
             cardCrowd.classList.add('winner-glow-crowd');
             cardTimo.classList.add('winner-glow-timo');
             statusBannerEl.textContent = "🤝 TASAPELI! Molemmille piste!";
-            statusBannerEl.style.color = "#fbbf24";
+            statusBannerEl.style.color = "#fde047";
         }
 
         if (currentIdx < questions.length - 1) {
@@ -1639,8 +1666,8 @@
             else if (timoScore > crowdScore) winnerMsg = `TIMO VOITTI KOKO SALIN LUVUIN ${timoScore} – ${crowdScore}! 🏆`;
             else winnerMsg = `USKOMATON TASAPELI ${crowdScore} – ${timoScore}! 🤝`;
 
-            qTextEl.innerHTML = `<span style="color:#fbbf24; font-size:40px;">PELI ON PÄÄTTYNYT!</span><br><br>${winnerMsg}`;
-            statusBannerEl.textContent = "Kiitos pelaajille!";
+            qTextEl.innerHTML = `<span style="color:#fde047; font-size:40px;">PELI ON PÄÄTTYNYT!</span><br><br>${winnerMsg}`;
+            statusBannerEl.textContent = "Hyvää joulua ja kiitos pelaajille!";
             mainBtnEl.style.display = "none";
         }
     }
@@ -1672,7 +1699,7 @@
             const row = document.createElement('div');
             row.className = 'q-edit-row';
             row.innerHTML = `
-                <div style="font-weight:bold; color:#38bdf8;">${idx + 1}.</div>
+                <div style="font-weight:bold; color:#fde047;">${idx + 1}.</div>
                 <input type="text" id="edit-q-${idx}" value="${item.q.replace(/"/g, '&quot;')}">
                 <input type="number" step="any" id="edit-c-${idx}" value="${item.correct}">
                 <input type="number" step="any" id="edit-a-${idx}" value="${item.crowd}">
@@ -1724,23 +1751,24 @@
     window.addEventListener('resize', resizeSnow);
     resizeSnow();
 
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 65; i++) {
         flakes.push({
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
-            r: Math.random() * 3 + 1,
-            d: Math.random() * 1 + 0.5
+            r: Math.random() * 3.2 + 1.2,
+            d: Math.random() * 1 + 0.5,
+            tint: i % 5 === 0 ? "rgba(253, 224, 71, 0.5)" : "rgba(255, 251, 235, 0.55)"
         });
     }
 
     function drawSnow() {
         sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
         if (snowEnabled) {
-            sCtx.fillStyle = "rgba(255, 255, 255, 0.45)";
-            sCtx.beginPath();
             for (let f of flakes) {
-                sCtx.moveTo(f.x, f.y);
+                sCtx.fillStyle = f.tint;
+                sCtx.beginPath();
                 sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                sCtx.fill();
                 f.y += f.d;
                 f.x += Math.sin(f.y * 0.01) * 0.5;
                 if (f.y > snowCanvas.height) {
@@ -1748,7 +1776,6 @@
                     f.x = Math.random() * snowCanvas.width;
                 }
             }
-            sCtx.fill();
         }
         requestAnimationFrame(drawSnow);
     }
