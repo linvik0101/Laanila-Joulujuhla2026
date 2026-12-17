@@ -584,6 +584,14 @@
             flex-direction: column;
             gap: 6px;
         }
+
+        /* Suurentuva ja väistävä ohjelmanumerorivi */
+        .program-item,
+        .program-break {
+            cursor: pointer;
+            transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center center;
+        }
         .program-item {
             display: flex;
             align-items: center;
@@ -595,6 +603,9 @@
             font-size: 14px;
             font-weight: 700;
             color: #fffbeb;
+        }
+        .program-item:hover {
+            background: rgba(30, 41, 59, 0.9);
         }
         .program-num {
             width: 26px;
@@ -608,6 +619,7 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .program-break {
             display: flex;
@@ -623,6 +635,35 @@
             font-style: italic;
             color: #fde68a;
         }
+        .program-break:hover {
+            background: rgba(120, 53, 15, 0.75);
+        }
+        .program-list-has-active .program-item:not(.is-active-program),
+        .program-list-has-active .program-break:not(.is-active-program) {
+            opacity: 0.78;
+            transform: scale(0.975);
+        }
+        .program-item.is-active-program,
+        .program-break.is-active-program {
+            margin-top: 6px;
+            margin-bottom: 6px;
+            padding: 14px 16px;
+            font-size: 18px;
+            color: #fef08a;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(16, 185, 129, 0.22), rgba(245, 158, 11, 0.28));
+            border-color: #fde047;
+            box-shadow: 0 0 24px rgba(250, 204, 21, 0.42), inset 0 0 12px rgba(254, 240, 138, 0.15);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+            transform: scale(1.03);
+            z-index: 5;
+        }
+        .program-item.is-active-program .program-num {
+            width: 36px;
+            height: 36px;
+            font-size: 16px;
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.75);
+        }
+
         .stage-modal-content {
             max-width: 780px;
             border-color: #fde047;
@@ -1077,19 +1118,34 @@
         ]
     ];
 
-    function renderProgramCol(items) {
-        return `<div class="program-col">${items.map(entry => {
+    let activeProgramKey = null;
+
+    function toggleProgramHighlight(key) {
+        activeProgramKey = activeProgramKey === key ? null : key;
+        const list = document.getElementById('program-list');
+        if (!list) return;
+        list.classList.toggle('program-list-has-active', Boolean(activeProgramKey));
+        list.querySelectorAll('.program-entry').forEach(el => {
+            el.classList.toggle('is-active-program', el.dataset.programKey === activeProgramKey);
+        });
+    }
+
+    function renderProgramCol(items, colIdx) {
+        return `<div class="program-col">${items.map((entry, rowIdx) => {
+            const key = `c${colIdx}-r${rowIdx}`;
+            const isActive = activeProgramKey === key ? ' is-active-program' : '';
             if (entry.breakTitle) {
-                return `<div class="program-break"><span>🏅</span><span>${entry.breakTitle}</span></div>`;
+                return `<div role="button" tabindex="0" data-program-key="${key}" onclick="toggleProgramHighlight('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleProgramHighlight('${key}');}" class="program-entry program-break${isActive}"><span>🏅</span><span>${entry.breakTitle}</span></div>`;
             }
-            return `<div class="program-item"><span class="program-num">${entry.num}</span><span>${entry.title}</span></div>`;
+            return `<div role="button" tabindex="0" data-program-key="${key}" onclick="toggleProgramHighlight('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleProgramHighlight('${key}');}" class="program-entry program-item${isActive}"><span class="program-num">${entry.num}</span><span>${entry.title}</span></div>`;
         }).join('')}</div>`;
     }
 
     function openProgramModal() {
         const list = document.getElementById('program-list');
         if (list) {
-            list.innerHTML = PROGRAM_COLUMNS.map(renderProgramCol).join('');
+            list.classList.toggle('program-list-has-active', Boolean(activeProgramKey));
+            list.innerHTML = PROGRAM_COLUMNS.map((col, idx) => renderProgramCol(col, idx)).join('');
         }
         document.getElementById('program-modal').style.display = 'flex';
     }
