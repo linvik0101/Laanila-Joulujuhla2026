@@ -80,6 +80,46 @@
             transform: scale(1.05);
             filter: brightness(1.12);
         }
+
+        /* Suurentuva ja väistävä ohjelmanumerorivi */
+        .program-entry {
+            transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center center;
+        }
+        .program-entry-badge {
+            transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .program-entry-title {
+            transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .program-list-has-active .program-entry:not(.is-active-program) {
+            opacity: 0.78;
+            transform: scale(0.975);
+        }
+        .program-entry.is-active-program {
+            margin-top: 6px;
+            margin-bottom: 6px;
+            padding-top: 14px;
+            padding-bottom: 14px;
+            padding-left: 16px;
+            padding-right: 16px;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(16, 185, 129, 0.22), rgba(245, 158, 11, 0.28));
+            border-color: #fde047;
+            box-shadow: 0 0 24px rgba(250, 204, 21, 0.42), inset 0 0 12px rgba(254, 240, 138, 0.15);
+            transform: scale(1.03);
+            z-index: 5;
+        }
+        .program-entry.is-active-program .program-entry-badge {
+            width: 36px;
+            height: 36px;
+            font-size: 16px;
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.75);
+        }
+        .program-entry.is-active-program .program-entry-title {
+            font-size: 18px;
+            color: #fef08a;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+        }
     </style>
 </head>
 <body class="min-h-screen lg:h-screen flex flex-col justify-between relative lg:overflow-hidden">
@@ -372,24 +412,38 @@
             ]
         ];
 
-        function renderProgramCol(items) {
+        let activeProgramKey = null;
+
+        function toggleProgramHighlight(key) {
+            activeProgramKey = activeProgramKey === key ? null : key;
+            const list = document.getElementById('programList');
+            if (!list) return;
+            list.classList.toggle('program-list-has-active', Boolean(activeProgramKey));
+            list.querySelectorAll('.program-entry').forEach(el => {
+                el.classList.toggle('is-active-program', el.dataset.programKey === activeProgramKey);
+            });
+        }
+
+        function renderProgramCol(items, colIdx) {
             return `
                 <div class="flex flex-col gap-1.5">
-                    ${items.map(entry => {
+                    ${items.map((entry, rowIdx) => {
+                        const key = `c${colIdx}-r${rowIdx}`;
+                        const isActive = activeProgramKey === key ? ' is-active-program' : '';
                         if (entry.breakTitle) {
                             return `
-                                <div class="bg-amber-950/65 border border-dashed border-yellow-500/45 rounded-lg px-3 py-1 flex items-center gap-2 ml-4">
+                                <div role="button" tabindex="0" data-program-key="${key}" onclick="toggleProgramHighlight('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleProgramHighlight('${key}');}" class="program-entry${isActive} cursor-pointer bg-amber-950/65 hover:bg-amber-900/75 border border-dashed border-yellow-500/45 rounded-lg px-3 py-1 flex items-center gap-2 ml-4">
                                     <i class="fa-solid fa-award text-yellow-400/90 text-[11px] flex-shrink-0"></i>
-                                    <span class="text-xs font-semibold text-yellow-200/90 italic leading-tight">${entry.breakTitle}</span>
+                                    <span class="program-entry-title text-xs font-semibold text-yellow-200/90 italic leading-tight">${entry.breakTitle}</span>
                                 </div>
                             `;
                         }
                         return `
-                            <div class="bg-slate-900/90 border border-yellow-500/35 rounded-xl px-3 py-1.5 flex items-center gap-2.5 shadow">
-                                <span class="w-6 h-6 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 text-slate-950 font-black text-xs flex items-center justify-center flex-shrink-0 shadow">
+                            <div role="button" tabindex="0" data-program-key="${key}" onclick="toggleProgramHighlight('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleProgramHighlight('${key}');}" class="program-entry${isActive} cursor-pointer bg-slate-900/90 hover:bg-slate-800/95 border border-yellow-500/35 rounded-xl px-3 py-1.5 flex items-center gap-2.5 shadow">
+                                <span class="program-entry-badge w-6 h-6 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 text-slate-950 font-black text-xs flex items-center justify-center flex-shrink-0 shadow">
                                     ${entry.num}
                                 </span>
-                                <span class="text-xs md:text-sm font-bold text-white leading-tight">${entry.title}</span>
+                                <span class="program-entry-title text-xs md:text-sm font-bold text-white leading-tight">${entry.title}</span>
                             </div>
                         `;
                     }).join('')}
@@ -400,7 +454,8 @@
         function openProgramModal() {
             const list = document.getElementById('programList');
             if (list) {
-                list.innerHTML = PROGRAM_COLUMNS.map(renderProgramCol).join('');
+                list.classList.toggle('program-list-has-active', Boolean(activeProgramKey));
+                list.innerHTML = PROGRAM_COLUMNS.map((col, idx) => renderProgramCol(col, idx)).join('');
             }
             const modal = document.getElementById('programModal');
             modal.classList.remove('hidden');
