@@ -76,6 +76,10 @@
             box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
             z-index: 2;
         }
+        .rolling-ball {
+            transform: scale(1.05);
+            filter: brightness(1.12);
+        }
     </style>
 </head>
 <body class="min-h-screen lg:h-screen flex flex-col justify-between relative lg:overflow-hidden">
@@ -204,7 +208,7 @@
                 </span>
             </div>
 
-            <div id="currentBall" class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-slate-900/90 border-4 border-dashed border-yellow-500/40 flex flex-col items-center justify-center my-1.5 transition-all duration-200">
+            <div id="currentBall" class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-slate-900/90 border-4 border-dashed border-yellow-500/40 flex flex-col items-center justify-center my-1.5 transition-all duration-150">
                 <span id="currentNumber" class="text-5xl md:text-6xl title-font font-black text-emerald-200/50 leading-none">—</span>
             </div>
 
@@ -237,7 +241,7 @@
             <div class="w-full grid grid-cols-3 gap-2 mt-1.5">
                 <button id="drawBtn" class="col-span-2 py-2.5 px-4 rounded-xl bg-yellow-500 hover:bg-yellow-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 title-font font-black text-sm md:text-base uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    <span>Arvo</span>
+                    <span id="drawBtnLabel">Arvo</span>
                 </button>
                 <button id="resetBtn" class="col-span-1 py-2.5 px-3 rounded-xl bg-red-950/90 hover:bg-red-900 border border-red-400/70 text-red-200 font-black text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-rotate-left"></i>
@@ -342,6 +346,8 @@
 
         let isMixedMode = true;
         let intensityPercent = 45;
+        let isDrawingNumber = false;
+        let numberRollTimeout = null;
 
         function enterGame() {
             const overlay = document.getElementById('welcomeOverlay');
@@ -422,6 +428,7 @@
         const minNumInput = document.getElementById("minNumInput");
         const maxNumInput = document.getElementById("maxNumInput");
         const drawBtn = document.getElementById("drawBtn");
+        const drawBtnLabel = document.getElementById("drawBtnLabel");
         const resetBtn = document.getElementById("resetBtn");
         const currentBall = document.getElementById("currentBall");
         const currentNumberEl = document.getElementById("currentNumber");
@@ -481,6 +488,13 @@
         }
 
         function initGame(newMin = minNumber, newMax = maxNumber, shouldSave = true) {
+            if (numberRollTimeout) {
+                clearTimeout(numberRollTimeout);
+                numberRollTimeout = null;
+            }
+            isDrawingNumber = false;
+            drawBtnLabel.textContent = "Arvo";
+
             minNumber = Number(newMin);
             maxNumber = Number(newMax);
             remaining = buildPool(minNumber, maxNumber);
@@ -529,16 +543,16 @@
 
             if (called.length > 0) {
                 const latestNum = called[called.length - 1];
-                currentBall.className = "w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-b from-amber-300 via-yellow-500 to-amber-600 border-4 border-yellow-200 flex flex-col items-center justify-center my-1.5 shadow-[0_0_30px_rgba(245,158,11,0.55)] transition-all duration-200";
+                currentBall.className = "w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-b from-amber-300 via-yellow-500 to-amber-600 border-4 border-yellow-200 flex flex-col items-center justify-center my-1.5 shadow-[0_0_30px_rgba(245,158,11,0.55)] transition-all duration-150";
                 currentNumberEl.className = "text-5xl md:text-6xl title-font font-black text-slate-950 leading-none";
                 currentNumberEl.textContent = latestNum;
             } else {
-                currentBall.className = "w-32 h-32 md:w-40 md:h-40 rounded-full bg-slate-900/90 border-4 border-dashed border-yellow-500/40 flex flex-col items-center justify-center my-1.5 transition-all duration-200";
+                currentBall.className = "w-32 h-32 md:w-40 md:h-40 rounded-full bg-slate-900/90 border-4 border-dashed border-yellow-500/40 flex flex-col items-center justify-center my-1.5 transition-all duration-150";
                 currentNumberEl.className = "text-5xl md:text-6xl title-font font-black text-emerald-200/50 leading-none";
                 currentNumberEl.textContent = "—";
             }
 
-            drawBtn.disabled = remaining.length === 0;
+            drawBtn.disabled = remaining.length === 0 || isDrawingNumber;
             renderHistory();
             updateCount();
             renderWinners();
@@ -620,33 +634,59 @@
         }
 
         function drawNumber() {
-            if (remaining.length === 0) return;
+            if (remaining.length === 0 || isDrawingNumber) return;
+            isDrawingNumber = true;
+            drawBtn.disabled = true;
+            drawBtnLabel.textContent = "Arvotaan...";
 
             const randomIndex = Math.floor(Math.random() * remaining.length);
             const picked = remaining.splice(randomIndex, 1)[0];
-            called.push(picked);
 
-            currentBall.className = "w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-b from-amber-300 via-yellow-500 to-amber-600 border-4 border-yellow-200 flex flex-col items-center justify-center my-1.5 shadow-[0_0_30px_rgba(245,158,11,0.55)] transition-all duration-200";
+            currentBall.className = "w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-b from-amber-300 via-yellow-500 to-amber-600 border-4 border-yellow-200 flex flex-col items-center justify-center my-1.5 shadow-[0_0_30px_rgba(245,158,11,0.55)] rolling-ball transition-all duration-150";
             currentNumberEl.className = "text-5xl md:text-6xl title-font font-black text-slate-950 leading-none";
-            currentNumberEl.textContent = picked;
 
-            document.querySelectorAll(".num-cell.latest").forEach((el) => {
-                el.classList.remove("latest");
-            });
+            const totalSteps = 18;
+            let step = 0;
+            let lastShown = null;
 
-            const cell = document.getElementById(`num-${picked}`);
-            if (cell) {
-                cell.classList.add("called", "latest");
+            function tickRoll() {
+                if (step < totalSteps) {
+                    let candidate = minNumber + Math.floor(Math.random() * Math.max(1, maxNumber - minNumber + 1));
+                    if (candidate === lastShown && maxNumber > minNumber) {
+                        candidate = candidate < maxNumber ? candidate + 1 : minNumber;
+                    }
+                    lastShown = candidate;
+                    currentNumberEl.textContent = candidate;
+
+                    step++;
+                    const progress = step / totalSteps;
+                    const delay = Math.round(45 + Math.pow(progress, 2.2) * 150);
+                    numberRollTimeout = setTimeout(tickRoll, delay);
+                } else {
+                    called.push(picked);
+                    currentBall.className = "w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-b from-amber-300 via-yellow-500 to-amber-600 border-4 border-yellow-200 flex flex-col items-center justify-center my-1.5 shadow-[0_0_30px_rgba(245,158,11,0.55)] transition-all duration-150";
+                    currentNumberEl.textContent = picked;
+
+                    document.querySelectorAll(".num-cell.latest").forEach((el) => {
+                        el.classList.remove("latest");
+                    });
+
+                    const cell = document.getElementById(`num-${picked}`);
+                    if (cell) {
+                        cell.classList.add("called", "latest");
+                    }
+
+                    renderHistory();
+                    updateCount();
+                    saveState();
+
+                    isDrawingNumber = false;
+                    drawBtnLabel.textContent = "Arvo";
+                    drawBtn.disabled = remaining.length === 0;
+                }
             }
 
-            renderHistory();
-            updateCount();
-
-            if (remaining.length === 0) {
-                drawBtn.disabled = true;
-            }
-
-            saveState();
+            tickRoll();
         }
 
         function buildDemoGrids() {
@@ -701,7 +741,7 @@
             }
             if (e.code === "Space" && !rulesOpen && !programOpen && activeTag !== "INPUT") {
                 e.preventDefault();
-                if (!drawBtn.disabled) drawNumber();
+                if (!drawBtn.disabled && !isDrawingNumber) drawNumber();
             }
         });
 
