@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jeopardy! Laanila - Pikkujoulut 2026</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Custom Google Fonts for TV Show & Festive feel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Impact&family=Montserrat:ital,wght@0,700;0,900;1,900&family=Mountains+of+Christmas:wght@700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
@@ -21,7 +18,6 @@
             user-select: none;
             position: relative;
         }
-
         .snowflake {
             position: fixed;
             top: -10px;
@@ -35,60 +31,44 @@
             0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
             100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
         }
-
         .jeopardy-font {
             font-family: 'Impact', 'Montserrat', sans-serif;
             letter-spacing: 1.5px;
         }
-
         .xmas-font {
             font-family: 'Mountains of Christmas', cursive;
         }
-
         .jeopardy-gold {
             color: #fbbf24;
             text-shadow: 2px 2px 0px #78350f, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0px 4px 15px rgba(251, 191, 36, 0.6);
         }
-
         .jeopardy-card {
             background: radial-gradient(circle, #b91c1c 0%, #7f1d1d 70%, #450a0a 100%);
             border: 2px solid #f59e0b;
             box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0,0,0,0.6);
             transition: all 0.2s ease-in-out;
         }
-
         .jeopardy-card:hover:not(.played) {
             transform: scale(1.03);
             border-color: #fef08a;
             box-shadow: inset 0 0 15px rgba(254, 240, 138, 0.6), 0 0 15px rgba(245, 158, 11, 0.8);
             cursor: pointer;
         }
-
         .jeopardy-card.played {
             background: #180505 !important;
             border-color: #370d0d !important;
             opacity: 0.35;
             cursor: default;
         }
-
         .gold-glow {
             text-shadow: 0 0 14px rgba(251, 191, 36, 0.8), 2px 2px 6px #000;
         }
-
         .xmas-screen-gradient {
             background: radial-gradient(circle at center, #991b1b 0%, #450a0a 70%, #180303 100%);
         }
-
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0d0003;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #f59e0b;
-            border-radius: 4px;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d0003; }
+        ::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 4px; }
     </style>
 </head>
 <body class="h-screen flex flex-col justify-between overflow-hidden">
@@ -100,10 +80,16 @@
                 <i class="fa-solid fa-arrow-left"></i>
                 <span>Valikko</span>
             </a>
-            <button type="button" onclick="openProgramModal()" class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-red-950 rounded-xl font-black text-xs md:text-sm uppercase tracking-wider shadow transition flex items-center gap-1.5 border border-yellow-200">
-                <i class="fa-solid fa-clipboard-list"></i>
-                <span>Ohjelma</span>
-            </button>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="openStageModal()" class="px-3 py-1.5 bg-green-900 hover:bg-green-800 text-yellow-200 rounded-xl font-black text-xs md:text-sm uppercase tracking-wider shadow transition flex items-center gap-1.5 border border-yellow-400/70">
+                    <i class="fa-solid fa-users-rectangle"></i>
+                    <span>Lavakartta</span>
+                </button>
+                <button type="button" onclick="openProgramModal()" class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-red-950 rounded-xl font-black text-xs md:text-sm uppercase tracking-wider shadow transition flex items-center gap-1.5 border border-yellow-200">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Ohjelma</span>
+                </button>
+            </div>
         </div>
 
         <div class="max-w-2xl mx-auto my-auto flex flex-col items-center gap-3">
@@ -128,7 +114,7 @@
     <!-- OHJELMANUMEROTAULU -->
     <div id="programModal" onclick="if(event.target === this) closeProgramModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-gradient-to-b from-red-950 via-green-950/90 to-red-950 border-2 border-yellow-400 rounded-2xl max-w-3xl w-full p-5 shadow-2xl relative flex flex-col">
-            <div class="flex justify-between items-center border-b border-yellow-500/40 pb-3 mb-3.5">
+            <div class="flex justify-between items-center border-b border-yellow-500/40 pb-2.5 mb-3">
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-clipboard-list text-yellow-400 text-xl"></i>
                     <h2 class="text-lg md:text-2xl jeopardy-font jeopardy-gold uppercase">
@@ -139,8 +125,8 @@
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <div id="programList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-            <div class="mt-3.5 pt-3 border-t border-yellow-500/30 flex justify-end">
+            <div id="programList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+            <div class="mt-3 pt-2.5 border-t border-yellow-500/30 flex justify-end">
                 <button type="button" onclick="closeProgramModal()" class="px-5 py-2 bg-yellow-500 hover:bg-yellow-400 text-red-950 font-black text-xs uppercase tracking-wider rounded-xl shadow border border-yellow-200 transition">
                     Sulje taulu
                 </button>
@@ -148,12 +134,56 @@
         </div>
     </div>
 
-    <!-- Snowflakes Background Containers -->
+    <!-- LAVAKARTTA / TIIMIEN SIJOITTELU -->
+    <div id="stageModal" onclick="if(event.target === this) closeStageModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-red-950 via-green-950/90 to-red-950 border-2 border-yellow-400 rounded-2xl max-w-3xl w-full p-5 shadow-2xl relative flex flex-col">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-yellow-500/40 pb-2.5 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-users-rectangle text-yellow-400 text-xl"></i>
+                    <h2 class="text-lg md:text-2xl jeopardy-font jeopardy-gold uppercase">
+                        Tiimien sijoittuminen lavalle
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 bg-red-950/90 px-2 py-1 rounded-xl border border-yellow-500/50">
+                        <span class="text-[10px] font-black text-yellow-300 uppercase tracking-wider mr-1">Tiimit:</span>
+                        <button type="button" onclick="setTeamCount(3)" id="stageBtnTeam3" class="px-2 py-0.5 text-xs font-bold rounded border bg-red-900 border-yellow-500/50 text-yellow-300 transition">3</button>
+                        <button type="button" onclick="setTeamCount(4)" id="stageBtnTeam4" class="px-2 py-0.5 text-xs font-bold rounded border bg-yellow-400 border-yellow-200 text-red-950 transition">4</button>
+                        <button type="button" onclick="setTeamCount(5)" id="stageBtnTeam5" class="px-2 py-0.5 text-xs font-bold rounded border bg-red-900 border-yellow-500/50 text-yellow-300 transition">5</button>
+                        <button type="button" onclick="setTeamCount(6)" id="stageBtnTeam6" class="px-2 py-0.5 text-xs font-bold rounded border bg-red-900 border-yellow-500/50 text-yellow-300 transition">6</button>
+                    </div>
+                    <button type="button" onclick="closeStageModal()" class="w-9 h-9 rounded-xl bg-red-950 hover:bg-red-800 border border-yellow-500/50 text-yellow-300 flex items-center justify-center transition" aria-label="Sulje">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative w-full h-[330px] md:h-[370px] bg-slate-950/90 border-4 border-yellow-400/90 rounded-2xl p-4 flex flex-col justify-between overflow-hidden shadow-inner">
+                <div class="mx-auto px-8 py-1.5 bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-500 text-red-950 font-black text-xs md:text-sm uppercase tracking-widest rounded-b-xl border-x-2 border-b-2 border-yellow-200 shadow-lg -mt-4">
+                    Valkokangas
+                </div>
+
+                <div id="stageLayoutArea" class="flex-grow flex flex-col justify-between py-3 px-4 md:px-10">
+                    <!-- Generoidaan JS:llä -->
+                </div>
+
+                <div class="mx-auto px-8 py-1.5 bg-green-900/90 text-yellow-200 font-black text-xs md:text-sm uppercase tracking-widest rounded-t-xl border-x-2 border-t-2 border-yellow-400/70 shadow-lg -mb-4">
+                    Yleisö
+                </div>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-yellow-500/30 flex justify-end">
+                <button type="button" onclick="closeStageModal()" class="px-5 py-2 bg-yellow-500 hover:bg-yellow-400 text-red-950 font-black text-xs uppercase tracking-wider rounded-xl shadow border border-yellow-200 transition">
+                    Sulje kartta
+                </button>
+            </div>
+        </div>
+    </div>
+
     <div id="snowContainer" aria-hidden="true"></div>
 
     <!-- TOP BAR / HEADER -->
     <header class="bg-gradient-to-r from-red-950 via-green-950 to-red-950 border-b-2 border-yellow-500 py-1.5 px-4 shadow-xl flex flex-wrap justify-between items-center relative z-10 flex-shrink-0">
-        <!-- Logo and Title Area with LAANILA badge -->
         <div class="flex items-center space-x-2">
             <i class="fa-solid fa-snowflake text-yellow-400 text-2xl md:text-3xl"></i>
             <div class="flex flex-col">
@@ -177,18 +207,21 @@
                 <span>Valikko</span>
             </a>
 
+            <button type="button" onclick="openStageModal()" class="px-3 py-1 bg-green-900 hover:bg-green-800 text-yellow-200 text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center space-x-1.5 border border-yellow-400/70">
+                <i class="fa-solid fa-users-rectangle"></i>
+                <span>Lavakartta</span>
+            </button>
+
             <button type="button" onclick="openProgramModal()" class="px-3 py-1 bg-yellow-500 hover:bg-yellow-400 text-red-950 text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center space-x-1.5 border border-yellow-200">
                 <i class="fa-solid fa-clipboard-list"></i>
                 <span>Ohjelma</span>
             </button>
 
-            <!-- Audio Toggle Button -->
             <button type="button" id="audioBtn" onclick="toggleAudio()" class="px-3 py-1 bg-yellow-500 hover:bg-yellow-400 text-red-950 text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center space-x-1.5 border border-yellow-200">
                 <i id="soundIcon" class="fa-solid fa-volume-high"></i>
                 <span id="soundText">Äänet Päällä</span>
             </button>
             
-            <!-- Reset Button -->
             <button type="button" onclick="confirmReset()" class="px-3 py-1 bg-red-700 hover:bg-red-600 text-yellow-200 text-xs md:text-sm font-bold rounded-lg shadow transition flex items-center space-x-1.5 border border-red-500">
                 <i class="fa-solid fa-rotate-right"></i>
                 <span class="hidden md:inline">Nollaa Peli</span>
@@ -198,15 +231,12 @@
 
     <!-- MAIN GAME BOARD -->
     <main class="flex-grow flex items-center justify-center p-2 md:p-3 relative z-10 overflow-hidden">
-        <div id="gameBoard" class="w-full max-w-6xl h-full grid grid-cols-5 gap-1.5 md:gap-2">
-            <!-- Grid generated by JS -->
-        </div>
+        <div id="gameBoard" class="w-full max-w-6xl h-full grid grid-cols-5 gap-1.5 md:gap-2"></div>
     </main>
 
     <!-- SCOREBOARD FOOTER WITH 3-6 TEAM SELECTOR -->
     <footer class="bg-gradient-to-r from-green-950 via-red-950 to-green-950 border-t-2 border-yellow-500 py-1.5 px-3 shadow-xl relative z-10 flex-shrink-0">
         <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-2">
-            <!-- Team Count Selector (3-6) -->
             <div class="flex items-center gap-1 flex-shrink-0">
                 <span class="text-[10px] uppercase font-bold text-yellow-300 tracking-wider mr-1">TIIMIT:</span>
                 <button type="button" onclick="setTeamCount(3)" id="btnTeam3" class="px-2.5 py-0.5 text-xs font-bold rounded border bg-red-900/90 border-yellow-500/50 text-yellow-300 hover:bg-yellow-400 hover:text-red-950 transition">3</button>
@@ -215,14 +245,12 @@
                 <button type="button" onclick="setTeamCount(6)" id="btnTeam6" class="px-2.5 py-0.5 text-xs font-bold rounded border bg-red-900/90 border-yellow-500/50 text-yellow-300 hover:bg-yellow-400 hover:text-red-950 transition">6</button>
             </div>
 
-            <!-- Dynamic Team Cards -->
             <div id="scoreboardContainer" class="flex-grow w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
         </div>
     </footer>
 
     <!-- FULLSCREEN QUESTION MODAL -->
     <div id="questionModal" class="fixed inset-0 xmas-screen-gradient z-40 flex flex-col justify-between p-4 md:p-8 hidden opacity-0 transition-opacity duration-300">
-        <!-- Modal Top Bar -->
         <div class="flex justify-between items-center border-b border-yellow-500 pb-2">
             <div class="flex flex-col">
                 <span id="modalCategory" class="text-yellow-400 font-bold text-base md:text-xl uppercase tracking-wider flex items-center gap-2">
@@ -237,13 +265,11 @@
             </button>
         </div>
 
-        <!-- Question & Answer Display Area -->
         <div class="flex-grow flex flex-col items-center justify-center text-center my-4 max-w-4xl mx-auto w-full px-4">
             <div id="modalQuestion" class="text-xl md:text-3xl font-bold text-white mb-6 leading-snug drop-shadow-md">
                 Tähän tulee kysymysteksti...
             </div>
 
-            <!-- 15s Timer Display Container -->
             <div id="timerContainer" class="w-full max-w-xl my-2 flex flex-col items-center">
                 <div class="flex items-center justify-between w-full mb-1 px-1">
                     <span class="text-yellow-300 font-bold text-xs uppercase tracking-wider">Vastausaika</span>
@@ -254,13 +280,11 @@
                 </div>
             </div>
 
-            <!-- Answer Box (Hidden initially) -->
             <div id="modalAnswer" class="hidden text-lg md:text-2xl font-extrabold text-yellow-300 bg-red-950 bg-opacity-80 p-4 rounded-xl border-2 border-yellow-400 shadow-xl max-w-2xl w-full">
                 Oikea vastaus näkyy tässä!
             </div>
         </div>
 
-        <!-- Modal Controls & Team Score Allocation -->
         <div class="flex flex-col items-center gap-3 border-t border-yellow-500 pt-3">
             <div class="flex flex-wrap justify-center gap-3">
                 <button type="button" id="startTimerBtn" onclick="startTimer()" class="px-5 py-2 bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-extrabold text-base rounded-xl shadow-lg transform active:scale-95 transition flex items-center gap-2 border border-yellow-400">
@@ -299,28 +323,27 @@
     </div>
 
     <script>
-        // MUOKKAA OHJELMANUMEROT TÄSTÄ:
         const PROGRAM_ITEMS = [
-    "Jeopardy",
-    "Missä Timo, Jarkko ja Make?",
-    "Välibingo ja -diplomit",
-    "Kaikki vs Timo",
-    "Välibingo ja -diplomit",
-    "Kahoot!",
-    "Liikunnallinen leikki",
-    "Välibingo ja -diplomit",
-    "Tuolileikki",
-    "Scattergories",
-    "Välibingo",
-    "Impostor-peli"
-];
+            "Jeopardy",
+            "Missä Timo, Jarkko ja Make?",
+            "Välibingo ja -diplomit",
+            "Kaikki vs Timo",
+            "Välibingo ja -diplomit",
+            "Kahoot!",
+            "Liikunnallinen leikki",
+            "Välibingo ja -diplomit",
+            "Tuolileikki",
+            "Scattergories",
+            "Välibingo",
+            "Impostor-peli"
+        ];
 
         function openProgramModal() {
             const list = document.getElementById('programList');
             if (list) {
                 list.innerHTML = PROGRAM_ITEMS.map((item, idx) => `
-                    <div class="bg-slate-900/90 border border-yellow-500/35 rounded-xl px-3 py-2 flex items-center gap-2.5 shadow">
-                        <span class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 text-red-950 font-black text-xs flex items-center justify-center flex-shrink-0 shadow">
+                    <div class="bg-slate-900/90 border border-yellow-500/35 rounded-xl px-3 py-1.5 flex items-center gap-2.5 shadow">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 text-red-950 font-black text-xs flex items-center justify-center flex-shrink-0 shadow">
                             ${idx + 1}
                         </span>
                         <span class="text-xs md:text-sm font-bold text-white leading-tight">${item}</span>
@@ -334,6 +357,56 @@
 
         function closeProgramModal() {
             const modal = document.getElementById('programModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderStageSpot(teamObj, numberLabel, labelBelow = true) {
+            const nameText = teamObj ? teamObj.name : `Tiimi ${numberLabel}`;
+            return `
+                <div class="flex flex-col items-center gap-1.5">
+                    ${!labelBelow ? `<span class="text-xs md:text-sm font-black text-yellow-300 bg-slate-900/90 px-2.5 py-0.5 rounded-lg border border-yellow-500/40">${nameText}</span>` : ''}
+                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-red-800 to-red-950 border-4 border-yellow-400 shadow-[0_0_18px_rgba(250,204,21,0.45)] flex items-center justify-center">
+                        <span class="text-xl md:text-2xl font-black text-yellow-300 jeopardy-font">${numberLabel}</span>
+                    </div>
+                    ${labelBelow ? `<span class="text-xs md:text-sm font-black text-yellow-300 bg-slate-900/90 px-2.5 py-0.5 rounded-lg border border-yellow-500/40">${nameText}</span>` : ''}
+                </div>
+            `;
+        }
+
+        function renderStageLayout() {
+            const area = document.getElementById('stageLayoutArea');
+            if (!area) return;
+            const count = teams.length;
+
+            // Ylärivi (valkokankaan puoli): Tiimi 3 vasemmalla, Tiimi 4 oikealla (jos >= 4 tiimiä)
+            const topRow = count >= 4
+                ? `<div class="flex justify-between items-center">${renderStageSpot(teams[2], 3, true)}${renderStageSpot(teams[3], 4, true)}</div>`
+                : `<div class="flex justify-center items-center">${renderStageSpot(teams[2], 3, true)}</div>`;
+
+            // Keskirivi (vain jos 5 tai 6 tiimiä)
+            let midRow = '';
+            if (count === 5) {
+                midRow = `<div class="flex justify-center items-center">${renderStageSpot(teams[4], 5, true)}</div>`;
+            } else if (count === 6) {
+                midRow = `<div class="flex justify-between items-center px-6 md:px-14">${renderStageSpot(teams[4], 5, true)}${renderStageSpot(teams[5], 6, true)}</div>`;
+            }
+
+            // Alarivi (yleisön puoli): Tiimi 1 vasemmalla, Tiimi 2 oikealla
+            const bottomRow = `<div class="flex justify-between items-center">${renderStageSpot(teams[0], 1, false)}${renderStageSpot(teams[1], 2, false)}</div>`;
+
+            area.innerHTML = `${topRow}${midRow}${bottomRow}`;
+        }
+
+        function openStageModal() {
+            renderStageLayout();
+            const modal = document.getElementById('stageModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeStageModal() {
+            const modal = document.getElementById('stageModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
@@ -544,15 +617,21 @@
 
             [3, 4, 5, 6].forEach((num) => {
                 const btn = document.getElementById(`btnTeam${num}`);
-                if (!btn) return;
-                if (num === count) {
-                    btn.className = "px-2.5 py-0.5 text-xs font-bold rounded border bg-yellow-400 border-yellow-200 text-red-950 transition";
-                } else {
-                    btn.className = "px-2.5 py-0.5 text-xs font-bold rounded border bg-red-900/90 border-yellow-500/50 text-yellow-300 hover:bg-yellow-400 hover:text-red-950 transition";
+                const stageBtn = document.getElementById(`stageBtnTeam${num}`);
+                if (btn) {
+                    btn.className = num === count
+                        ? "px-2.5 py-0.5 text-xs font-bold rounded border bg-yellow-400 border-yellow-200 text-red-950 transition"
+                        : "px-2.5 py-0.5 text-xs font-bold rounded border bg-red-900/90 border-yellow-500/50 text-yellow-300 hover:bg-yellow-400 hover:text-red-950 transition";
+                }
+                if (stageBtn) {
+                    stageBtn.className = num === count
+                        ? "px-2 py-0.5 text-xs font-bold rounded border bg-yellow-400 border-yellow-200 text-red-950 transition"
+                        : "px-2 py-0.5 text-xs font-bold rounded border bg-red-900 border-yellow-500/50 text-yellow-300 hover:bg-yellow-400 hover:text-red-950 transition";
                 }
             });
 
             renderScoreboard();
+            renderStageLayout();
         }
 
         function renderScoreboard() {
@@ -626,6 +705,7 @@
         function updateTeamName(teamIdx, newName) {
             teams[teamIdx].name = newName || `Joukkue ${teamIdx + 1}`;
             renderScoreboard();
+            renderStageLayout();
         }
 
         function openQuestion(catIdx, levelIdx) {
@@ -775,6 +855,7 @@
                 closeModal();
                 closeResetModal();
                 closeProgramModal();
+                closeStageModal();
             }
         });
 
