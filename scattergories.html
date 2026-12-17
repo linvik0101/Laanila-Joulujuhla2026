@@ -56,12 +56,16 @@
             box-shadow: 0 0 20px rgba(250, 204, 21, 0.35);
         }
         @keyframes letterFlash {
-            0% { transform: scale(0.6) rotate(-10deg); opacity: 0; }
-            70% { transform: scale(1.15) rotate(5deg); opacity: 1; }
-            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+            0% { transform: scale(0.75); opacity: 0.4; }
+            65% { transform: scale(1.12); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
         }
         .letter-anim {
-            animation: letterFlash 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            animation: letterFlash 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .rolling-letter {
+            transform: scale(1.04);
+            filter: brightness(1.15);
         }
         input::-webkit-inner-spin-button, input::-webkit-outer-spin-button {
             -webkit-appearance: none;
@@ -70,7 +74,7 @@
         input[type=number] { -moz-appearance: textfield; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between relative">
+<body class="min-h-screen lg:h-screen flex flex-col justify-between relative lg:overflow-hidden">
 
     <!-- TERVETULONÄKYMÄ -->
     <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-between p-6 text-center">
@@ -130,77 +134,77 @@
     <div id="snowContainer" aria-hidden="true"></div>
 
     <!-- HEADER & TOOLBAR -->
-    <header class="bg-gradient-to-r from-emerald-950 via-green-950 to-emerald-950 border-b-2 border-yellow-500/80 py-2.5 px-6 shadow-2xl relative z-20 flex flex-wrap justify-between items-center gap-4">
+    <header class="bg-gradient-to-r from-emerald-950 via-green-950 to-emerald-950 border-b-2 border-yellow-500/80 py-2 px-5 shadow-2xl relative z-20 flex flex-wrap justify-between items-center gap-3 flex-shrink-0">
         <div class="flex items-center space-x-3">
-            <a href="index.html?from=game" class="px-3 py-1.5 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow transition flex items-center gap-1.5">
+            <a href="index.html?from=game" class="px-3 py-1 bg-slate-900/90 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 shadow transition flex items-center gap-1.5">
                 <i class="fa-solid fa-arrow-left"></i>
                 <span>Takaisin valikkoon</span>
             </a>
-            <div class="bg-yellow-500/20 p-2 rounded-xl border border-yellow-400/50 flex items-center justify-center">
-                <i class="fa-solid fa-arrows-spin text-yellow-400 text-2xl md:text-3xl"></i>
+            <div class="bg-yellow-500/20 p-1.5 rounded-xl border border-yellow-400/50 flex items-center justify-center">
+                <i class="fa-solid fa-arrows-spin text-yellow-400 text-xl md:text-2xl"></i>
             </div>
             <div>
-                <h1 class="text-xl md:text-2xl title-font font-black text-yellow-400 tracking-wider uppercase leading-none gold-glow">
+                <h1 class="text-lg md:text-xl title-font font-black text-yellow-400 tracking-wider uppercase leading-none gold-glow">
                     SCATTERGORIES
                 </h1>
-                <div class="text-xs md:text-sm text-emerald-300 font-bold xmas-font flex items-center gap-1.5 leading-tight mt-0.5">
-                    <i class="fa-solid fa-holly-berry text-red-500 text-xs"></i>
+                <div class="text-xs text-emerald-300 font-bold xmas-font flex items-center gap-1.5 leading-tight mt-0.5">
+                    <i class="fa-solid fa-holly-berry text-red-500 text-[10px]"></i>
                     <span>Laanilan Lukio &bull; Pikkujoulut 2026</span>
                 </div>
             </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
-            <button onclick="openProgramModal()" class="px-3.5 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 border border-yellow-200 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="openProgramModal()" class="px-3 py-1 bg-yellow-500 hover:bg-yellow-400 text-slate-950 border border-yellow-200 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
                 <i class="fa-solid fa-clipboard-list"></i>
                 <span>Ohjelma</span>
             </button>
 
-            <div class="flex items-center space-x-1.5 bg-slate-900/80 p-1 rounded-xl border border-yellow-500/40">
-                <span class="text-[10px] uppercase font-bold text-yellow-400/80 px-2 tracking-widest">TIIMIT:</span>
-                <button onclick="setTeamCount(3)" id="btnTeam3" class="px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">3</button>
-                <button onclick="setTeamCount(4)" id="btnTeam4" class="px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-yellow-500 border-yellow-400 text-slate-950">4</button>
-                <button onclick="setTeamCount(5)" id="btnTeam5" class="px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">5</button>
-                <button onclick="setTeamCount(6)" id="btnTeam6" class="px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">6</button>
+            <div class="flex items-center space-x-1 bg-slate-900/80 p-1 rounded-xl border border-yellow-500/40">
+                <span class="text-[10px] uppercase font-bold text-yellow-400/80 px-1.5 tracking-widest">TIIMIT:</span>
+                <button onclick="setTeamCount(3)" id="btnTeam3" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">3</button>
+                <button onclick="setTeamCount(4)" id="btnTeam4" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-yellow-500 border-yellow-400 text-slate-950">4</button>
+                <button onclick="setTeamCount(5)" id="btnTeam5" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">5</button>
+                <button onclick="setTeamCount(6)" id="btnTeam6" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">6</button>
             </div>
 
-            <button onclick="resetAllScores()" class="px-3.5 py-1.5 bg-red-950/90 hover:bg-red-900 text-red-200 border border-red-500/50 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow transition">
+            <button onclick="resetAllScores()" class="px-3 py-1 bg-red-950/90 hover:bg-red-900 text-red-200 border border-red-500/50 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow transition">
                 <i class="fa-solid fa-rotate-left"></i> Nollaa Pisteet
             </button>
         </div>
     </header>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="flex-grow max-w-7xl mx-auto w-full p-4 relative z-20 flex flex-col gap-5 justify-center">
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-2.5 relative z-20 flex flex-col gap-3 justify-between min-h-0">
         
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch flex-shrink-0">
             
-            <div class="lg:col-span-5 bg-gradient-to-b from-slate-900/95 to-emerald-950/95 border-2 border-yellow-500/80 rounded-2xl p-6 shadow-2xl backdrop-blur-md flex flex-col justify-between items-center text-center">
-                <span class="text-xs uppercase font-bold text-yellow-400/90 tracking-widest bg-yellow-500/10 px-3 py-1 rounded-full border border-yellow-500/40">
+            <div class="lg:col-span-5 bg-gradient-to-b from-slate-900/95 to-emerald-950/95 border-2 border-yellow-500/80 rounded-2xl p-3.5 shadow-2xl backdrop-blur-md flex flex-col justify-between items-center text-center">
+                <span class="text-[10px] uppercase font-bold text-yellow-400/90 tracking-widest bg-yellow-500/10 px-2.5 py-0.5 rounded-full border border-yellow-500/40">
                     Arvottu Kirjain
                 </span>
                 
-                <div class="my-4 relative flex items-center justify-center">
-                    <div id="letterCircle" class="w-40 h-40 md:w-48 md:h-48 rounded-full bg-gradient-to-br from-emerald-800 via-emerald-950 to-slate-950 border-4 border-yellow-400 shadow-[0_0_30px_rgba(250,204,21,0.5)] flex items-center justify-center">
-                        <span id="currentLetter" class="text-7xl md:text-8xl title-font font-black text-yellow-400 gold-glow">
+                <div class="my-2 relative flex items-center justify-center">
+                    <div id="letterCircle" class="w-28 h-28 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-emerald-800 via-emerald-950 to-slate-950 border-4 border-yellow-400 shadow-[0_0_24px_rgba(250,204,21,0.45)] flex items-center justify-center transition-transform duration-150">
+                        <span id="currentLetter" class="text-5xl md:text-6xl title-font font-black text-yellow-400 gold-glow">
                             ?
                         </span>
                     </div>
                 </div>
 
                 <div class="w-full">
-                    <button onclick="drawLetter()" class="w-full py-3.5 bg-gradient-to-r from-yellow-500 via-yellow-400 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-slate-950 title-font font-black text-lg md:text-xl rounded-xl shadow-xl border border-yellow-200 transition active:scale-95 flex items-center justify-center gap-2 uppercase tracking-wider">
-                        <i class="fa-solid fa-dice"></i> Arvo Kirjain
+                    <button id="drawLetterBtn" onclick="drawLetter()" class="w-full py-2.5 bg-gradient-to-r from-yellow-500 via-yellow-400 to-amber-500 hover:from-yellow-400 hover:to-amber-400 disabled:opacity-60 text-slate-950 title-font font-black text-sm md:text-base rounded-xl shadow-xl border border-yellow-200 transition active:scale-95 flex items-center justify-center gap-2 uppercase tracking-wider">
+                        <i class="fa-solid fa-dice"></i> <span id="drawLetterLabel">Arvo Kirjain</span>
                     </button>
-                    <p class="text-[11px] text-emerald-300/70 mt-2">
-                        Kaikki kirjaimet (A–Ö) paitsi harvinaisimmat Q, W, X, Å.
+                    <p class="text-[10px] text-emerald-300/70 mt-1">
+                        Kirjaimet A–Ö (paitsi Q, W, X, Å).
                     </p>
                 </div>
             </div>
 
-            <div class="lg:col-span-7 flex flex-col gap-4 justify-between">
-                <div class="bg-gradient-to-b from-slate-900/95 to-red-950/90 border-2 border-red-500/80 rounded-2xl p-6 shadow-2xl backdrop-blur-md flex flex-col justify-between flex-grow">
-                    <div class="flex justify-between items-center border-b border-red-500/30 pb-2">
+            <div class="lg:col-span-7 flex flex-col gap-2.5 justify-between">
+                <div class="bg-gradient-to-b from-slate-900/95 to-red-950/90 border-2 border-red-500/80 rounded-2xl p-3.5 shadow-2xl backdrop-blur-md flex flex-col justify-between flex-grow">
+                    <div class="flex justify-between items-center border-b border-red-500/30 pb-1.5">
                         <span class="text-xs uppercase font-bold text-red-300 flex items-center gap-1.5">
                             <i class="fa-solid fa-stopwatch text-red-400"></i> Kierrosaika
                         </span>
@@ -209,45 +213,45 @@
                         </span>
                     </div>
 
-                    <div class="my-4 text-center">
-                        <span id="timerDisplay" class="text-5xl md:text-7xl font-mono font-black text-white gold-glow">
+                    <div class="my-1.5 text-center">
+                        <span id="timerDisplay" class="text-4xl md:text-5xl font-mono font-black text-white gold-glow">
                             01:00
                         </span>
                     </div>
 
                     <div class="flex flex-wrap justify-center gap-2">
-                        <button onclick="startTimer(60)" class="px-3 py-2 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-lg shadow border border-emerald-400 transition">60 s</button>
-                        <button onclick="startTimer(90)" class="px-3 py-2 bg-yellow-600 hover:bg-yellow-500 text-white font-bold text-xs rounded-lg shadow border border-yellow-300 transition">90 s</button>
-                        <button onclick="startTimer(120)" class="px-3 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-lg shadow border border-amber-300 transition">2 min</button>
-                        <button onclick="stopTimer()" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs rounded-lg shadow border border-slate-400 transition">Pysäytä</button>
-                        <button onclick="resetTimer()" class="px-3 py-2 bg-red-800 hover:bg-red-700 text-white font-bold text-xs rounded-lg shadow border border-red-400 transition flex items-center gap-1">
+                        <button onclick="startTimer(60)" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-lg shadow border border-emerald-400 transition">60 s</button>
+                        <button onclick="startTimer(90)" class="px-3 py-1.5 bg-yellow-600 hover:bg-yellow-500 text-white font-bold text-xs rounded-lg shadow border border-yellow-300 transition">90 s</button>
+                        <button onclick="startTimer(120)" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-lg shadow border border-amber-300 transition">2 min</button>
+                        <button onclick="stopTimer()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs rounded-lg shadow border border-slate-400 transition">Pysäytä</button>
+                        <button onclick="resetTimer()" class="px-3 py-1.5 bg-red-800 hover:bg-red-700 text-white font-bold text-xs rounded-lg shadow border border-red-400 transition flex items-center gap-1">
                             <i class="fa-solid fa-rotate-left"></i> Nollaa
                         </button>
                     </div>
                 </div>
 
-                <div class="bg-emerald-950/80 border border-yellow-500/50 rounded-xl p-3.5 shadow-xl backdrop-blur-md flex justify-between items-center">
-                    <button onclick="prevRound()" class="w-10 h-10 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black flex items-center justify-center shadow transition active:scale-95">
-                        <i class="fa-solid fa-chevron-left text-lg"></i>
+                <div class="bg-emerald-950/80 border border-yellow-500/50 rounded-xl px-3.5 py-2 shadow-xl backdrop-blur-md flex justify-between items-center">
+                    <button onclick="prevRound()" class="w-8 h-8 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black flex items-center justify-center shadow transition active:scale-95">
+                        <i class="fa-solid fa-chevron-left text-sm"></i>
                     </button>
                     <div class="text-center">
-                        <span class="text-[10px] uppercase font-bold text-yellow-400/80 tracking-widest block">KATEGORIALISTA</span>
-                        <span id="currentRoundTitle" class="text-base md:text-lg font-black text-white title-font">Kierros 1 / 4</span>
+                        <span class="text-[9px] uppercase font-bold text-yellow-400/80 tracking-widest block leading-none">KATEGORIALISTA</span>
+                        <span id="currentRoundTitle" class="text-sm md:text-base font-black text-white title-font leading-tight">Kierros 1 / 4</span>
                     </div>
-                    <button onclick="nextRound()" class="w-10 h-10 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black flex items-center justify-center shadow transition active:scale-95">
-                        <i class="fa-solid fa-chevron-right text-lg"></i>
+                    <button onclick="nextRound()" class="w-8 h-8 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black flex items-center justify-center shadow transition active:scale-95">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
                     </button>
                 </div>
             </div>
 
         </div>
 
-        <div class="bg-gradient-to-b from-slate-900/95 to-emerald-950/90 border-2 border-yellow-500/80 rounded-2xl p-6 shadow-2xl backdrop-blur-md">
-            <h2 class="text-center title-font font-black text-lg md:text-xl text-yellow-400 uppercase tracking-wider mb-5 gold-glow">
+        <div class="bg-gradient-to-b from-slate-900/95 to-emerald-950/90 border-2 border-yellow-500/80 rounded-2xl p-3.5 shadow-2xl backdrop-blur-md flex-grow flex flex-col justify-center min-h-0">
+            <h2 class="text-center title-font font-black text-sm md:text-base text-yellow-400 uppercase tracking-wider mb-2.5 gold-glow">
                 6 Kategoriaa Kierroksella:
             </h2>
             
-            <div id="categoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div id="categoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 <!-- Kategoriat generoidaan JS:llä -->
             </div>
         </div>
@@ -255,8 +259,8 @@
     </main>
 
     <!-- SCOREBOARD FOOTER -->
-    <footer class="bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-950 border-t-2 border-yellow-500/80 py-2.5 px-4 shadow-2xl relative z-20">
-        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2.5" id="scoreboard">
+    <footer class="bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-950 border-t-2 border-yellow-500/80 py-2 px-4 shadow-2xl relative z-20 flex-shrink-0">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2" id="scoreboard">
             <!-- Joukkuelaatikot generoidaan JS:llä -->
         </div>
     </footer>
@@ -306,6 +310,8 @@
 
         const letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "R", "S", "T", "U", "V", "Y", "Ä", "Ö"];
         let usedLetters = [];
+        let isDrawingLetter = false;
+        let letterRollTimeout = null;
 
         const rounds = [
             [
@@ -361,30 +367,62 @@
         }
 
         function drawLetter() {
+            if (isDrawingLetter) return;
+            isDrawingLetter = true;
+
             const available = letters.filter(l => !usedLetters.includes(l));
-            let picked;
-            
             if (available.length === 0) {
                 usedLetters = [];
-                picked = letters[Math.floor(Math.random() * letters.length)];
-            } else {
-                picked = available[Math.floor(Math.random() * available.length)];
-                usedLetters.push(picked);
             }
+            const pool = letters.filter(l => !usedLetters.includes(l));
+            const finalLetter = pool[Math.floor(Math.random() * pool.length)];
+            usedLetters.push(finalLetter);
 
             const letterEl = document.getElementById('currentLetter');
             const circleEl = document.getElementById('letterCircle');
-            
-            letterEl.innerText = picked;
-            
-            letterEl.classList.remove('letter-anim');
-            void letterEl.offsetWidth;
-            letterEl.classList.add('letter-anim');
+            const drawBtn = document.getElementById('drawLetterBtn');
+            const drawLabel = document.getElementById('drawLetterLabel');
 
-            circleEl.classList.add('scale-105', 'border-white');
-            setTimeout(() => {
-                circleEl.classList.remove('scale-105', 'border-white');
-            }, 300);
+            drawBtn.disabled = true;
+            drawLabel.innerText = "Arvotaan...";
+            circleEl.classList.add('rolling-letter', 'border-amber-200');
+            letterEl.classList.remove('letter-anim');
+
+            const totalSteps = 18;
+            let step = 0;
+            let lastShown = "";
+
+            function tickRoll() {
+                if (step < totalSteps) {
+                    let candidate = letters[Math.floor(Math.random() * letters.length)];
+                    if (candidate === lastShown && letters.length > 1) {
+                        candidate = letters[(letters.indexOf(candidate) + 1) % letters.length];
+                    }
+                    lastShown = candidate;
+                    letterEl.innerText = candidate;
+
+                    step++;
+                    const progress = step / totalSteps;
+                    const delay = Math.round(45 + Math.pow(progress, 2.2) * 155);
+                    letterRollTimeout = setTimeout(tickRoll, delay);
+                } else {
+                    letterEl.innerText = finalLetter;
+                    circleEl.classList.remove('rolling-letter', 'border-amber-200');
+                    circleEl.classList.add('scale-105', 'border-white');
+
+                    void letterEl.offsetWidth;
+                    letterEl.classList.add('letter-anim');
+
+                    setTimeout(() => {
+                        circleEl.classList.remove('scale-105', 'border-white');
+                        drawBtn.disabled = false;
+                        drawLabel.innerText = "Arvo Kirjain";
+                        isDrawingLetter = false;
+                    }, 300);
+                }
+            }
+
+            tickRoll();
         }
 
         function renderCategories() {
@@ -395,12 +433,12 @@
             const currentCats = rounds[currentRoundIndex];
             currentCats.forEach((catName, idx) => {
                 const card = document.createElement('div');
-                card.className = "category-card bg-slate-900/90 border-2 border-yellow-500/40 rounded-xl p-3.5 flex items-center gap-3 shadow-lg";
+                card.className = "category-card bg-slate-900/90 border-2 border-yellow-500/40 rounded-xl px-3 py-2 flex items-center gap-2.5 shadow-lg";
                 card.innerHTML = `
-                    <div class="w-8 h-8 rounded-full bg-yellow-500 text-slate-950 font-black flex items-center justify-center flex-shrink-0 shadow">
+                    <div class="w-7 h-7 rounded-full bg-yellow-500 text-slate-950 font-black text-xs flex items-center justify-center flex-shrink-0 shadow">
                         ${idx + 1}
                     </div>
-                    <span class="font-bold text-white text-sm md:text-base leading-snug">
+                    <span class="font-bold text-white text-xs md:text-sm leading-snug">
                         ${catName}
                     </span>
                 `;
@@ -486,9 +524,9 @@
             [3, 4, 5, 6].forEach(num => {
                 const btn = document.getElementById(`btnTeam${num}`);
                 if (num === count) {
-                    btn.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-yellow-500 border-yellow-400 text-slate-950";
+                    btn.className = "px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-yellow-500 border-yellow-400 text-slate-950";
                 } else {
-                    btn.className = "px-2.5 py-1 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950";
+                    btn.className = "px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950";
                 }
             });
 
@@ -501,16 +539,16 @@
 
             teams.forEach((team, idx) => {
                 const box = document.createElement('div');
-                box.className = "bg-slate-900/90 border border-yellow-500/60 rounded-xl p-2 flex items-center justify-between shadow";
+                box.className = "bg-slate-900/90 border border-yellow-500/60 rounded-xl px-2.5 py-1.5 flex items-center justify-between shadow";
                 box.innerHTML = `
-                    <div class="min-w-0 flex-1 mr-1">
+                    <div class="min-w-0 flex-1 mr-1.5">
                         <input type="text" value="${team.name}" onchange="updateTeamName(${idx}, this.value)" 
                             class="bg-transparent font-bold text-yellow-300 text-xs w-full focus:outline-none focus:bg-slate-800 rounded truncate" />
-                        <div class="text-sm md:text-base font-black text-white title-font leading-none mt-1">${team.score} p</div>
+                        <div class="text-xs md:text-sm font-black text-white title-font leading-none mt-0.5">${team.score} p</div>
                     </div>
                     <div class="flex flex-col gap-0.5 flex-shrink-0">
-                        <button onclick="modifyScore(${idx}, 1)" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px] px-2 py-0.5 rounded shadow font-mono">+1</button>
-                        <button onclick="modifyScore(${idx}, -1)" class="bg-red-800 hover:bg-red-700 text-yellow-300 font-bold text-[10px] px-2 py-0.5 rounded shadow font-mono">-1</button>
+                        <button onclick="modifyScore(${idx}, 1)" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px] px-1.5 py-0.5 rounded shadow font-mono">+1</button>
+                        <button onclick="modifyScore(${idx}, -1)" class="bg-red-800 hover:bg-red-700 text-yellow-300 font-bold text-[10px] px-1.5 py-0.5 rounded shadow font-mono">-1</button>
                     </div>
                 `;
                 container.appendChild(box);
