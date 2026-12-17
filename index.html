@@ -12,7 +12,7 @@
 
     <style>
         body {
-            background: radial-gradient(circle at center, #2d0c12 0%, #170609 60%, #090204 100%);
+            background: radial-gradient(circle at center, #3b1018 0%, #1e070b 60%, #0d0204 100%);
             font-family: 'Roboto', sans-serif;
             color: white;
             user-select: none;
@@ -21,7 +21,7 @@
         .snowflake {
             position: fixed;
             top: -20px;
-            color: rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.32);
             font-size: 1.1em;
             pointer-events: none;
             z-index: 1;
@@ -48,50 +48,55 @@
         .xmas-font { font-family: 'Mountains of Christmas', cursive; }
         .title-font { font-family: 'Montserrat', sans-serif; letter-spacing: 1px; }
         .gold-glow { text-shadow: 0 0 15px rgba(245, 158, 11, 0.7), 2px 2px 6px #000; }
+        .xmas-panel {
+            background: radial-gradient(circle at top, rgba(127, 29, 29, 0.42) 0%, rgba(24, 6, 10, 0.94) 65%, rgba(13, 2, 4, 0.98) 100%);
+        }
         .game-card {
+            background: linear-gradient(160deg, rgba(69, 10, 10, 0.92) 0%, rgba(24, 6, 10, 0.96) 65%, rgba(15, 35, 24, 0.85) 100%);
             transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
         }
         .game-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 0 22px rgba(250, 204, 21, 0.35);
-            border-color: rgba(250, 204, 21, 0.9);
+            box-shadow: 0 0 24px rgba(250, 204, 21, 0.35);
+            border-color: rgba(250, 204, 21, 0.95);
         }
     </style>
 </head>
 <body class="min-h-screen lg:h-screen flex flex-col justify-between relative lg:overflow-hidden">
 
     <!-- TERVETULONÄKYMÄ -->
-    <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-between p-6 text-center">
+    <div id="welcomeOverlay" class="fixed inset-0 z-50 xmas-panel backdrop-blur-md flex flex-col items-center justify-between p-6 text-center">
         <div class="w-full max-w-6xl flex justify-between items-center">
-            <span class="text-xs md:text-sm font-bold text-yellow-300/90 xmas-font">
-                Laanilan Lukio &bull; Pikkujoulut 2026
+            <span class="text-sm md:text-base font-bold text-yellow-300 xmas-font gold-glow flex items-center gap-1.5">
+                <i class="fa-solid fa-holly-berry text-red-500 text-xs"></i>
+                <span>Laanilan Lukio &bull; Pikkujoulut 2026</span>
             </span>
             <div class="flex items-center gap-2">
                 <button type="button" onclick="openStageModal()" class="px-3 py-1.5 bg-red-900 hover:bg-red-800 text-yellow-200 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5 border border-yellow-400/60">
                     <i class="fa-solid fa-users-rectangle"></i>
                     <span>Lavakartta</span>
                 </button>
-                <button type="button" onclick="openProgramModal()" class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
+                <button type="button" onclick="openProgramModal()" class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5 border border-yellow-200">
                     <i class="fa-solid fa-clipboard-list"></i>
                     <span>Ohjelma</span>
                 </button>
             </div>
         </div>
 
-        <div class="max-w-2xl mx-auto my-auto flex flex-col items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-yellow-500/20 border-2 border-yellow-400/70 flex items-center justify-center shadow-xl">
+        <div class="max-w-2xl mx-auto my-auto flex flex-col items-center gap-4 bg-red-950/60 border-2 border-yellow-500/75 rounded-3xl px-8 py-8 shadow-2xl">
+            <div class="w-16 h-16 rounded-2xl bg-red-900/90 border-2 border-yellow-400 flex items-center justify-center shadow-[0_0_20px_rgba(250,204,21,0.35)]">
                 <i class="fa-solid fa-holly-berry text-yellow-400 text-3xl"></i>
             </div>
             <h2 class="text-2xl md:text-4xl title-font font-black text-yellow-300 uppercase gold-glow">
                 Tervetuloa Laanilan pikkujouluihin
             </h2>
-            <p class="text-sm md:text-base text-rose-200/85">
+            <p class="text-xl md:text-2xl text-yellow-200 xmas-font font-bold gold-glow">
                 Opiskelijakunnan hallitus
             </p>
         </div>
 
         <div class="pb-2">
-            <button type="button" onclick="enterMenu()" class="px-5 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-xs md:text-sm uppercase tracking-wider rounded-xl shadow-lg transition active:scale-95">
+            <button type="button" onclick="enterMenu()" class="px-6 py-2.5 bg-gradient-to-r from-yellow-500 via-yellow-400 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-slate-950 font-black text-xs md:text-sm uppercase tracking-wider rounded-xl shadow-xl border border-yellow-200 transition active:scale-95">
                 Siirry valikkoon
             </button>
         </div>
@@ -167,18 +172,19 @@
     <div id="snowContainer" aria-hidden="true"></div>
 
     <!-- HEADER -->
-    <header class="bg-gradient-to-r from-red-950 via-slate-950 to-red-950 border-b-2 border-yellow-500/80 py-2.5 px-5 shadow-2xl relative z-20 flex flex-wrap justify-between items-center gap-3 flex-shrink-0">
+    <header class="bg-gradient-to-r from-red-950 via-emerald-950/85 to-red-950 border-b-2 border-yellow-500/80 py-2.5 px-5 shadow-2xl relative z-20 flex flex-wrap justify-between items-center gap-3 flex-shrink-0">
         <div class="flex items-center space-x-3">
-            <div class="bg-yellow-500/20 p-1.5 rounded-xl border border-yellow-400/50 flex items-center justify-center">
+            <div class="bg-yellow-500/20 p-1.5 rounded-xl border border-yellow-400/60 flex items-center justify-center">
                 <i class="fa-solid fa-snowflake text-yellow-400 text-xl md:text-2xl"></i>
             </div>
             <div>
                 <h1 class="text-lg md:text-xl title-font font-black text-yellow-400 tracking-wider uppercase leading-none gold-glow">
                     PELIVALIKKO
                 </h1>
-                <div class="text-xs text-rose-200/80 font-bold xmas-font flex items-center gap-1.5 leading-tight mt-0.5">
+                <div class="text-xs md:text-sm text-yellow-200 font-bold xmas-font flex items-center gap-1.5 leading-tight mt-0.5 gold-glow">
                     <i class="fa-solid fa-holly-berry text-red-500 text-[10px]"></i>
                     <span>Laanilan Lukio &bull; Pikkujoulut 2026</span>
+                    <i class="fa-solid fa-holly-berry text-red-500 text-[10px]"></i>
                 </div>
             </div>
         </div>
@@ -195,78 +201,83 @@
         </div>
     </header>
 
-    <!-- MAIN GAME CARDS -->
+    <!-- MAIN GAME CARDS (3 YLÄPUOLELLA, 2 ALAPUOLELLA) -->
     <main class="flex-grow max-w-6xl mx-auto w-full px-4 py-4 relative z-20 flex items-center justify-center">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
-            <a href="jeopardy.html" class="game-card bg-gradient-to-b from-slate-900/95 to-red-950/90 border-2 border-yellow-500/50 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 w-full">
+            <!-- Rivi 1: Kortti 1 -->
+            <a href="jeopardy.html" class="game-card border-2 border-yellow-500/65 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-xl lg:col-span-2">
                 <div class="flex items-center justify-between">
-                    <span class="w-11 h-11 rounded-xl bg-yellow-500/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-xl">
+                    <span class="w-11 h-11 rounded-xl bg-yellow-500/20 border border-yellow-400/70 flex items-center justify-center text-yellow-400 text-xl">
                         <i class="fa-solid fa-trophy"></i>
                     </span>
                     <span class="text-xs font-black text-yellow-300 uppercase tracking-wider">Avaa peli <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
                 <div>
-                    <h2 class="text-lg font-black text-white title-font uppercase">Jeopardy!</h2>
-                    <p class="text-xs text-rose-200/80 mt-1">Tiimikisa viidellä kategorialla ja ajastimella.</p>
+                    <h2 class="text-lg font-black text-yellow-300 title-font uppercase gold-glow">Jeopardy!</h2>
+                    <p class="text-xs text-rose-100/85 mt-1">Tiimikisa viidellä kategorialla ja ajastimella.</p>
                 </div>
             </a>
 
-            <a href="timo.html" class="game-card bg-gradient-to-b from-slate-900/95 to-red-950/90 border-2 border-yellow-500/50 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-xl">
+            <!-- Rivi 1: Kortti 2 -->
+            <a href="timo.html" class="game-card border-2 border-yellow-500/65 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-xl lg:col-span-2">
                 <div class="flex items-center justify-between">
-                    <span class="w-11 h-11 rounded-xl bg-yellow-500/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-xl">
+                    <span class="w-11 h-11 rounded-xl bg-yellow-500/20 border border-yellow-400/70 flex items-center justify-center text-yellow-400 text-xl">
                         <i class="fa-solid fa-scale-balanced"></i>
                     </span>
                     <span class="text-xs font-black text-yellow-300 uppercase tracking-wider">Avaa peli <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
                 <div>
-                    <h2 class="text-lg font-black text-white title-font uppercase">Kaikki vs. Timo</h2>
-                    <p class="text-xs text-rose-200/80 mt-1">Yleisön ja Timon arviot vastakkain.</p>
+                    <h2 class="text-lg font-black text-yellow-300 title-font uppercase gold-glow">Kaikki vs. Timo</h2>
+                    <p class="text-xs text-rose-100/85 mt-1">Yleisön ja Timon arviot vastakkain.</p>
                 </div>
             </a>
 
-            <a href="scattergories.html" class="game-card bg-gradient-to-b from-slate-900/95 to-emerald-950/90 border-2 border-yellow-500/50 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-xl">
+            <!-- Rivi 1: Kortti 3 -->
+            <a href="scattergories.html" class="game-card border-2 border-yellow-500/65 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-xl lg:col-span-2">
                 <div class="flex items-center justify-between">
-                    <span class="w-11 h-11 rounded-xl bg-yellow-500/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-xl">
+                    <span class="w-11 h-11 rounded-xl bg-yellow-500/20 border border-yellow-400/70 flex items-center justify-center text-yellow-400 text-xl">
                         <i class="fa-solid fa-arrows-spin"></i>
                     </span>
                     <span class="text-xs font-black text-yellow-300 uppercase tracking-wider">Avaa peli <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
                 <div>
-                    <h2 class="text-lg font-black text-white title-font uppercase">Scattergories</h2>
-                    <p class="text-xs text-emerald-200/80 mt-1">Kirjainarvonta, kategoriat ja kierrosaika.</p>
+                    <h2 class="text-lg font-black text-yellow-300 title-font uppercase gold-glow">Scattergories</h2>
+                    <p class="text-xs text-rose-100/85 mt-1">Kirjainarvonta, kategoriat ja kierrosaika.</p>
                 </div>
             </a>
 
-            <a href="bingo.html" class="game-card bg-gradient-to-b from-slate-900/95 to-rose-950/90 border-2 border-yellow-500/50 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-xl">
+            <!-- Rivi 2: Kortti 4 -->
+            <a href="bingo.html" class="game-card border-2 border-yellow-500/65 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-xl lg:col-span-2 lg:col-start-2">
                 <div class="flex items-center justify-between">
-                    <span class="w-11 h-11 rounded-xl bg-yellow-500/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-xl">
+                    <span class="w-11 h-11 rounded-xl bg-yellow-500/20 border border-yellow-400/70 flex items-center justify-center text-yellow-400 text-xl">
                         <i class="fa-solid fa-ticket"></i>
                     </span>
                     <span class="text-xs font-black text-yellow-300 uppercase tracking-wider">Avaa peli <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
                 <div>
-                    <h2 class="text-lg font-black text-white title-font uppercase">Pikkujoulu Bingo</h2>
-                    <p class="text-xs text-rose-200/80 mt-1">Bingoruutujen arvonta ja merkkaus.</p>
+                    <h2 class="text-lg font-black text-yellow-300 title-font uppercase gold-glow">Pikkujoulu Bingo</h2>
+                    <p class="text-xs text-rose-100/85 mt-1">Bingoruutujen arvonta ja merkkaus.</p>
                 </div>
             </a>
 
-            <a href="impostor.html" class="game-card bg-gradient-to-b from-slate-900/95 to-amber-950/90 border-2 border-yellow-500/50 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-xl sm:col-span-2 lg:col-span-2">
+            <!-- Rivi 2: Kortti 5 -->
+            <a href="impostor.html" class="game-card border-2 border-yellow-500/65 rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-xl sm:col-span-2 lg:col-span-2">
                 <div class="flex items-center justify-between">
-                    <span class="w-11 h-11 rounded-xl bg-yellow-500/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-xl">
+                    <span class="w-11 h-11 rounded-xl bg-yellow-500/20 border border-yellow-400/70 flex items-center justify-center text-yellow-400 text-xl">
                         <i class="fa-solid fa-user-secret"></i>
                     </span>
                     <span class="text-xs font-black text-yellow-300 uppercase tracking-wider">Avaa peli <i class="fa-solid fa-arrow-right ml-1"></i></span>
                 </div>
                 <div>
-                    <h2 class="text-lg font-black text-white title-font uppercase">Impostor-peli</h2>
-                    <p class="text-xs text-amber-200/80 mt-1">Salaisten sanojen arvonta kierroksille.</p>
+                    <h2 class="text-lg font-black text-yellow-300 title-font uppercase gold-glow">Impostor-peli</h2>
+                    <p class="text-xs text-rose-100/85 mt-1">Salaisten sanojen arvonta kierroksille.</p>
                 </div>
             </a>
         </div>
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-gradient-to-r from-red-950 via-slate-950 to-red-950 border-t-2 border-yellow-500/80 py-2 px-4 text-center text-xs text-rose-200/70 relative z-20 flex-shrink-0">
+    <footer class="bg-gradient-to-r from-red-950 via-emerald-950/85 to-red-950 border-t-2 border-yellow-500/80 py-2 px-4 text-center text-xs text-yellow-200/80 relative z-20 flex-shrink-0">
         Laanilan Lukio &bull; Pikkujoulut 2026
     </footer>
 
