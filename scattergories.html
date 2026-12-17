@@ -83,10 +83,16 @@
                 <i class="fa-solid fa-arrow-left"></i>
                 <span>Takaisin valikkoon</span>
             </a>
-            <button onclick="openProgramModal()" class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
-                <i class="fa-solid fa-clipboard-list"></i>
-                <span>Ohjelma</span>
-            </button>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="openStageModal()" class="px-3 py-1.5 bg-emerald-900 hover:bg-emerald-800 text-yellow-200 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5 border border-yellow-400/60">
+                    <i class="fa-solid fa-users-rectangle"></i>
+                    <span>Lavakartta</span>
+                </button>
+                <button type="button" onclick="openProgramModal()" class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Ohjelma</span>
+                </button>
+            </div>
         </div>
 
         <div class="max-w-2xl mx-auto my-auto flex flex-col items-center gap-4">
@@ -102,7 +108,7 @@
         </div>
 
         <div class="pb-2">
-            <button onclick="enterGame()" class="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-xs md:text-sm rounded-xl shadow-lg transition active:scale-95">
+            <button type="button" onclick="enterGame()" class="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-xs md:text-sm rounded-xl shadow-lg transition active:scale-95">
                 Siirry pelaamaan
             </button>
         </div>
@@ -111,21 +117,67 @@
     <!-- OHJELMANUMEROTAULU -->
     <div id="programModal" onclick="if(event.target === this) closeProgramModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-gradient-to-b from-emerald-950 via-slate-950 to-red-950/90 border-2 border-yellow-400 rounded-2xl max-w-3xl w-full p-5 shadow-2xl relative flex flex-col">
-            <div class="flex justify-between items-center border-b border-yellow-500/40 pb-3 mb-3.5">
+            <div class="flex justify-between items-center border-b border-yellow-500/40 pb-2.5 mb-3">
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-clipboard-list text-yellow-400 text-xl"></i>
                     <h2 class="text-lg md:text-2xl title-font font-black text-yellow-300 uppercase gold-glow">
                         Ohjelmanumerot
                     </h2>
                 </div>
-                <button onclick="closeProgramModal()" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-red-900/80 border border-yellow-500/50 text-yellow-300 flex items-center justify-center transition" aria-label="Sulje">
+                <button type="button" onclick="closeProgramModal()" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-red-900/80 border border-yellow-500/50 text-yellow-300 flex items-center justify-center transition" aria-label="Sulje">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <div id="programList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-            <div class="mt-3.5 pt-3 border-t border-yellow-500/30 flex justify-end">
-                <button onclick="closeProgramModal()" class="px-5 py-2 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow transition">
+            <div id="programList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+            <div class="mt-3 pt-2.5 border-t border-yellow-500/30 flex justify-end">
+                <button type="button" onclick="closeProgramModal()" class="px-5 py-2 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow transition">
                     Sulje taulu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAVAKARTTA / TIIMIEN SIJOITTELU -->
+    <div id="stageModal" onclick="if(event.target === this) closeStageModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-emerald-950 via-slate-950 to-red-950/90 border-2 border-yellow-400 rounded-2xl max-w-3xl w-full p-5 shadow-2xl relative flex flex-col">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-yellow-500/40 pb-2.5 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-users-rectangle text-yellow-400 text-xl"></i>
+                    <h2 class="text-lg md:text-2xl title-font font-black text-yellow-300 uppercase gold-glow">
+                        Tiimien sijoittuminen lavalle
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 bg-slate-900/90 px-2 py-1 rounded-xl border border-yellow-500/40">
+                        <span class="text-[10px] font-black text-yellow-400 uppercase tracking-wider mr-1">Tiimit:</span>
+                        <button type="button" onclick="setTeamCount(3)" id="stageBtnTeam3" class="px-2 py-0.5 text-xs font-bold rounded-lg border bg-slate-800 border-yellow-500/40 text-yellow-300 transition">3</button>
+                        <button type="button" onclick="setTeamCount(4)" id="stageBtnTeam4" class="px-2 py-0.5 text-xs font-bold rounded-lg border bg-yellow-500 border-yellow-400 text-slate-950 transition">4</button>
+                        <button type="button" onclick="setTeamCount(5)" id="stageBtnTeam5" class="px-2 py-0.5 text-xs font-bold rounded-lg border bg-slate-800 border-yellow-500/40 text-yellow-300 transition">5</button>
+                        <button type="button" onclick="setTeamCount(6)" id="stageBtnTeam6" class="px-2 py-0.5 text-xs font-bold rounded-lg border bg-slate-800 border-yellow-500/40 text-yellow-300 transition">6</button>
+                    </div>
+                    <button type="button" onclick="closeStageModal()" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-red-900/80 border border-yellow-500/50 text-yellow-300 flex items-center justify-center transition" aria-label="Sulje">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative w-full h-[330px] md:h-[370px] bg-slate-950/90 border-4 border-yellow-400/90 rounded-2xl p-4 flex flex-col justify-between overflow-hidden shadow-inner">
+                <div class="mx-auto px-8 py-1.5 bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-500 text-slate-950 font-black text-xs md:text-sm uppercase tracking-widest rounded-b-xl border-x-2 border-b-2 border-yellow-200 shadow-lg -mt-4">
+                    Valkokangas
+                </div>
+
+                <div id="stageLayoutArea" class="flex-grow flex flex-col justify-between py-3 px-4 md:px-10">
+                    <!-- Generoidaan JS:llä -->
+                </div>
+
+                <div class="mx-auto px-8 py-1.5 bg-emerald-900/90 text-yellow-200 font-black text-xs md:text-sm uppercase tracking-widest rounded-t-xl border-x-2 border-t-2 border-yellow-400/70 shadow-lg -mb-4">
+                    Yleisö
+                </div>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-yellow-500/30 flex justify-end">
+                <button type="button" onclick="closeStageModal()" class="px-5 py-2 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow transition">
+                    Sulje kartta
                 </button>
             </div>
         </div>
@@ -155,20 +207,25 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="openProgramModal()" class="px-3 py-1 bg-yellow-500 hover:bg-yellow-400 text-slate-950 border border-yellow-200 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
+            <button type="button" onclick="openStageModal()" class="px-3 py-1 bg-emerald-900 hover:bg-emerald-800 text-yellow-200 border border-yellow-400/60 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-users-rectangle"></i>
+                <span>Lavakartta</span>
+            </button>
+
+            <button type="button" onclick="openProgramModal()" class="px-3 py-1 bg-yellow-500 hover:bg-yellow-400 text-slate-950 border border-yellow-200 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
                 <i class="fa-solid fa-clipboard-list"></i>
                 <span>Ohjelma</span>
             </button>
 
             <div class="flex items-center space-x-1 bg-slate-900/80 p-1 rounded-xl border border-yellow-500/40">
                 <span class="text-[10px] uppercase font-bold text-yellow-400/80 px-1.5 tracking-widest">TIIMIT:</span>
-                <button onclick="setTeamCount(3)" id="btnTeam3" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">3</button>
-                <button onclick="setTeamCount(4)" id="btnTeam4" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-yellow-500 border-yellow-400 text-slate-950">4</button>
-                <button onclick="setTeamCount(5)" id="btnTeam5" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">5</button>
-                <button onclick="setTeamCount(6)" id="btnTeam6" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">6</button>
+                <button type="button" onclick="setTeamCount(3)" id="btnTeam3" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">3</button>
+                <button type="button" onclick="setTeamCount(4)" id="btnTeam4" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-yellow-500 border-yellow-400 text-slate-950">4</button>
+                <button type="button" onclick="setTeamCount(5)" id="btnTeam5" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">5</button>
+                <button type="button" onclick="setTeamCount(6)" id="btnTeam6" class="px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950">6</button>
             </div>
 
-            <button onclick="resetAllScores()" class="px-3 py-1 bg-red-950/90 hover:bg-red-900 text-red-200 border border-red-500/50 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow transition">
+            <button type="button" onclick="resetAllScores()" class="px-3 py-1 bg-red-950/90 hover:bg-red-900 text-red-200 border border-red-500/50 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow transition">
                 <i class="fa-solid fa-rotate-left"></i> Nollaa Pisteet
             </button>
         </div>
@@ -193,7 +250,7 @@
                 </div>
 
                 <div class="w-full">
-                    <button id="drawLetterBtn" onclick="drawLetter()" class="w-full py-2.5 bg-gradient-to-r from-yellow-500 via-yellow-400 to-amber-500 hover:from-yellow-400 hover:to-amber-400 disabled:opacity-60 text-slate-950 title-font font-black text-sm md:text-base rounded-xl shadow-xl border border-yellow-200 transition active:scale-95 flex items-center justify-center gap-2 uppercase tracking-wider">
+                    <button type="button" id="drawLetterBtn" onclick="drawLetter()" class="w-full py-2.5 bg-gradient-to-r from-yellow-500 via-yellow-400 to-amber-500 hover:from-yellow-400 hover:to-amber-400 disabled:opacity-60 text-slate-950 title-font font-black text-sm md:text-base rounded-xl shadow-xl border border-yellow-200 transition active:scale-95 flex items-center justify-center gap-2 uppercase tracking-wider">
                         <i class="fa-solid fa-dice"></i> <span id="drawLetterLabel">Arvo Kirjain</span>
                     </button>
                     <p class="text-[10px] text-emerald-300/70 mt-1">
@@ -220,25 +277,25 @@
                     </div>
 
                     <div class="flex flex-wrap justify-center gap-2">
-                        <button onclick="startTimer(60)" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-lg shadow border border-emerald-400 transition">60 s</button>
-                        <button onclick="startTimer(90)" class="px-3 py-1.5 bg-yellow-600 hover:bg-yellow-500 text-white font-bold text-xs rounded-lg shadow border border-yellow-300 transition">90 s</button>
-                        <button onclick="startTimer(120)" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-lg shadow border border-amber-300 transition">2 min</button>
-                        <button onclick="stopTimer()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs rounded-lg shadow border border-slate-400 transition">Pysäytä</button>
-                        <button onclick="resetTimer()" class="px-3 py-1.5 bg-red-800 hover:bg-red-700 text-white font-bold text-xs rounded-lg shadow border border-red-400 transition flex items-center gap-1">
+                        <button type="button" onclick="startTimer(60)" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-lg shadow border border-emerald-400 transition">60 s</button>
+                        <button type="button" onclick="startTimer(90)" class="px-3 py-1.5 bg-yellow-600 hover:bg-yellow-500 text-white font-bold text-xs rounded-lg shadow border border-yellow-300 transition">90 s</button>
+                        <button type="button" onclick="startTimer(120)" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-lg shadow border border-amber-300 transition">2 min</button>
+                        <button type="button" onclick="stopTimer()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs rounded-lg shadow border border-slate-400 transition">Pysäytä</button>
+                        <button type="button" onclick="resetTimer()" class="px-3 py-1.5 bg-red-800 hover:bg-red-700 text-white font-bold text-xs rounded-lg shadow border border-red-400 transition flex items-center gap-1">
                             <i class="fa-solid fa-rotate-left"></i> Nollaa
                         </button>
                     </div>
                 </div>
 
                 <div class="bg-emerald-950/80 border border-yellow-500/50 rounded-xl px-3.5 py-2 shadow-xl backdrop-blur-md flex justify-between items-center">
-                    <button onclick="prevRound()" class="w-8 h-8 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black flex items-center justify-center shadow transition active:scale-95">
+                    <button type="button" onclick="prevRound()" class="w-8 h-8 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black flex items-center justify-center shadow transition active:scale-95">
                         <i class="fa-solid fa-chevron-left text-sm"></i>
                     </button>
                     <div class="text-center">
                         <span class="text-[9px] uppercase font-bold text-yellow-400/80 tracking-widest block leading-none">KATEGORIALISTA</span>
                         <span id="currentRoundTitle" class="text-sm md:text-base font-black text-white title-font leading-tight">Kierros 1 / 4</span>
                     </div>
-                    <button onclick="nextRound()" class="w-8 h-8 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black flex items-center justify-center shadow transition active:scale-95">
+                    <button type="button" onclick="nextRound()" class="w-8 h-8 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-full font-black flex items-center justify-center shadow transition active:scale-95">
                         <i class="fa-solid fa-chevron-right text-sm"></i>
                     </button>
                 </div>
@@ -251,43 +308,38 @@
                 6 Kategoriaa Kierroksella:
             </h2>
             
-            <div id="categoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                <!-- Kategoriat generoidaan JS:llä -->
-            </div>
+            <div id="categoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
 
     </main>
 
     <!-- SCOREBOARD FOOTER -->
     <footer class="bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-950 border-t-2 border-yellow-500/80 py-2 px-4 shadow-2xl relative z-20 flex-shrink-0">
-        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2" id="scoreboard">
-            <!-- Joukkuelaatikot generoidaan JS:llä -->
-        </div>
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2" id="scoreboard"></div>
     </footer>
 
     <script>
-        // MUOKKAA OHJELMANUMEROT TÄSTÄ:
-       const PROGRAM_ITEMS = [
-    "Jeopardy",
-    "Missä Timo, Jarkko ja Make?",
-    "Välibingo ja -diplomit",
-    "Kaikki vs Timo",
-    "Välibingo ja -diplomit",
-    "Kahoot!",
-    "Liikunnallinen leikki",
-    "Välibingo ja -diplomit",
-    "Tuolileikki",
-    "Scattergories",
-    "Välibingo",
-    "Impostor-peli"
-];
+        const PROGRAM_ITEMS = [
+            "Jeopardy",
+            "Missä Timo, Jarkko ja Make?",
+            "Välibingo ja -diplomit",
+            "Kaikki vs Timo",
+            "Välibingo ja -diplomit",
+            "Kahoot!",
+            "Liikunnallinen leikki",
+            "Välibingo ja -diplomit",
+            "Tuolileikki",
+            "Scattergories",
+            "Välibingo",
+            "Impostor-peli"
+        ];
 
         function openProgramModal() {
             const list = document.getElementById('programList');
             if (list) {
                 list.innerHTML = PROGRAM_ITEMS.map((item, idx) => `
-                    <div class="bg-slate-900/90 border border-yellow-500/35 rounded-xl px-3 py-2 flex items-center gap-2.5 shadow">
-                        <span class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 text-slate-950 font-black text-xs flex items-center justify-center flex-shrink-0 shadow">
+                    <div class="bg-slate-900/90 border border-yellow-500/35 rounded-xl px-3 py-1.5 flex items-center gap-2.5 shadow">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 text-slate-950 font-black text-xs flex items-center justify-center flex-shrink-0 shadow">
                             ${idx + 1}
                         </span>
                         <span class="text-xs md:text-sm font-bold text-white leading-tight">${item}</span>
@@ -305,10 +357,57 @@
             modal.classList.remove('flex');
         }
 
+        function renderStageSpot(teamObj, numberLabel, labelBelow = true) {
+            const nameText = teamObj ? teamObj.name : `Tiimi ${numberLabel}`;
+            return `
+                <div class="flex flex-col items-center gap-1.5">
+                    ${!labelBelow ? `<span class="text-xs md:text-sm font-black text-yellow-300 bg-slate-900/90 px-2.5 py-0.5 rounded-lg border border-yellow-500/40">${nameText}</span>` : ''}
+                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-emerald-800 to-emerald-950 border-4 border-yellow-400 shadow-[0_0_18px_rgba(250,204,21,0.45)] flex items-center justify-center">
+                        <span class="text-xl md:text-2xl font-black text-yellow-300 title-font">${numberLabel}</span>
+                    </div>
+                    ${labelBelow ? `<span class="text-xs md:text-sm font-black text-yellow-300 bg-slate-900/90 px-2.5 py-0.5 rounded-lg border border-yellow-500/40">${nameText}</span>` : ''}
+                </div>
+            `;
+        }
+
+        function renderStageLayout() {
+            const area = document.getElementById('stageLayoutArea');
+            if (!area) return;
+            const count = teams.length;
+
+            const topRow = count >= 4
+                ? `<div class="flex justify-between items-center">${renderStageSpot(teams[2], 3, true)}${renderStageSpot(teams[3], 4, true)}</div>`
+                : `<div class="flex justify-center items-center">${renderStageSpot(teams[2], 3, true)}</div>`;
+
+            let midRow = '';
+            if (count === 5) {
+                midRow = `<div class="flex justify-center items-center">${renderStageSpot(teams[4], 5, true)}</div>`;
+            } else if (count === 6) {
+                midRow = `<div class="flex justify-between items-center px-6 md:px-14">${renderStageSpot(teams[4], 5, true)}${renderStageSpot(teams[5], 6, true)}</div>`;
+            }
+
+            const bottomRow = `<div class="flex justify-between items-center">${renderStageSpot(teams[0], 1, false)}${renderStageSpot(teams[1], 2, false)}</div>`;
+
+            area.innerHTML = `${topRow}${midRow}${bottomRow}`;
+        }
+
+        function openStageModal() {
+            renderStageLayout();
+            const modal = document.getElementById('stageModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeStageModal() {
+            const modal = document.getElementById('stageModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
         document.addEventListener('keydown', (e) => {
             if (e.code === 'Escape') {
-                const modal = document.getElementById('programModal');
-                if (modal && !modal.classList.contains('hidden')) closeProgramModal();
+                closeProgramModal();
+                closeStageModal();
             }
         });
 
@@ -318,38 +417,10 @@
         let letterRollTimeout = null;
 
         const rounds = [
-            [
-                "Kategoria 1",
-                "Kategoria 2",
-                "Kategoria 3",
-                "Kategoria 4",
-                "Kategoria 5",
-                "Kategoria 6"
-            ],
-            [
-                "Kategoria 2.1",
-                "Kategoria 2.2",
-                "Kategoria 2.3",
-                "Kategoria 2.4",
-                "Kategoria 2.5",
-                "Kategoria 2.6"
-            ],
-            [
-                "Kategoria 3.1",
-                "Kategoria 3.2",
-                "Kategoria 3.3",
-                "Kategoria 3.4",
-                "Kategoria 3.5",
-                "Kategoria 3.6"
-            ],
-            [
-                "Kategoria 4.1",
-                "Kategoria 4.2",
-                "Kategoria 4.3",
-                "Kategoria 4.4",
-                "Kategoria 4.5",
-                "Kategoria 4.6"
-            ]
+            ["Kategoria 1", "Kategoria 2", "Kategoria 3", "Kategoria 4", "Kategoria 5", "Kategoria 6"],
+            ["Kategoria 2.1", "Kategoria 2.2", "Kategoria 2.3", "Kategoria 2.4", "Kategoria 2.5", "Kategoria 2.6"],
+            ["Kategoria 3.1", "Kategoria 3.2", "Kategoria 3.3", "Kategoria 3.4", "Kategoria 3.5", "Kategoria 3.6"],
+            ["Kategoria 4.1", "Kategoria 4.2", "Kategoria 4.3", "Kategoria 4.4", "Kategoria 4.5", "Kategoria 4.6"]
         ];
 
         let currentRoundIndex = 0;
@@ -367,7 +438,10 @@
 
         function enterGame() {
             const overlay = document.getElementById('welcomeOverlay');
-            if (overlay) overlay.classList.add('hidden');
+            if (overlay) {
+                overlay.classList.add('hidden');
+                overlay.style.display = 'none';
+            }
         }
 
         function drawLetter() {
@@ -527,14 +601,21 @@
 
             [3, 4, 5, 6].forEach(num => {
                 const btn = document.getElementById(`btnTeam${num}`);
-                if (num === count) {
-                    btn.className = "px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-yellow-500 border-yellow-400 text-slate-950";
-                } else {
-                    btn.className = "px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950";
+                const stageBtn = document.getElementById(`stageBtnTeam${num}`);
+                if (btn) {
+                    btn.className = num === count
+                        ? "px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-yellow-500 border-yellow-400 text-slate-950"
+                        : "px-2 py-0.5 text-xs font-bold rounded-lg transition border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950";
+                }
+                if (stageBtn) {
+                    stageBtn.className = num === count
+                        ? "px-2 py-0.5 text-xs font-bold rounded-lg border bg-yellow-500 border-yellow-400 text-slate-950 transition"
+                        : "px-2 py-0.5 text-xs font-bold rounded-lg border bg-slate-800 border-yellow-500/40 text-yellow-300 hover:bg-yellow-500 hover:text-slate-950 transition";
                 }
             });
 
             renderScoreboard();
+            renderStageLayout();
         }
 
         function renderScoreboard() {
@@ -551,8 +632,8 @@
                         <div class="text-xs md:text-sm font-black text-white title-font leading-none mt-0.5">${team.score} p</div>
                     </div>
                     <div class="flex flex-col gap-0.5 flex-shrink-0">
-                        <button onclick="modifyScore(${idx}, 1)" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px] px-1.5 py-0.5 rounded shadow font-mono">+1</button>
-                        <button onclick="modifyScore(${idx}, -1)" class="bg-red-800 hover:bg-red-700 text-yellow-300 font-bold text-[10px] px-1.5 py-0.5 rounded shadow font-mono">-1</button>
+                        <button type="button" onclick="modifyScore(${idx}, 1)" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px] px-1.5 py-0.5 rounded shadow font-mono">+1</button>
+                        <button type="button" onclick="modifyScore(${idx}, -1)" class="bg-red-800 hover:bg-red-700 text-yellow-300 font-bold text-[10px] px-1.5 py-0.5 rounded shadow font-mono">-1</button>
                     </div>
                 `;
                 container.appendChild(box);
@@ -567,6 +648,7 @@
         function updateTeamName(idx, name) {
             teams[idx].name = name || `Joukkue ${idx + 1}`;
             renderScoreboard();
+            renderStageLayout();
         }
 
         function resetAllScores() {
@@ -627,6 +709,7 @@
         window.onload = function() {
             renderCategories();
             renderScoreboard();
+            renderStageLayout();
             updateTimerDisplay();
             createMixedDecorations();
         };
