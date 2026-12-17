@@ -98,7 +98,7 @@
                 <i class="fa-solid fa-trophy text-yellow-400 text-3xl"></i>
             </div>
             <h2 class="text-2xl md:text-4xl title-font font-black text-yellow-300 uppercase gold-glow">
-                Tervetuloa pelaamaan Jeopardy-peliä!
+                Tervetuloa pelaamaan Jeopardya!
             </h2>
             <p class="text-sm md:text-base text-emerald-200/90">
                 Laanilan Lukio &bull; Pikkujoulut 2026
@@ -342,7 +342,10 @@
 
         function enterGame() {
             const overlay = document.getElementById('welcomeOverlay');
-            if (overlay) overlay.classList.add('hidden');
+            if (overlay) {
+                overlay.classList.add('hidden');
+                overlay.style.display = 'none';
+            }
         }
 
         function setTeamCount(count) {
