@@ -570,6 +570,94 @@
             padding: 25px;
             box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
         }
+
+        /* Kelluva videoikkuna, jonka takaa peli näkyy */
+        #video-modal {
+            background: rgba(5, 17, 11, 0.56);
+            backdrop-filter: blur(3px);
+        }
+        .video-modal-content {
+            width: min(64vw, 860px);
+            max-width: 92vw;
+            max-height: 82vh;
+            padding: 18px 22px;
+            border: 2.5px solid #fde047;
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), 0 0 30px rgba(251, 191, 36, 0.25);
+        }
+        .video-btn-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .video-pick-btn {
+            background: rgba(12, 34, 24, 0.88);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fef3c7;
+            padding: 7px 6px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+        .video-pick-btn:hover:not(:disabled) {
+            background: rgba(153, 27, 27, 0.75);
+            border-color: #fde047;
+            color: #ffffff;
+        }
+        .video-pick-btn.is-current-q {
+            border: 2px solid #4ade80;
+            background: rgba(20, 83, 45, 0.88);
+            color: #dcfce7;
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.35);
+        }
+        .video-pick-btn.is-selected {
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            border-color: #fef9c3;
+            color: #2b0902;
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.5);
+        }
+        .video-pick-btn.is-empty {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+        .v-mark {
+            font-size: 12px;
+            line-height: 1;
+        }
+        .video-stage-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 52vh;
+            background: #020805;
+            border: 1.5px solid rgba(251, 191, 36, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        #modal-video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000000;
+            display: none;
+        }
+        .video-placeholder-msg {
+            color: #fde68a;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 16px;
+            text-align: center;
+        }
+
         .program-modal-content {
             max-width: 780px;
             border-color: #fde047;
@@ -962,6 +1050,21 @@
     </div>
 </div>
 
+<!-- VIDEOIKKUNA -->
+<div class="modal" id="video-modal" onclick="if(event.target === this) closeVideoModal()">
+    <div class="modal-content video-modal-content">
+        <div class="modal-header" style="margin-bottom:10px; padding-bottom:8px;">
+            <h2 style="font-size:19px;">🎬 Kysymysvideot <span id="video-active-label" style="font-size:14px; color:#86efac; font-weight:700;"></span></h2>
+            <button type="button" class="icon-btn" onclick="closeVideoModal()">✖ Sulje</button>
+        </div>
+        <div class="video-btn-grid" id="video-picker-buttons"></div>
+        <div class="video-stage-wrap">
+            <video id="modal-video" controls playsinline preload="metadata"></video>
+            <div class="video-placeholder-msg" id="video-placeholder-msg">Valitse video yläpuolelta.</div>
+        </div>
+    </div>
+</div>
+
 <canvas id="snow-canvas"></canvas>
 
 <div class="container">
@@ -984,6 +1087,7 @@
         <div class="header-btns">
             <button type="button" class="stage-btn" onclick="openStageModal()">🎭 Lavakartta</button>
             <button type="button" class="program-btn" onclick="openProgramModal()">📋 Ohjelma</button>
+            <button type="button" class="icon-btn" onclick="openVideoModal()">🎬 Videot</button>
             <button type="button" class="icon-btn" onclick="openQrModal()">📱 QR-koodi</button>
             <button type="button" class="icon-btn" onclick="fetchFromSheetUrl(true)">📥 Hae Sheetsistä</button>
             <button type="button" class="icon-btn" onclick="toggleSnow()">❄️ Hiutaleet</button>
@@ -1099,6 +1203,130 @@
 </div>
 
 <script>
+    // Kysymyskohtaiset videotiedostot (indeksi 0 = Kysymys 1, indeksi 1 = Kysymys 2 jne.)
+    // Jätä tyhjäksi "", jos kyseiseen kysymykseen ei ole videota.
+    const QUESTION_VIDEOS = [
+        "videos/q1.mp4",
+        "videos/q2.mp4",
+        "videos/q3.mp4",
+        "videos/q4.mp4",
+        "videos/q5.mp4",
+        "videos/q6.mp4",
+        "videos/q7.mp4",
+        "videos/q8.mp4",
+        "videos/q9.mp4",
+        "videos/q10.mp4"
+    ];
+
+    let selectedVideoIdx = null;
+
+    function renderVideoPickerButtons() {
+        const container = document.getElementById('video-picker-buttons');
+        if (!container) return;
+        container.innerHTML = '';
+
+        QUESTION_VIDEOS.forEach((src, idx) => {
+            const hasVideo = Boolean(src && src.trim());
+            const isCurrentQ = idx === currentIdx;
+            const isSelected = idx === selectedVideoIdx;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = !hasVideo;
+            btn.className = [
+                'video-pick-btn',
+                isCurrentQ ? 'is-current-q' : '',
+                isSelected ? 'is-selected' : '',
+                !hasVideo ? 'is-empty' : ''
+            ].filter(Boolean).join(' ');
+
+            const showCurrentMarks = hasVideo && isCurrentQ;
+            const leftMark = showCurrentMarks ? '<span class="v-mark">🎬</span>' : '';
+            const rightMark = showCurrentMarks ? '<span class="v-mark">🎬</span>' : '';
+
+            btn.innerHTML = `${leftMark}<span>Video ${idx + 1}</span>${rightMark}`;
+            btn.onclick = () => selectQuestionVideo(idx);
+            container.appendChild(btn);
+        });
+    }
+
+    function selectQuestionVideo(idx) {
+        const video = document.getElementById('modal-video');
+        const placeholder = document.getElementById('video-placeholder-msg');
+        const label = document.getElementById('video-active-label');
+        const src = (QUESTION_VIDEOS[idx] || '').trim();
+
+        video.pause();
+        try {
+            video.currentTime = 0;
+        } catch (e) {}
+        video.removeAttribute('src');
+        video.load();
+
+        selectedVideoIdx = idx;
+        renderVideoPickerButtons();
+
+        if (!src) {
+            video.style.display = 'none';
+            placeholder.style.display = 'block';
+            placeholder.textContent = `Kysymykseen ${idx + 1} ei ole määritelty videota.`;
+            if (label) label.textContent = `(Kysymys ${idx + 1})`;
+            return;
+        }
+
+        if (label) label.textContent = `— Video ${idx + 1}`;
+        placeholder.style.display = 'none';
+        video.style.display = 'block';
+        video.src = src;
+        video.load();
+
+        video.onloadedmetadata = () => {
+            try {
+                video.currentTime = 0;
+            } catch (e) {}
+        };
+        video.onerror = () => {
+            video.style.display = 'none';
+            placeholder.style.display = 'block';
+            placeholder.textContent = `Videotiedostoa (${src}) ei löytynyt vielä repositoriosta.`;
+        };
+    }
+
+    function openVideoModal() {
+        selectedVideoIdx = null;
+        renderVideoPickerButtons();
+
+        const video = document.getElementById('modal-video');
+        const placeholder = document.getElementById('video-placeholder-msg');
+        const label = document.getElementById('video-active-label');
+
+        video.pause();
+        video.style.display = 'none';
+        placeholder.style.display = 'block';
+        placeholder.textContent = `Valitse video (nykyinen kysymys: ${currentIdx + 1}).`;
+        if (label) label.textContent = `(Kysymys ${currentIdx + 1})`;
+
+        document.getElementById('video-modal').style.display = 'flex';
+    }
+
+    function closeVideoModal() {
+        const modal = document.getElementById('video-modal');
+        const video = document.getElementById('modal-video');
+        if (video) {
+            video.pause();
+            try {
+                video.currentTime = 0;
+            } catch (e) {}
+            video.onloadedmetadata = null;
+            video.onerror = null;
+            video.removeAttribute('src');
+            video.load();
+            video.style.display = 'none';
+        }
+        selectedVideoIdx = null;
+        if (modal) modal.style.display = 'none';
+    }
+
     const PROGRAM_COLUMNS = [
         [
             { num: 1, title: "Jeopardy" },
@@ -1200,6 +1428,7 @@
         if (e.code === 'Escape') {
             closeProgramModal();
             closeStageModal();
+            closeVideoModal();
         }
     });
 
@@ -1871,6 +2100,7 @@
     }
 
     function renderQuestion() {
+        closeVideoModal();
         revealed = false;
         resetTimer();
         const item = questions[currentIdx];
@@ -1970,6 +2200,7 @@
             currentIdx++;
             renderQuestion();
         } else {
+            closeVideoModal();
             stopTimer();
             let winnerMsg = "";
             if (crowdScore > timoScore) winnerMsg = `YLEISÖ VOITTI LUVUIN ${crowdScore} – ${timoScore}! 🎉`;
