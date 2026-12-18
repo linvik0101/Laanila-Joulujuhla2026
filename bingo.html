@@ -499,10 +499,10 @@
             if (!el) return;
             const topRow = bingoStageCount >= 4
                 ? `<div class="flex justify-between items-center">${renderBingoStageSpot(3, true)}${renderBingoStageSpot(4, true)}</div>`
-                : `<div class="flex justify-center items-center">${renderBingoStageSpot(3, true)}</div>`;
+                : `<div class="flex justify-start items-center">${renderBingoStageSpot(3, true)}</div>`;
             let midRow = '';
             if (bingoStageCount === 5) {
-                midRow = `<div class="flex justify-center items-center">${renderBingoStageSpot(5, true)}</div>`;
+                midRow = `<div class="flex justify-start items-center px-10">${renderBingoStageSpot(5, true)}</div>`;
             } else if (bingoStageCount === 6) {
                 midRow = `<div class="flex justify-between items-center px-10">${renderBingoStageSpot(5, true)}${renderBingoStageSpot(6, true)}</div>`;
             }
