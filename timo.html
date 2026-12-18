@@ -1396,10 +1396,10 @@
         if (!el) return;
         const topRow = timoStageCount >= 4
             ? `<div class="stage-row stage-row-between">${renderTimoStageSpot(3, true)}${renderTimoStageSpot(4, true)}</div>`
-            : `<div class="stage-row stage-row-center">${renderTimoStageSpot(3, true)}</div>`;
+            : `<div class="stage-row stage-row-between">${renderTimoStageSpot(3, true)}</div>`;
         let midRow = '';
         if (timoStageCount === 5) {
-            midRow = `<div class="stage-row stage-row-center">${renderTimoStageSpot(5, true)}</div>`;
+            midRow = `<div class="stage-row stage-row-between" style="padding:0 48px;">${renderTimoStageSpot(5, true)}</div>`;
         } else if (timoStageCount === 6) {
             midRow = `<div class="stage-row stage-row-between" style="padding:0 48px;">${renderTimoStageSpot(5, true)}${renderTimoStageSpot(6, true)}</div>`;
         }
