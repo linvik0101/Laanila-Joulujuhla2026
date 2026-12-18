@@ -246,6 +246,22 @@
             border-color: #fde047;
             color: #ffffff;
         }
+        .crowd-time-btn {
+            background: linear-gradient(135deg, rgba(21, 128, 61, 0.92), rgba(6, 78, 59, 0.95));
+            border: 1px solid #86efac;
+            color: #fef9c3;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 800;
+            transition: 0.2s;
+            box-shadow: 0 3px 10px rgba(21, 128, 61, 0.35);
+        }
+        .crowd-time-btn:hover {
+            filter: brightness(1.12);
+            color: #ffffff;
+        }
         .stage-btn {
             background: rgba(127, 29, 29, 0.88);
             border: 1px solid rgba(251, 191, 36, 0.75);
@@ -570,6 +586,149 @@
             flex-direction: column;
             padding: 25px;
             box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Iso yleisön aika + rinnakkainen QR-koodi */
+        #crowd-timer-modal {
+            background: rgba(4, 14, 10, 0.84);
+            backdrop-filter: blur(5px);
+        }
+        .crowd-timer-modal-content {
+            width: min(94vw, 1160px);
+            max-width: 96vw;
+            max-height: 90vh;
+            padding: 22px 26px;
+            border: 2.5px solid #fde047;
+            box-shadow: 0 24px 65px rgba(0, 0, 0, 0.88), 0 0 34px rgba(251, 191, 36, 0.25);
+            transition: max-width 0.25s ease, width 0.25s ease;
+        }
+        .crowd-timer-modal-content.is-split {
+            width: min(96vw, 1340px);
+        }
+        .crowd-split-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+        .crowd-timer-modal-content.is-split .crowd-split-grid {
+            grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.85fr);
+        }
+        .crowd-timer-panel {
+            background: rgba(8, 28, 19, 0.86);
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            border-radius: 16px;
+            padding: 24px 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            text-align: center;
+        }
+        .crowd-clock-box {
+            padding: 16px 36px;
+            border-radius: 24px;
+            border: 3px solid #fde047;
+            background: rgba(20, 8, 10, 0.92);
+            box-shadow: 0 0 32px rgba(250, 204, 21, 0.28);
+            transition: all 0.25s ease;
+        }
+        .crowd-clock-box.is-warning {
+            border-color: #f87171;
+            box-shadow: 0 0 38px rgba(248, 113, 113, 0.65);
+            animation: pulseWarn 0.7s infinite alternate;
+        }
+        .crowd-clock-box.is-done {
+            border-color: #ef4444;
+            background: rgba(153, 27, 27, 0.9);
+            box-shadow: 0 0 42px rgba(239, 68, 68, 0.75);
+        }
+        .crowd-clock-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(72px, 11vw, 138px);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: 4px;
+            color: #fde047;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+        }
+        .crowd-clock-box.is-warning .crowd-clock-text {
+            color: #fca5a5;
+        }
+        .crowd-clock-box.is-done .crowd-clock-text {
+            color: #ffffff;
+        }
+        .crowd-timer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .crowd-adjust-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+        .crowd-adjust-row input {
+            width: 74px;
+            background: rgba(20, 8, 10, 0.95);
+            border: 1px solid #fbbf24;
+            color: #fde047;
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 800;
+            text-align: center;
+            user-select: text;
+        }
+        .crowd-qr-panel {
+            display: none;
+            background: rgba(8, 28, 19, 0.86);
+            border: 1.5px solid rgba(134, 239, 172, 0.55);
+            border-radius: 16px;
+            padding: 18px 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-align: center;
+        }
+        .crowd-timer-modal-content.is-split .crowd-qr-panel {
+            display: flex;
+        }
+        .crowd-qr-input-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+        .crowd-qr-input-row input {
+            flex: 1;
+            min-width: 0;
+            background: rgba(12, 34, 24, 0.95);
+            border: 1px solid #fbbf24;
+            color: #fffbeb;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            user-select: text;
+        }
+        #crowd-qr-canvas {
+            width: 230px;
+            height: 230px;
+            display: block;
+        }
+        .crowd-status-msg {
+            font-size: 18px;
+            font-weight: 800;
+            color: #86efac;
+            min-height: 26px;
         }
 
         /* Kelluva videoikkuna, jonka takaa peli näkyy */
@@ -1051,6 +1210,57 @@
     </div>
 </div>
 
+<!-- YLEISÖN AIKA (ISO AJASTIN + RINNAKKAINEN QR-KOODI) -->
+<div class="modal" id="crowd-timer-modal" onclick="if(event.target === this) closeCrowdTimerModal()">
+    <div class="modal-content crowd-timer-modal-content is-split" id="crowd-timer-modal-content">
+        <div class="modal-header">
+            <h2>⏳ Yleisön aika — Forms-vastaus</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="icon-btn" id="crowd-qr-toggle-btn" onclick="toggleCrowdQrSide()">📱 Piilota QR-koodi</button>
+                <button type="button" class="icon-btn" onclick="closeCrowdTimerModal()">✖ Sulje</button>
+            </div>
+        </div>
+
+        <div class="crowd-split-grid">
+            <div class="crowd-timer-panel">
+                <div class="crowd-clock-box" id="crowd-clock-box">
+                    <div class="crowd-clock-text" id="crowd-timer-display">03:00</div>
+                </div>
+
+                <div class="crowd-status-msg" id="crowd-timer-status">Valmis — yleisöllä 3 min aikaa vastata Formsiin.</div>
+
+                <div class="crowd-timer-actions">
+                    <button type="button" class="btn-main" id="crowd-timer-toggle-btn" onclick="toggleCrowdTimer()">▶ Käynnistä</button>
+                    <button type="button" class="icon-btn" onclick="adjustCrowdTime(-30)">-30s</button>
+                    <button type="button" class="icon-btn" onclick="adjustCrowdTime(30)">+30s</button>
+                    <button type="button" class="icon-btn" onclick="resetCrowdTimer()">↺ 3:00</button>
+                </div>
+
+                <div class="crowd-adjust-row">
+                    <span style="font-size:13px; font-weight:800; color:#fde68a;">Aseta aika:</span>
+                    <input type="number" id="crowd-min-input" min="0" max="30" value="3" aria-label="Minuutit">
+                    <span style="font-weight:800; color:#fde047;">min</span>
+                    <input type="number" id="crowd-sec-input" min="0" max="59" value="0" aria-label="Sekunnit">
+                    <span style="font-weight:800; color:#fde047;">s</span>
+                    <button type="button" class="timer-btn" onclick="applyCustomCrowdTime()">Aseta</button>
+                </div>
+            </div>
+
+            <div class="crowd-qr-panel" id="crowd-qr-panel">
+                <h3 style="color:#fde047; font-size:17px;">📱 Skannaa ja vastaa Formsiin</h3>
+                <div class="crowd-qr-input-row">
+                    <input type="url" id="crowd-qr-link-input" placeholder="https://docs.google.com/forms/d/e/.../viewform" oninput="syncQrFromCrowdInput()">
+                    <button type="button" class="timer-btn" onclick="syncQrFromCrowdInput()">Päivitä</button>
+                </div>
+                <div class="qr-card">
+                    <canvas id="crowd-qr-canvas" width="230" height="230"></canvas>
+                </div>
+                <div class="qr-link-preview" id="crowd-qr-preview">Ei linkkiä syötettynä.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- VIDEOIKKUNA -->
 <div class="modal" id="video-modal" onclick="if(event.target === this) closeVideoModal()">
     <div class="modal-content video-modal-content">
@@ -1086,6 +1296,7 @@
         </div>
         <div class="progress-badge" id="q-counter">Kysymys 1 / 10</div>
         <div class="header-btns">
+            <button type="button" class="crowd-time-btn" onclick="openCrowdTimerModal()">⏳ Yleisön aika</button>
             <button type="button" class="stage-btn" onclick="openStageModal()">🎭 Lavakartta</button>
             <button type="button" class="program-btn" onclick="openProgramModal()">📋 Ohjelma</button>
             <button type="button" class="icon-btn" onclick="openQrModal()">📱 QR-koodi</button>
@@ -1434,6 +1645,7 @@
             closeProgramModal();
             closeStageModal();
             closeVideoModal();
+            closeCrowdTimerModal();
         }
     });
 
@@ -1574,6 +1786,155 @@
         stopTimer();
         timeLeft = timerDuration;
         updateTimerUI();
+    }
+
+    /* Yleisön 3 min ajastin + rinnakkainen QR */
+    const CROWD_DEFAULT_SEC = 180;
+    let crowdPresetSec = CROWD_DEFAULT_SEC;
+    let crowdTimeLeft = CROWD_DEFAULT_SEC;
+    let crowdInterval = null;
+    let crowdRunning = false;
+    let crowdQrVisible = true;
+
+    function updateCrowdTimerUI() {
+        const disp = document.getElementById('crowd-timer-display');
+        const box = document.getElementById('crowd-clock-box');
+        const toggleBtn = document.getElementById('crowd-timer-toggle-btn');
+        const statusEl = document.getElementById('crowd-timer-status');
+        if (!disp || !box || !toggleBtn) return;
+
+        disp.textContent = formatSeconds(crowdTimeLeft);
+        box.classList.remove('is-warning', 'is-done');
+
+        if (crowdTimeLeft === 0) {
+            box.classList.add('is-done');
+            toggleBtn.textContent = "▶ Käynnistä";
+            if (statusEl) {
+                statusEl.textContent = "⏰ Yleisön aika päättyi! Hae tulokset Sheetsistä.";
+                statusEl.style.color = "#fca5a5";
+            }
+        } else if (crowdTimeLeft <= 15 && crowdRunning) {
+            box.classList.add('is-warning');
+            toggleBtn.textContent = "⏸ Tauko";
+            if (statusEl) {
+                statusEl.textContent = "⚡ Viimeiset sekunnit vastata Formsiin!";
+                statusEl.style.color = "#fde047";
+            }
+        } else {
+            toggleBtn.textContent = crowdRunning ? "⏸ Tauko" : "▶ Käynnistä";
+            if (statusEl) {
+                statusEl.textContent = crowdRunning
+                    ? "Yleisö vastaa Formsiin..."
+                    : "Valmis — yleisöllä aikaa vastata Formsiin.";
+                statusEl.style.color = "#86efac";
+            }
+        }
+    }
+
+    function stopCrowdTimer() {
+        if (crowdInterval) {
+            clearInterval(crowdInterval);
+            crowdInterval = null;
+        }
+        crowdRunning = false;
+        updateCrowdTimerUI();
+    }
+
+    function toggleCrowdTimer() {
+        if (crowdRunning) {
+            stopCrowdTimer();
+            return;
+        }
+        if (crowdTimeLeft <= 0) {
+            crowdTimeLeft = crowdPresetSec;
+        }
+        crowdRunning = true;
+        updateCrowdTimerUI();
+
+        crowdInterval = setInterval(() => {
+            if (crowdTimeLeft > 0) {
+                crowdTimeLeft--;
+                updateCrowdTimerUI();
+                if (crowdTimeLeft === 0) {
+                    stopCrowdTimer();
+                }
+            }
+        }, 1000);
+    }
+
+    function resetCrowdTimer() {
+        stopCrowdTimer();
+        crowdPresetSec = CROWD_DEFAULT_SEC;
+        crowdTimeLeft = CROWD_DEFAULT_SEC;
+        const minIn = document.getElementById('crowd-min-input');
+        const secIn = document.getElementById('crowd-sec-input');
+        if (minIn) minIn.value = "3";
+        if (secIn) secIn.value = "0";
+        updateCrowdTimerUI();
+    }
+
+    function adjustCrowdTime(deltaSec) {
+        crowdTimeLeft = Math.max(0, Math.min(3600, crowdTimeLeft + deltaSec));
+        updateCrowdTimerUI();
+    }
+
+    function applyCustomCrowdTime() {
+        const minIn = document.getElementById('crowd-min-input');
+        const secIn = document.getElementById('crowd-sec-input');
+        const mins = Math.max(0, Math.min(60, parseInt(minIn ? minIn.value : 0, 10) || 0));
+        const secs = Math.max(0, Math.min(59, parseInt(secIn ? secIn.value : 0, 10) || 0));
+        const total = mins * 60 + secs;
+        if (total <= 0) return;
+
+        stopCrowdTimer();
+        crowdPresetSec = total;
+        crowdTimeLeft = total;
+        updateCrowdTimerUI();
+    }
+
+    function updateCrowdQrPanel() {
+        const modalContent = document.getElementById('crowd-timer-modal-content');
+        const toggleBtn = document.getElementById('crowd-qr-toggle-btn');
+        const inputEl = document.getElementById('crowd-qr-link-input');
+        if (!modalContent || !toggleBtn) return;
+
+        modalContent.classList.toggle('is-split', crowdQrVisible);
+        toggleBtn.textContent = crowdQrVisible ? "📱 Piilota QR-koodi" : "📱 Näytä QR-koodi viereen";
+
+        if (crowdQrVisible) {
+            if (inputEl) inputEl.value = qrUrl;
+            drawQrCodeOnCanvas('crowd-qr-canvas', 'crowd-qr-preview', qrUrl);
+        }
+    }
+
+    function toggleCrowdQrSide() {
+        crowdQrVisible = !crowdQrVisible;
+        updateCrowdQrPanel();
+    }
+
+    function syncQrFromCrowdInput() {
+        const inputEl = document.getElementById('crowd-qr-link-input');
+        if (!inputEl) return;
+        qrUrl = inputEl.value.trim();
+        localStorage.setItem(STORAGE_QR_KEY, qrUrl);
+        drawQrCodeOnCanvas('crowd-qr-canvas', 'crowd-qr-preview', qrUrl);
+    }
+
+    function openCrowdTimerModal() {
+        crowdQrVisible = true;
+        const minIn = document.getElementById('crowd-min-input');
+        const secIn = document.getElementById('crowd-sec-input');
+        if (minIn) minIn.value = String(Math.floor(crowdTimeLeft / 60));
+        if (secIn) secIn.value = String(crowdTimeLeft % 60);
+        updateCrowdTimerUI();
+        updateCrowdQrPanel();
+        document.getElementById('crowd-timer-modal').style.display = 'flex';
+    }
+
+    function closeCrowdTimerModal() {
+        stopCrowdTimer();
+        const modal = document.getElementById('crowd-timer-modal');
+        if (modal) modal.style.display = 'none';
     }
 
     function parseNumber(val) {
@@ -2045,10 +2406,11 @@
         return { generate };
     })();
 
-    function drawQrCode(text) {
-        const canvas = document.getElementById('qr-canvas');
+    function drawQrCodeOnCanvas(canvasId, previewId, text) {
+        const canvas = document.getElementById(canvasId);
+        const previewEl = document.getElementById(previewId);
+        if (!canvas || !previewEl) return;
         const ctx = canvas.getContext('2d');
-        const previewEl = document.getElementById('qr-link-preview');
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -2083,6 +2445,10 @@
             }
         }
         previewEl.textContent = trimmed;
+    }
+
+    function drawQrCode(text) {
+        drawQrCodeOnCanvas('qr-canvas', 'qr-link-preview', text);
     }
 
     function openQrModal() {
@@ -2332,6 +2698,7 @@
 
     renderQuestion();
     renderTimoStage();
+    updateCrowdTimerUI();
     drawSnow();
     if (csvUrl) {
         fetchFromSheetUrl(false);
