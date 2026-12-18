@@ -1207,16 +1207,16 @@
     // Kysymyskohtaiset videotiedostot (indeksi 0 = Kysymys 1, indeksi 1 = Kysymys 2 jne.)
     // Jätä tyhjäksi "", jos kyseiseen kysymykseen ei ole videota.
     const QUESTION_VIDEOS = [
-        "videos/q1.mp4",
-        "videos/q2.mp4",
-        "videos/q3.mp4",
-        "videos/q4.mp4",
-        "videos/q5.mp4",
-        "videos/q6.mp4",
-        "videos/q7.mp4",
-        "videos/q8.mp4",
-        "videos/q9.mp4",
-        "videos/q10.mp4"
+        "videos/video1.mp4",
+        "videos/video2.mp4",
+        "videos/video3.mp4",
+        "videos/video4.mp4",
+        "videos/video5.mp4",
+        "videos/video6.mp4",
+        "videos/video7.mp4",
+        "videos/video8.mp4",
+        "videos/video9.mp4",
+        "videos/video10.mp4"
     ];
 
     let selectedVideoIdx = null;
@@ -1462,16 +1462,16 @@
     });
 
     const defaultQuestions = [
-        { q: "Kysymys 1", correct: 0, crowd: 0 },
-        { q: "Kysymys 2", correct: 0, crowd: 0 },
-        { q: "Kysymys 3", correct: 0, crowd: 0 },
-        { q: "Kysymys 4", correct: 0, crowd: 0 },
-        { q: "Kysymys 5", correct: 0, crowd: 0 },
-        { q: "Kysymys 6", correct: 0, crowd: 0 },
-        { q: "Kysymys 7", correct: 0, crowd: 0 },
-        { q: "Kysymys 8", correct: 0, crowd: 0 },
-        { q: "Kysymys 9", correct: 0, crowd: 0 },
-        { q: "Kysymys 10", correct: 0, crowd: 0 }
+        { q: "Kuinka monta porrasta yhteensä on Laanilan koulun kierreportaissa?", correct: 41, crowd: 0 },
+        { q: "Kuinka monta kävelyaskelta pukin pikku ottaa kävellessään salelle hintanmutkan kautta?", correct: 467, crowd: 0 },
+        { q: "Kuinka monta lukion oppitunteihin käytettävää luokkaa Laanilan koulussa on?", correct: 0, crowd: 0 },
+        { q: "Kuinka monta pyörätelinettä Laanilan lukion pihalla on?", correct: 390, crowd: 0 },
+        { q: "Kuinka monta tuolia opettajamme Tintin luokassa 311 on?", correct: 0, crowd: 0 },
+        { q: "Kuinka moni Laanilasta syksyllä 2025 sekä keväällä ja syksyllä 2026 valmistuneista kirjoitti ainakin yhden L:n?", correct: 13, crowd: 0 },
+        { q: "Kuinka monta kuvaa abiseinällä on yhteensä?", correct: 63, crowd: 0 },
+        { q: "Kuinka monta L:ää syksyllä 2025 sekä keväällä ja syksyllä 2026 yhteensä kirjoitettiin?", correct: 15, crowd: 0 },
+        { q: "Kuinka monta bussia kulkee Laanilan lukion ohi arkisin klo 12 ja 16 välillä?", correct: 23, crowd: 0 },
+        { q: "Mikä luokka on opettajamme Antin yleisin opetusluokka kolmannessa periodissa?", correct: 0, crowd: 0 }
     ];
 
     let questions = JSON.parse(localStorage.getItem(STORAGE_Q_KEY)) || JSON.parse(JSON.stringify(defaultQuestions));
