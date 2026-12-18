@@ -346,6 +346,7 @@
             justify-content: center;
             align-items: center;
             gap: 14px;
+            flex-wrap: wrap;
             margin-bottom: 6px;
         }
         .timer-pill {
@@ -1087,12 +1088,10 @@
         <div class="header-btns">
             <button type="button" class="stage-btn" onclick="openStageModal()">🎭 Lavakartta</button>
             <button type="button" class="program-btn" onclick="openProgramModal()">📋 Ohjelma</button>
-            <button type="button" class="icon-btn" onclick="openVideoModal()">🎬 Videot</button>
             <button type="button" class="icon-btn" onclick="openQrModal()">📱 QR-koodi</button>
+            <button type="button" class="icon-btn" onclick="openSettings()">⚙️ Kysymykset & Keskiarvot</button>
             <button type="button" class="icon-btn" onclick="fetchFromSheetUrl(true)">📥 Hae Sheetsistä</button>
             <button type="button" class="icon-btn" onclick="toggleSnow()">❄️ Hiutaleet</button>
-            <button type="button" class="icon-btn" onclick="openSettings()">⚙️ Kysymykset & Keskiarvot</button>
-            <button type="button" class="icon-btn" onclick="resetScores()">🔄 Nollaa pisteet</button>
         </div>
     </header>
 
@@ -1116,6 +1115,8 @@
                 <button type="button" class="timer-btn" id="timer-toggle-btn" onclick="toggleTimer()">▶ Käynnistä</button>
                 <button type="button" class="timer-btn timer-btn-reset" id="timer-reset-btn" onclick="resetTimer()">↺ 20s</button>
             </div>
+            <button type="button" class="icon-btn" onclick="openVideoModal()">🎬 Videot</button>
+            <button type="button" class="icon-btn" onclick="resetScores()">🔄 Nollaa pisteet</button>
         </div>
 
         <div class="question-text" id="question-text">Ladataan kysymystä...</div>
