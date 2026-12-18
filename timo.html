@@ -1060,7 +1060,7 @@
         </div>
         <div class="video-btn-grid" id="video-picker-buttons"></div>
         <div class="video-stage-wrap">
-            <video id="modal-video" controls playsinline preload="metadata"></video>
+            <video id="modal-video" controls playsinline preload="auto"></video>
             <div class="video-placeholder-msg" id="video-placeholder-msg">Valitse video yläpuolelta.</div>
         </div>
     </div>
@@ -1258,16 +1258,16 @@
         const src = (QUESTION_VIDEOS[idx] || '').trim();
 
         video.pause();
-        try {
-            video.currentTime = 0;
-        } catch (e) {}
-        video.removeAttribute('src');
-        video.load();
+        video.onloadedmetadata = null;
+        video.onloadeddata = null;
+        video.onerror = null;
 
         selectedVideoIdx = idx;
         renderVideoPickerButtons();
 
         if (!src) {
+            video.removeAttribute('src');
+            video.load();
             video.style.display = 'none';
             placeholder.style.display = 'block';
             placeholder.textContent = `Kysymykseen ${idx + 1} ei ole määritelty videota.`;
@@ -1278,12 +1278,14 @@
         if (label) label.textContent = `— Video ${idx + 1}`;
         placeholder.style.display = 'none';
         video.style.display = 'block';
+        video.preload = 'auto';
         video.src = src;
-        video.load();
 
-        video.onloadedmetadata = () => {
+        video.onloadeddata = () => {
             try {
-                video.currentTime = 0;
+                if (video.currentTime > 0) {
+                    video.currentTime = 0;
+                }
             } catch (e) {}
         };
         video.onerror = () => {
@@ -1291,6 +1293,7 @@
             placeholder.style.display = 'block';
             placeholder.textContent = `Videotiedostoa (${src}) ei löytynyt vielä repositoriosta.`;
         };
+        video.load();
     }
 
     function openVideoModal() {
@@ -1319,6 +1322,7 @@
                 video.currentTime = 0;
             } catch (e) {}
             video.onloadedmetadata = null;
+            video.onloadeddata = null;
             video.onerror = null;
             video.removeAttribute('src');
             video.load();
