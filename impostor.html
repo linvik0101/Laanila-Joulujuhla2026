@@ -541,10 +541,10 @@
             if (!el) return;
             const topRow = impStageCount >= 4
                 ? `<div class="flex justify-between items-center">${renderImpStageSpot(3, true)}${renderImpStageSpot(4, true)}</div>`
-                : `<div class="flex justify-center items-center">${renderImpStageSpot(3, true)}</div>`;
+                : `<div class="flex justify-start items-center">${renderImpStageSpot(3, true)}</div>`;
             let midRow = '';
             if (impStageCount === 5) {
-                midRow = `<div class="flex justify-center items-center">${renderImpStageSpot(5, true)}</div>`;
+                midRow = `<div class="flex justify-start items-center px-10">${renderImpStageSpot(5, true)}</div>`;
             } else if (impStageCount === 6) {
                 midRow = `<div class="flex justify-between items-center px-10">${renderImpStageSpot(5, true)}${renderImpStageSpot(6, true)}</div>`;
             }
