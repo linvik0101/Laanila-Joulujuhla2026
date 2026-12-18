@@ -49,6 +49,21 @@
         .xmas-font { font-family: 'Mountains of Christmas', cursive; }
         .title-font { font-family: 'Montserrat', sans-serif; letter-spacing: 1px; }
         .gold-glow { text-shadow: 0 0 15px rgba(245, 158, 11, 0.7), 2px 2px 6px #000; }
+
+        /* Jouluinen tervetulonäkymä */
+        .xmas-welcome-bg {
+            background:
+                radial-gradient(circle at 50% 15%, rgba(250, 204, 21, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 18% 25%, rgba(185, 28, 28, 0.55) 0%, transparent 55%),
+                radial-gradient(circle at 82% 78%, rgba(20, 83, 45, 0.65) 0%, transparent 55%),
+                linear-gradient(160deg, #3b0a12 0%, #0b2d1d 52%, #05140d 100%);
+        }
+        .xmas-welcome-card {
+            background: linear-gradient(180deg, rgba(69, 10, 18, 0.72) 0%, rgba(6, 46, 30, 0.82) 100%);
+            border: 2px solid rgba(251, 191, 36, 0.75);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), inset 0 0 32px rgba(251, 191, 36, 0.14);
+        }
+
         .spin-icon { transition: transform 0.4s ease-in-out; }
         .btn-active .spin-icon { transform: rotate(180deg); }
         .panel-slide {
@@ -114,39 +129,46 @@
 <body class="h-screen flex flex-col justify-between relative overflow-hidden">
 
     <!-- TERVETULONÄKYMÄ -->
-    <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-between p-6 text-center">
+    <div id="welcomeOverlay" class="fixed inset-0 z-50 xmas-welcome-bg backdrop-blur-md flex flex-col items-center justify-between p-6 text-center">
         <div class="w-full flex justify-between items-center">
-            <a href="index.html?from=game" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-yellow-500/60 rounded-xl font-bold text-xs text-yellow-300 transition flex items-center gap-1.5">
+            <a href="index.html?from=game" class="px-3 py-1.5 bg-emerald-950/90 hover:bg-emerald-900 border border-yellow-400/70 rounded-xl font-bold text-xs text-yellow-200 transition flex items-center gap-1.5 shadow">
                 <i class="fa-solid fa-arrow-left"></i>
                 <span>Takaisin valikkoon</span>
             </a>
             <div class="flex items-center gap-2">
-                <button type="button" onclick="openStageModal()" class="px-3 py-1.5 bg-red-900 hover:bg-red-800 text-yellow-200 border border-yellow-400/60 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
+                <button type="button" onclick="openStageModal()" class="px-3 py-1.5 bg-red-900/95 hover:bg-red-800 text-yellow-200 border border-yellow-400/70 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
                     <i class="fa-solid fa-users-rectangle"></i>
                     <span>Lavakartta</span>
                 </button>
-                <button type="button" onclick="openProgramModal()" class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
+                <button type="button" onclick="openProgramModal()" class="px-3 py-1.5 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 border border-yellow-200 rounded-xl font-black text-xs uppercase tracking-wider shadow transition flex items-center gap-1.5">
                     <i class="fa-solid fa-clipboard-list"></i>
                     <span>Ohjelma</span>
                 </button>
             </div>
         </div>
 
-        <div class="max-w-2xl mx-auto my-auto flex flex-col items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-yellow-500/20 border-2 border-yellow-400/70 flex items-center justify-center shadow-xl">
-                <i class="fa-solid fa-user-ninja text-yellow-400 text-3xl"></i>
+        <div class="xmas-welcome-card max-w-2xl mx-auto my-auto flex flex-col items-center gap-3.5 px-8 py-9 rounded-3xl">
+            <div class="flex items-center gap-2 text-yellow-300/90 text-xs uppercase tracking-[0.25em] font-black">
+                <span>❄️</span>
+                <span>Hyvää joulua</span>
+                <span>🎄</span>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-700/80 to-emerald-800/80 border-2 border-yellow-300 flex items-center justify-center shadow-xl">
+                <i class="fa-solid fa-user-ninja text-yellow-200 text-3xl drop-shadow"></i>
             </div>
             <h2 class="text-2xl md:text-4xl title-font font-black text-yellow-300 uppercase gold-glow">
                 Tervetuloa pelaamaan Impostor-sanapeliä!
             </h2>
-            <p class="text-sm md:text-base text-emerald-200/90">
-                Laanilan Lukio &bull; Pikkujoulut 2026
+            <p class="text-lg md:text-2xl xmas-font font-bold text-amber-200 flex items-center gap-2">
+                <i class="fa-solid fa-holly-berry text-rose-400 text-sm"></i>
+                <span>Laanilan Lukio &bull; Pikkujoulut 2026</span>
+                <i class="fa-solid fa-holly-berry text-rose-400 text-sm"></i>
             </p>
         </div>
 
         <div class="pb-2">
-            <button type="button" onclick="enterGame()" class="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-xs md:text-sm rounded-xl shadow-lg transition active:scale-95">
-                Siirry pelaamaan
+            <button type="button" onclick="enterGame()" class="px-6 py-2.5 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:brightness-105 text-slate-950 border border-yellow-200 font-black text-xs md:text-sm rounded-xl shadow-[0_8px_25px_rgba(245,158,11,0.45)] transition active:scale-95">
+                🎄 Siirry pelaamaan
             </button>
         </div>
     </div>
