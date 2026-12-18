@@ -429,11 +429,11 @@
 
             const topRow = count >= 4
                 ? `<div class="flex justify-between items-center">${renderStageSpot(3, true)}${renderStageSpot(4, true)}</div>`
-                : `<div class="flex justify-center items-center">${renderStageSpot(3, true)}</div>`;
+                : `<div class="flex justify-start items-center">${renderStageSpot(3, true)}</div>`;
 
             let midRow = '';
             if (count === 5) {
-                midRow = `<div class="flex justify-center items-center">${renderStageSpot(5, true)}</div>`;
+                midRow = `<div class="flex justify-start items-center px-6 md:px-14">${renderStageSpot(5, true)}</div>`;
             } else if (count === 6) {
                 midRow = `<div class="flex justify-between items-center px-6 md:px-14">${renderStageSpot(5, true)}${renderStageSpot(6, true)}</div>`;
             }
