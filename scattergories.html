@@ -333,17 +333,7 @@
                         </span>
                     </div>
 
-                    <div class="flex flex-wrap justify-center gap-2">
-                        <button type="button" onclick="startTimer(60)" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-lg shadow border border-emerald-400 transition">60 s</button>
-                        <button type="button" onclick="startTimer(90)" class="px-3 py-1.5 bg-yellow-600 hover:bg-yellow-500 text-white font-bold text-xs rounded-lg shadow border border-yellow-300 transition">90 s</button>
-                        <button type="button" onclick="startTimer(120)" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-lg shadow border border-amber-300 transition">2 min</button>
-                        <button type="button" onclick="stopTimer()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs rounded-lg shadow border border-slate-400 transition">Pysäytä</button>
-                        <button type="button" onclick="resetTimer()" class="px-3 py-1.5 bg-red-800 hover:bg-red-700 text-white font-bold text-xs rounded-lg shadow border border-red-400 transition flex items-center gap-1">
-                            <i class="fa-solid fa-rotate-left"></i> Nollaa
-                        </button>
-                    </div>
-
-                    <div class="flex flex-wrap justify-center items-center gap-1.5 mt-2 pt-2 border-t border-red-500/25">
+                    <div class="flex flex-wrap justify-center items-center gap-1.5">
                         <button type="button" onclick="adjustTimer(-15)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-yellow-200 font-mono font-bold text-[11px] rounded-lg border border-yellow-500/35 transition">-15 s</button>
                         <button type="button" onclick="adjustTimer(15)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-yellow-200 font-mono font-bold text-[11px] rounded-lg border border-yellow-500/35 transition">+15 s</button>
                         <button type="button" onclick="adjustTimer(30)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-yellow-200 font-mono font-bold text-[11px] rounded-lg border border-yellow-500/35 transition">+30 s</button>
@@ -353,6 +343,11 @@
                             <input type="number" id="customSecInput" min="0" max="59" value="0" aria-label="Sekunnit" onkeydown="if(event.key==='Enter') setCustomTimer();" class="w-9 bg-slate-900 text-yellow-200 font-mono text-xs text-center rounded border border-yellow-500/30 focus:outline-none focus:border-yellow-400" />
                             <button type="button" onclick="setCustomTimer()" class="ml-0.5 px-2 py-0.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-[11px] rounded transition">Aseta</button>
                         </div>
+                        <button type="button" onclick="startCurrentTimer()" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-lg shadow border border-emerald-400 transition">Käynnistä</button>
+                        <button type="button" onclick="stopTimer()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs rounded-lg shadow border border-slate-400 transition">Pysäytä</button>
+                        <button type="button" onclick="resetTimer()" class="px-3 py-1.5 bg-red-800 hover:bg-red-700 text-white font-bold text-xs rounded-lg shadow border border-red-400 transition flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-left"></i> Nollaa
+                        </button>
                     </div>
                 </div>
 
@@ -708,6 +703,13 @@
                 document.getElementById('timerStatus').innerText = "Valmis";
                 document.getElementById('timerStatus').className = "text-xs font-bold text-emerald-300 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/30";
             }
+        }
+
+        function startCurrentTimer() {
+            if (timerInterval) return;
+            const secondsToRun = timeLeft > 0 ? timeLeft : initialTime;
+            if (secondsToRun <= 0) return;
+            startTimer(secondsToRun);
         }
 
         function startTimer(seconds) {
