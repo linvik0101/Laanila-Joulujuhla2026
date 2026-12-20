@@ -342,6 +342,18 @@
                             <i class="fa-solid fa-rotate-left"></i> Nollaa
                         </button>
                     </div>
+
+                    <div class="flex flex-wrap justify-center items-center gap-1.5 mt-2 pt-2 border-t border-red-500/25">
+                        <button type="button" onclick="adjustTimer(-15)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-yellow-200 font-mono font-bold text-[11px] rounded-lg border border-yellow-500/35 transition">-15 s</button>
+                        <button type="button" onclick="adjustTimer(15)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-yellow-200 font-mono font-bold text-[11px] rounded-lg border border-yellow-500/35 transition">+15 s</button>
+                        <button type="button" onclick="adjustTimer(30)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-yellow-200 font-mono font-bold text-[11px] rounded-lg border border-yellow-500/35 transition">+30 s</button>
+                        <div class="flex items-center gap-1 bg-slate-950/90 px-2 py-0.5 rounded-lg border border-yellow-500/40">
+                            <input type="number" id="customMinInput" min="0" max="59" value="1" aria-label="Minuutit" onkeydown="if(event.key==='Enter') setCustomTimer();" class="w-9 bg-slate-900 text-yellow-200 font-mono text-xs text-center rounded border border-yellow-500/30 focus:outline-none focus:border-yellow-400" />
+                            <span class="text-xs font-mono text-yellow-400/80">:</span>
+                            <input type="number" id="customSecInput" min="0" max="59" value="0" aria-label="Sekunnit" onkeydown="if(event.key==='Enter') setCustomTimer();" class="w-9 bg-slate-900 text-yellow-200 font-mono text-xs text-center rounded border border-yellow-500/30 focus:outline-none focus:border-yellow-400" />
+                            <button type="button" onclick="setCustomTimer()" class="ml-0.5 px-2 py-0.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-[11px] rounded transition">Aseta</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="bg-emerald-950/80 border border-yellow-500/50 rounded-xl px-3.5 py-2 shadow-xl backdrop-blur-md flex justify-between items-center">
@@ -647,10 +659,62 @@
             }
         }
 
+        function syncCustomTimerInputs(totalSeconds) {
+            const minInput = document.getElementById('customMinInput');
+            const secInput = document.getElementById('customSecInput');
+            if (!minInput || !secInput) return;
+            minInput.value = Math.floor(totalSeconds / 60);
+            secInput.value = totalSeconds % 60;
+        }
+
+        function adjustTimer(deltaSeconds) {
+            const wasRunning = Boolean(timerInterval);
+            timeLeft = Math.max(0, timeLeft + deltaSeconds);
+            initialTime = timeLeft;
+            syncCustomTimerInputs(timeLeft);
+            updateTimerDisplay();
+
+            if (timeLeft === 0) {
+                stopTimer();
+                document.getElementById('timerDisplay').innerText = "AIKA LOPPUI!";
+                document.getElementById('timerDisplay').classList.add('text-red-500');
+                document.getElementById('timerStatus').innerText = "Päättynyt";
+                document.getElementById('timerStatus').className = "text-xs font-bold text-red-300 px-2 py-0.5 rounded bg-red-950/80 border border-red-500/40";
+            } else if (!wasRunning) {
+                document.getElementById('timerStatus').innerText = "Valmis";
+                document.getElementById('timerStatus').className = "text-xs font-bold text-emerald-300 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/30";
+            }
+        }
+
+        function setCustomTimer() {
+            const minInput = document.getElementById('customMinInput');
+            const secInput = document.getElementById('customSecInput');
+            const mins = Math.max(0, Math.min(59, parseInt(minInput?.value, 10) || 0));
+            const secs = Math.max(0, Math.min(59, parseInt(secInput?.value, 10) || 0));
+            const total = mins * 60 + secs;
+
+            stopTimer();
+            initialTime = total;
+            timeLeft = total;
+            syncCustomTimerInputs(total);
+            updateTimerDisplay();
+
+            if (total === 0) {
+                document.getElementById('timerDisplay').innerText = "AIKA LOPPUI!";
+                document.getElementById('timerDisplay').classList.add('text-red-500');
+                document.getElementById('timerStatus').innerText = "Päättynyt";
+                document.getElementById('timerStatus').className = "text-xs font-bold text-red-300 px-2 py-0.5 rounded bg-red-950/80 border border-red-500/40";
+            } else {
+                document.getElementById('timerStatus').innerText = "Valmis";
+                document.getElementById('timerStatus').className = "text-xs font-bold text-emerald-300 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/30";
+            }
+        }
+
         function startTimer(seconds) {
             stopTimer();
             initialTime = seconds;
             timeLeft = seconds;
+            syncCustomTimerInputs(seconds);
             updateTimerDisplay();
             document.getElementById('timerStatus').innerText = "Käynnissä...";
             document.getElementById('timerStatus').className = "text-xs font-bold text-yellow-300 px-2 py-0.5 rounded bg-yellow-950/80 border border-yellow-500/40 animate-pulse";
@@ -680,6 +744,7 @@
         function resetTimer() {
             stopTimer();
             timeLeft = initialTime;
+            syncCustomTimerInputs(initialTime);
             updateTimerDisplay();
             document.getElementById('timerStatus').innerText = "Valmis";
             document.getElementById('timerStatus').className = "text-xs font-bold text-emerald-300 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/30";
@@ -805,6 +870,7 @@
             renderScoreboard();
             renderStageLayout();
             updateTimerDisplay();
+            syncCustomTimerInputs(timeLeft);
             createMixedDecorations();
         };
     </script>
